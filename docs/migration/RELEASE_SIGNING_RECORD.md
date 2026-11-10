@@ -38,7 +38,7 @@
 |---|---|
 | 主副本目录 | `C:\Users\Dr.FUT\MindCouncil-Signing\`（**项目目录之外**） |
 | Keystore | `C:\Users\Dr.FUT\MindCouncil-Signing\mindcouncil-release.jks`（3,602 字节） |
-| 口令文件 | `C:\Users\Dr.FUT\MindCouncil-Signing\keystore-password.txt` |
+| 口令文件 | `C:\Users\Dr.FUT\MindCouncil-Signing\keystore-password.txt`（**轮换后应删除**，见 §4） |
 | 构建配置 | `C:\Users\Dr.FUT\MindCouncil-Signing\key.properties` |
 | 备份 1 | `C:\Users\Dr.FUT\MindCouncil-Signing\backup-20261110\` |
 | 备份 2 | `D:\MindCouncil-Signing-Backup-20261110\`（另一块磁盘） |
@@ -55,6 +55,30 @@
    机器损坏会同时失去两份。至少复制一份到 U 盘 / 异地。
 
 口令一旦丢失，**这个签名身份就永久作废**：已发布的版本无法再升级，只能换新包名重来。
+
+---
+
+## 4. 口令轮换（2026-11-10）
+
+**起因**：正式签名配置里的口令曾被意外暴露，需要换口令，但证书必须保留——换证书等于让所有已装用户无法覆盖升级。
+
+**工具**：`tool/rotate_signing_password.ps1`（脚本本身不含任何口令字面量，也不会打印口令）。它做三件事：
+
+1. 把「轮换前」的 keystore 加密备份到另一块磁盘（PBKDF2-HMAC-SHA256 210,000 次 + AES-256-CBC + HMAC-SHA256），写完立刻解密回读、比对 SHA-256；
+2. 用 `keytool -storepasswd` 改口令（原口令由 keytool 自己在终端询问，脚本不接触；新口令经掩码输入）；
+3. 逐项验证：新口令能开 keystore、别名仍在、证书 SHA-256 仍为 `fa12d315…521f`、私钥能被新口令解开（`keytool -certreq` 真的签出 CSR）、v0.5.0 APK 签名身份不变、Git 未跟踪任何密钥文件。
+
+**必须知道的一条格式限制**：本 keystore 是 **PKCS12**，JDK 在 PKCS12 下**不支持** `-keypasswd`（调用会抛 `UnsupportedOperationException`）。所以「keystore 口令」和「私钥口令」只能是同一个，这不是省略步骤，是格式使然。想要两个不同的口令，只能转成 JKS（密钥保护算法从 AES-256/PBES2 退回 PBEWithMD5AndTripleDES，是安全降级）或换新密钥（破坏所有已装用户的升级路径），两条路都不推荐。
+
+**恢复手段**：`tool/rotate_signing_password.ps1 -RestoreFrom "<备份>.mcks"`，用备份口令把 keystore 还原到轮换前，并校验哈希与备份元信息一致。
+
+**状态**：脚本已通过语法检查与加解密自检（往返一致、错口令拒绝、篡改拒绝、properties 转义）；**实际轮换需由你本机交互执行**，因为新口令不能经过我。
+
+**轮换后必须跟进**：
+
+- GitHub → Settings → Secrets and variables → Actions 更新 `ANDROID_KEYSTORE_PASSWORD` 与 `ANDROID_KEY_PASSWORD`（PKCS12 下两者相同）；
+- 旧的明文 keystore 副本（`backup-20261110\`、`D:\MindCouncil-Signing-Backup-20261110\`）仍在用已作废的旧口令保护，建议加密保存或销毁；
+- **重要前提**：口令轮换只在「泄露的仅是口令、keystore 文件本身没有外流」时能彻底止损。若文件也可能外流，攻击者早已能解出私钥，那时只有换证书才能真正确认身份安全——而换证书意味着所有用户必须卸载重装。
 
 ---
 
