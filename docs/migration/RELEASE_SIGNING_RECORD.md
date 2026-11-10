@@ -80,6 +80,21 @@
 - 旧的明文 keystore 副本（`backup-20261110\`、`D:\MindCouncil-Signing-Backup-20261110\`）仍在用已作废的旧口令保护，建议加密保存或销毁；
 - **重要前提**：口令轮换只在「泄露的仅是口令、keystore 文件本身没有外流」时能彻底止损。若文件也可能外流，攻击者早已能解出私钥，那时只有换证书才能真正确认身份安全——而换证书意味着所有用户必须卸载重装。
 
+### 4.1 首次执行的两个误报（已定位并修复）
+
+第一次跑完，脚本报了两条看起来像「签名坏了」的结果，实际都不是真故障：
+
+| 现象 | 真实原因 | 判定 |
+|---|---|---|
+| `私钥可用新口令解密：FAIL，certreq 失败` | keytool 输出的是 `-----BEGIN NEW CERTIFICATE REQUEST-----`，脚本按 `BEGIN CERTIFICATE REQUEST` 去匹配，少一个 `NEW` 就匹配不上。certreq 本身**退出码 0、CSR 正常签出** | 误报。断言写错，不是私钥问题 |
+| `apksigner` 刷 Java `restricted method` WARNING，PowerShell 抛 `NativeCommandError` | JDK 24+ 每次都会往 **stderr** 打 JEP 472 的 native-access 警告（`conscrypt` 加载本地库）。脚本用 `& apksigner ... 2>&1 \| Out-String`，在 `$ErrorActionPreference='Stop'` 下 PowerShell 把 stderr 当成 ErrorRecord，直接终止脚本 | 误报。apksigner **退出码 0**，证书指纹正常输出在 stdout |
+
+判定依据（可复现）：一次性 PKCS12 keystore 上，正确口令下 `certreq` 退出码 0 且 stdout 有 CSR 头，错误口令下退出码 1 且输出 `keystore password was incorrect`；`apksigner verify --print-certs` 分离采集结果为 stdout 351 字节（4 行指纹）+ stderr 432 字节（5 行警告）+ 退出码 0。
+
+**最硬的证据**：用轮换后的 `key.properties` 与 keystore 跑 `flutter build apk --release`，构建成功，产物证书 SHA-256 仍为 `fa12d315…521f`，且与已交付的 `MindCouncil-v0.5.0.apk` **字节完全相同**（`b6ff8edd…7abdec`）。私钥能用新口令解开、能签名，这一点没有疑问。
+
+修法：`certreq` 判定改成 `BEGIN (NEW )?CERTIFICATE REQUEST`；外部程序调用一律只在该次调用期间把 `$ErrorActionPreference` 放成 `Continue`，把 stdout / stderr 分开收集，结论只认 `$LASTEXITCODE` 与 stdout 里的指纹，stderr 仅记录行数作参考。`-RunBuildCheck` 的 `flutter build` 原本有同样的坑，一并修了。
+
 ---
 
 ## 3. 与历史签名的关系

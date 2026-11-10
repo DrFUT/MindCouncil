@@ -161,13 +161,15 @@ function Get-CertFingerprintFromKeytool {
 }
 
 function Test-PrivateKeyUsable {
-    # -certreq 会真的用私钥签一份 CSR；能签出来说明私钥确实被这个口令解开了
+    # -certreq 会真的用私钥签一份 CSR；能签出来就说明私钥确实被这个口令解开了。
+    # 坑：keytool 输出的是 "-----BEGIN NEW CERTIFICATE REQUEST-----"，
+    # 少一个 NEW 就会把"成功"误判成"失败"（这就是 2026-11-10 那次 FAIL 的原因）。
     param([string] $Keytool, [string] $Keystore, [string] $Alias, [string] $Password)
     $args = '-J-Dfile.encoding=UTF-8 -certreq -alias "{0}" -keystore "{1}"' -f $Alias, $Keystore
     $r = Invoke-Keytool -Keytool $Keytool -Arguments $args -StdinLines @($Password)
-    $text = $r.StdOut + "`n" + $r.StdErr
     if ($r.ExitCode -ne 0) { return $false }
-    return ($text -match 'BEGIN CERTIFICATE REQUEST')
+    $text = $r.StdOut + "`n" + $r.StdErr
+    return ($text -match 'BEGIN (NEW )?CERTIFICATE REQUEST')
 }
 
 # ================= 加密备份 =================
@@ -541,14 +543,41 @@ finally {
 }
 
 if ($apksigner -and (Test-Path -LiteralPath $ApkPath)) {
-    $apkOut = & $apksigner verify --print-certs $ApkPath 2>&1 | Out-String
-    $m = [regex]::Match($apkOut, 'certificate SHA-256 digest:\s*([0-9a-fA-F]{64})')
-    if ($m.Success) {
-        $apkFp = $m.Groups[1].Value.ToLowerInvariant()
-        if ($apkFp -eq $ExpectedCertSha256) { Add-Result 'v0.5.0 APK 签名身份' 'PASS' $apkFp }
-        else { Add-Result 'v0.5.0 APK 签名身份' 'FAIL' "得到 $apkFp" }
+    # 不能用 `& apksigner ... 2>&1 | Out-String`：PowerShell 5.1 会把原生程序的 stderr
+    # 当成 ErrorRecord，在 $ErrorActionPreference='Stop' 下直接抛 NativeCommandError。
+    # JDK 24+ 的 apksigner 每次都会往 stderr 打 JEP 472 的 native-access 警告，
+    # 于是"验证成功"会被这句无害警告盖成"脚本崩了"——2026-11-10 那次就是这样。
+    # 正确做法：只在这次调用期间把 ErrorActionPreference 放成 Continue，把两股分开收，
+    # 结论只看 $LASTEXITCODE 与 stdout 里的指纹，stderr 只作为参考信息记录条数。
+    $prevEap = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        $merged = & $apksigner verify --print-certs $ApkPath 2>&1
+        $apkCode = $LASTEXITCODE
     }
-    else { Add-Result 'v0.5.0 APK 签名身份' 'WARN' 'apksigner 没解析出证书' }
+    finally {
+        $ErrorActionPreference = $prevEap
+    }
+    $apkErr = @($merged | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] })
+    $apkText = (@($merged | ForEach-Object { $_.ToString() }) -join "`n")
+
+    if ($apkCode -ne 0) {
+        $firstErr = '（stderr 为空）'
+        if ($apkErr.Count -gt 0) { $firstErr = $apkErr[0].ToString() }
+        Add-Result 'v0.5.0 APK 签名核验' 'FAIL' "apksigner 退出码 $apkCode：$firstErr"
+    }
+    else {
+        $m = [regex]::Match($apkText, 'certificate SHA-256 digest:\s*([0-9a-fA-F]{64})')
+        if ($m.Success) {
+            $apkFp = $m.Groups[1].Value.ToLowerInvariant()
+            $note = "退出码 0；stderr $($apkErr.Count) 行 Java 警告（不影响结论）"
+            if ($apkFp -eq $ExpectedCertSha256) { Add-Result 'v0.5.0 APK 签名身份' 'PASS' "$apkFp（$note）" }
+            else { Add-Result 'v0.5.0 APK 签名身份' 'FAIL' "得到 $apkFp，期望 $ExpectedCertSha256" }
+        }
+        else {
+            Add-Result 'v0.5.0 APK 签名身份' 'WARN' '退出码 0，但没从 stdout 解析出证书指纹'
+        }
+    }
 }
 else {
     Add-Result 'v0.5.0 APK 签名身份' 'WARN' 'APK 不存在，跳过'
@@ -593,9 +622,54 @@ if ($RunBuildCheck) {
             if ($cmd) { $flutter = $cmd.Source }
         }
         if ($flutter) {
-            & $flutter build apk --release 2>&1 | Select-Object -Last 6
-            if ($LASTEXITCODE -eq 0) { Add-Result '用新口令签名构建' 'PASS' 'flutter build apk --release 成功' }
-            else { Add-Result '用新口令签名构建' 'FAIL' "退出码 $LASTEXITCODE，多半是 key.properties 与 keystore 口令不一致" }
+            # 同样不能用 `& flutter ... 2>&1 | ...`：flutter/gradle 往 stderr 打的东西很多，
+            # 在 Stop 下会变成 NativeCommandError 把构建结果盖掉。
+            $prevEapBuild = $ErrorActionPreference
+            try {
+                $ErrorActionPreference = 'Continue'
+                $buildLog = & $flutter build apk --release 2>&1
+                $buildCode = $LASTEXITCODE
+            }
+            finally {
+                $ErrorActionPreference = $prevEapBuild
+            }
+            @($buildLog | Select-Object -Last 6) | ForEach-Object { $_.ToString() } | Write-Host
+            if ($buildCode -ne 0) {
+                Add-Result '用新口令签名构建' 'FAIL' "退出码 $buildCode，多半是 key.properties 与 keystore 口令不一致"
+            }
+            else {
+                Add-Result '用新口令签名构建' 'PASS' 'flutter build apk --release 成功'
+                # 真的拿新产物验一遍签名：这是唯一能证明"私钥确实能用新口令解开"的端到端证据
+                $freshApk = Join-Path $RepoPath 'build\app\outputs\flutter-apk\app-release.apk'
+                if ((Test-Path -LiteralPath $freshApk) -and $apksigner) {
+                    $prevEapApk = $ErrorActionPreference
+                    try {
+                        $ErrorActionPreference = 'Continue'
+                        $freshOut = & $apksigner verify --print-certs $freshApk 2>&1
+                        $freshCode = $LASTEXITCODE
+                    }
+                    finally {
+                        $ErrorActionPreference = $prevEapApk
+                    }
+                    $freshText = (@($freshOut | ForEach-Object { $_.ToString() }) -join "`n")
+                    $freshMatch = [regex]::Match($freshText, 'certificate SHA-256 digest:\s*([0-9a-fA-F]{64})')
+                    if ($freshCode -eq 0 -and $freshMatch.Success) {
+                        $freshFp = $freshMatch.Groups[1].Value.ToLowerInvariant()
+                        if ($freshFp -eq $ExpectedCertSha256) {
+                            Add-Result '新构建产物签名身份' 'PASS' "$freshFp — 真拿新口令签出来的包，证书没变"
+                        }
+                        else {
+                            Add-Result '新构建产物签名身份' 'FAIL' "得到 $freshFp，期望 $ExpectedCertSha256"
+                        }
+                    }
+                    else {
+                        Add-Result '新构建产物签名身份' 'WARN' "apksigner 退出码 $freshCode，没解析出证书"
+                    }
+                }
+                else {
+                    Add-Result '新构建产物签名身份' 'WARN' '找不到构建产物或 apksigner，跳过'
+                }
+            }
         }
         else {
             Add-Result '用新口令签名构建' 'WARN' '找不到 flutter 命令，跳过'
