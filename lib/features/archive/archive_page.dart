@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:mind_council/app/council_scope.dart';
 import 'package:mind_council/app/navigation.dart';
+import 'package:mind_council/core/constants.dart';
 import 'package:mind_council/features/archive/decision_detail_page.dart';
 import 'package:mind_council/features/council/session_detail_page.dart';
 import 'package:mind_council/features/proposals/proposals_page.dart';
@@ -119,6 +120,41 @@ class _ArchivePageState extends State<ArchivePage> {
                 label: const Text('重置为示例数据'),
               ),
             ),
+            const SizedBox(height: 18),
+            const SectionHeader(
+              '关于',
+              subtitle: '版本信息、软件更新与数据边界',
+            ),
+            ListTile(
+              key: const Key('archive_about_entry'),
+              onTap: () => openAbout(context),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 6,
+              ),
+              leading: const Icon(
+                Icons.info_outline,
+                size: 19,
+                color: AppColors.textMuted,
+              ),
+              title: const Text(
+                '关于主脑议会',
+                style: TextStyle(color: AppColors.text, fontSize: 13.5),
+              ),
+              subtitle: const Padding(
+                padding: EdgeInsets.only(top: 3),
+                child: Text(
+                  'v${AppConstants.version} · 软件更新 · 隐私说明',
+                  style: TextStyle(color: AppColors.textFaint, fontSize: 11),
+                ),
+              ),
+              trailing: const Icon(
+                Icons.chevron_right,
+                color: AppColors.textFaint,
+                size: 18,
+              ),
+            ),
+            const Hairline(),
           ],
         ),
       ),

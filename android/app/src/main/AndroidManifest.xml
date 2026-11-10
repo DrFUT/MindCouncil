@@ -1,8 +1,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- v0.2.0 真实 AI 议事：仅用于访问用户在「模型配置」中自行填写的
-         OpenAI-compatible 服务地址。默认仍是本地模拟议事，不会发起任何网络请求；
-         除 INTERNET 外不申请其它权限，也不读取其它 App 的私人数据。 -->
+    <!-- v0.2.0 真实 AI 议事：INTERNET 仅用于访问用户在「模型配置」中自行填写的
+         OpenAI-compatible 服务地址，以及 v0.3.0 更新器查询公开发行仓库的清单与 APK。
+         默认仍是本地模拟议事；除网络与安装权限外不申请其它权限，也不读取其它
+         App 的私人数据。 -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- v0.3.0 应用内更新：把 APK 交给系统安装程序所必需。
+         普通应用即便声明了它，也必须由用户在系统设置里为本应用打开
+         「安装未知应用」，并且仍然会看到系统自己的安装确认界面——
+         本应用没有任何办法跳过这一步。 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <application
         android:label="主脑议会"
         android:name="${applicationName}"

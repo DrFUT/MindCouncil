@@ -144,4 +144,18 @@ void main() {
     }
     expect(find.byType(NavigationBar), findsOneWidget);
   });
+
+  testWidgets('档案页可以进入「关于主脑议会」', (WidgetTester tester) async {
+    final controller = await boot();
+    await pumpApp(tester, controller);
+    await tapTab(tester, '档案');
+
+    final entry = find.byKey(const Key('archive_about_entry'));
+    await tester.scrollUntilVisible(entry, 200);
+    await tester.tap(entry);
+    await tester.pumpAndSettle();
+
+    expect(find.text('关于主脑议会'), findsWidgets);
+    expect(find.byKey(const Key('about_update_entry')), findsOneWidget);
+  });
 }

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'package:mind_council/features/council/session_detail_page.dart';
 import 'package:mind_council/features/create_issue/create_issue_page.dart';
+import 'package:mind_council/features/settings/about_page.dart';
 import 'package:mind_council/features/settings/ai_config_page.dart';
+import 'package:mind_council/features/settings/update_page.dart';
 import 'package:mind_council/features/proposals/proposal_detail_page.dart';
 import 'package:mind_council/models/council_session.dart';
 
@@ -26,6 +28,17 @@ Future<void> openProposal(BuildContext context, String proposalId) async {
 Future<void> openAiConfig(BuildContext context) =>
     Navigator.of(context).push<void>(
       MaterialPageRoute<void>(builder: (_) => const AiConfigPage()),
+    );
+
+/// 档案 → 关于主脑议会（内部再进「软件更新」）。
+Future<void> openAbout(BuildContext context) =>
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(builder: (_) => const AboutPage()),
+    );
+
+Future<void> openUpdate(BuildContext context) =>
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(builder: (_) => const UpdatePage()),
     );
 
 Future<CouncilSession?> openCreateIssue(BuildContext context) =>

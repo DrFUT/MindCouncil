@@ -1,12 +1,16 @@
-# 主脑议会 Mind Council — Android 软件原型 v0.2.1
+# 主脑议会 Mind Council — Android 软件原型 v0.3.0
 
 > 一款「个人 AI 决策辅助议会」原型：用户提出问题，多位拥有不同人格的议员独立分析、交叉质疑、保留分歧，由议长归纳，最终**由用户裁定**。
 >
-> **v0.2.1 只做一件事**：把「议员表决」从一坨 600 字长文，改成一眼能读完的表决卡。默认显示立场、一句话理由、保留意见和信心；想深挖再点开完整论证。顺手把提示词也收紧了——连展开的完整论证也只许写 150～260 字，说人话，别写报告。
+> **v0.3.0 只做一件事**：给这个只在本地装着跑的原型，补上一条**能长期维护的发行链**——私有源码仓库 + 公开发行仓库 + GitHub Actions 自动构建签名发布，以及 App 内的更新器（档案 → 关于主脑议会 → 软件更新）。
 >
-> v0.1.0 的本地模拟议事、v0.2.0 的真实 AI 议事能力**全部保留，没有重写**。**默认仍是模拟议事，不发起任何网络请求**；只有你在「模型配置」里填好服务地址、密钥、模型名，并显式切到「真实 AI 议事」，才会把议题文本发给那个服务。
+> 更新器不做「静默升级」：检查 → 你看更新日志 → 你点下载 → 五层校验（体积 / SHA-256 / 包名 / versionCode / 签名证书）→ 交给**系统安装程序**，由系统的确认界面决定装不装。任何一层校验不过就停在那里，不会「跳过继续装」。
+>
+> v0.1.0 的本地模拟议事、v0.2.0 的真实 AI 议事、v0.2.1 的表决卡**全部保留，没有重写**。**默认仍是模拟议事**；只有你在「模型配置」里填好服务地址、密钥、模型名，并显式切到「真实 AI 议事」，才会把议题文本发给那个服务。
 >
 > **权力边界（未改动）**：无论模拟还是真实 AI，议会都只提供建议，最终决定权始终属于用户；不自动付款、不发送消息、不执行现实操作、不读取其它 App 的私人数据；AI 立场是模型生成的观点，不代表客观事实或统计投票结果。
+>
+> ⚠️ **签名阻塞（未擅自处理）**：v0.1.0 / v0.2.0 / v0.2.1 / v0.3.0 四个 APK 用的都是同一张 **debug 证书**（指纹 `78428665…f51948`）。它保证了你现在能直接覆盖安装、不丢会议记录与 API Key，但它**不是长期正式发行密钥**。迁移方案与三种选择的代价写在 `docs/SIGNING-MIGRATION.md`，等你确认后才会动。
 
 ---
 
@@ -14,18 +18,19 @@
 
 | 项目 | 内容 |
 |---|---|
-| v0.2.1 安装包 | `MindCouncil-Android-Prototype-v0.2.1.apk`（项目根目录，54,463,592 字节） |
+| v0.3.0 安装包 | `MindCouncil-Android-Prototype-v0.3.0.apk`（项目根目录，54,808,412 字节） |
+| v0.2.1 安装包 | `MindCouncil-Android-Prototype-v0.2.1.apk`（**保留未改动**，SHA-256 `c7f126ce…98618bc7`） |
 | v0.2.0 安装包 | `MindCouncil-Android-Prototype-v0.2.0.apk`（**保留未改动**，SHA-256 `b5a979f8…24ae3357`） |
 | v0.1.0 安装包 | `MindCouncil-Android-Prototype-v0.1.0.apk`（**保留未改动**，SHA-256 `0573dfa1…5f0bf2cac`） |
 | 包名 | `com.mindcouncil.mind_council` |
-| 版本 | `0.2.1+3`（`versionCode 3`） |
+| 版本 | `0.3.0+4`（`versionCode 4`） |
 | 应用名 | 主脑议会 |
 | 最低系统 | Android 7.0+（`minSdk 24`；`targetSdk / compileSdk 36`） |
 | 支持 ABI | `arm64-v8a` / `armeabi-v7a` / `x86_64` |
-| APK 签名 | v2 签名有效，原型仍使用 Flutter 默认 debug keystore |
-| SHA-256（v0.2.1） | `c7f126ce6e1b1b341406bf556b501414234e023a89bb76ee8c1b2b2298618bc7` |
-| 安装 | `adb install -r MindCouncil-Android-Prototype-v0.2.1.apk`，或直接在手机上打开 APK 安装 |
-| 权限 | `android.permission.INTERNET` + AndroidX 自动生成的 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` |
+| APK 签名 | v2 签名有效；**仍是 Flutter 默认 debug keystore**（与前三版同一张证书，可覆盖安装） |
+| SHA-256（v0.3.0） | `e566f272414d3674f982d46d0553703afd5a76fde39878952b46ed6c6955b7fa` |
+| 安装 | `adb install -r MindCouncil-Android-Prototype-v0.3.0.apk`，或直接在手机上打开 APK 安装 |
+| 权限 | `INTERNET` + `REQUEST_INSTALL_PACKAGES`（应用内更新必需）+ AndroidX 自动生成的 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` |
 
 > **`INTERNET` 权限说明**：v0.1.0 release 包刻意不申请网络权限；v0.2.0 为支持用户自己配置的 OpenAI-compatible 模型服务，在 `android/app/src/main/AndroidManifest.xml` 中补上该权限。它**只用于**访问用户在配置页填写的地址；默认的模拟议事完全离线，不发请求。`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` 是 AndroidX Core 为动态广播接收器自动加入的签名级权限，不涉及网络、位置、通讯录或任何私人数据。
 
@@ -457,3 +462,69 @@ v0.2.1 补充：表决卡里的「赞成 / 反对」是议员观点，不是你�
 **没有动**
 
 `openai_model_provider.dart`（模型网关）、`real_council_orchestrator.dart`（调度器）、三种交互模式、API 配置与安全存储、v0.1.0 模拟议事路径。
+
+---
+
+## 15. v0.3.0：GitHub 正式发行体系与 Android 应用内更新器
+
+### 15.1 仓库分工（源码不公开）
+
+| 仓库 | 可见性 | 放什么 | 谁访问 |
+|---|---|---|---|
+| `DrFUT/MindCouncil` | **私有** | 完整源码、测试、文档、CI / Release 工作流 | 你 |
+| `DrFUT/MindCouncil-Releases` | 公开 | `release-notes.md`、`update-manifest*.json`、`SHA256SUMS.txt`、`MindCouncil-vX.Y.Z.apk` | App 匿名只读 |
+
+源码仓库**没有**也**不会被**设为 Public。发行仓库的 Tag 打在发行仓库自己的提交上，GitHub 自动生成的源码归档只包含那几个元数据文件，不会泄露私有源码。
+
+### 15.2 更新器实现清单
+
+**新增**
+
+- `lib/core/update_config.dart` — 发行仓库、清单/附件地址白名单、体积上限、超时、自动检查间隔、固定证书指纹位
+- `lib/models/update_manifest.dart` — 清单强类型 + 24 个校验问题码（逐字段、不只在第一条失败时退出）
+- `lib/services/apk_bridge.dart` — 原生能力抽象（`ApkBridge`）+ MethodChannel 实现 + 安装事件模型
+- `lib/services/update_service.dart` — 检查 / 下载 / 五层校验 / 失败分类（`UpdateFailureCode` 19 种）
+- `lib/services/update_preferences.dart` — 自动检查开关、上次检查时间、清单缓存、12 小时频率限制
+- `lib/features/settings/update_page.dart` — 软件更新页（版本、检查、更新日志、进度、取消、重试、自动检查开关）
+- `lib/features/settings/about_page.dart` — 关于主脑议会（版本、更新入口、模型配置、数据边界、发行渠道）
+- `docs/UPDATER.md` — 清单协议、校验链、安装桥、测试覆盖表
+- `test/update_manifest_test.dart`（23）/ `test/update_service_test.dart`（24）/ `test/update_ui_test.dart`（12）
+
+**修改**
+
+- `android/app/src/main/kotlin/com/mindcouncil/mind_council/MainActivity.kt` — 从空壳改为更新器原生桥
+- `android/app/src/main/AndroidManifest.xml` — 增加 `REQUEST_INSTALL_PACKAGES`
+- `lib/features/archive/archive_page.dart` — 底部「关于」入口
+- `lib/app/navigation.dart` — `openAbout` / `openUpdate`
+- `lib/core/constants.dart` — 版本 `0.3.0`（`schemaVersion` 仍为 2，会议数据结构未变）
+- `pubspec.yaml` — `0.3.0+4`，新增 `crypto`（流式 SHA-256）
+- `android/app/build.gradle.kts` — 签名改为 `key.properties` 驱动，缺文件回退 debug
+- `.github/workflows/ci.yml` / `.github/workflows/release.yml` — 分析与测试 / 构建签名发布
+- `test/widget_test.dart` — 增加「档案 → 关于主脑议会」路径测试
+- `test/vote_readability_test.dart` — 版本断言随 v0.3.0 更新（兼容红线仍是 storageKey + schemaVersion）
+
+**没有动**：模型网关、调度器、三种交互模式、表决协议与表决卡、API 配置与安全存储、会议记录存储键。
+
+### 15.3 校验链（一句话版）
+
+清单字段 → 下载体积 → SHA-256 → APK 包名与 versionCode → APK 签名证书 == 清单 == 本机已装证书。任何一层不过，删文件、报具体原因、**不调用安装程序**。
+
+### 15.4 本次验证结果
+
+| 项目 | 结果 |
+|---|---|
+| `flutter analyze` | 0 issues |
+| `flutter test` | **125 / 125 通过**（v0.2.1 的 65 项 + 新增 60 项） |
+| Release 构建 | 成功，`54,808,412` 字节 |
+| 包名 / 版本 | `com.mindcouncil.mind_council` / `0.3.0`（`versionCode 4`） |
+| 签名 | v2 有效，证书 SHA-256 `78428665a7d626e159c428717101757feb97e70995133e15e402b953c4f51948`（与前三版同一张） |
+| ABI | `arm64-v8a` / `armeabi-v7a` / `x86_64` |
+| 权限 | `INTERNET` + `REQUEST_INSTALL_PACKAGES` + AndroidX 动态接收器权限 |
+| SHA-256 | `e566f272414d3674f982d46d0553703afd5a76fde39878952b46ed6c6955b7fa` |
+
+### 15.5 未完成 / 待你确认
+
+1. **签名迁移**：是否换正式发行证书。换 = 必须卸载重装、会丢会议记录与 API Key；不换 = 继续用 debug 证书，能覆盖升级但不像正式发行。方案与风险见 `docs/SIGNING-MIGRATION.md`。
+2. **`RELEASES_REPO_TOKEN`**：需要在 GitHub 建 fine-grained PAT（仅 `MindCouncil-Releases` 的 `Contents: Read and write`），否则正式发布步骤会被闸门拦住。
+3. **真机安装验收**：本机没有 Android 设备/模拟器，安装与覆盖升级只做了单元与 Widget 层验证，**未在真机执行**。
+4. 首次真正的 `v0.3.0` 公开发布未执行（等签名决定）——现在走 dry-run 只构建不发布。
