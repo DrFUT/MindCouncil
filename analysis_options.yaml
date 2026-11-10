@@ -1,0 +1,22 @@
+# 原型阶段采用精简 lint 集：优先保证可运行与零 analyzer error，
+# 避免在视觉/交互密集的原型代码里被大量纯风格 info 干扰。
+analyzer:
+  errors:
+    dead_code: warning
+    unused_import: warning
+    unused_local_variable: warning
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - build/**
+    - android/**
+
+linter:
+  rules:
+    - avoid_empty_else
+    - avoid_relative_lib_imports
+    - await_only_futures
+    - cancel_subscriptions
+    - close_sinks
+    - no_duplicate_case_values
+    - valid_regexps

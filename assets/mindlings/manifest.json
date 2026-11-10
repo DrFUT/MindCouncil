@@ -1,0 +1,82 @@
+{
+  "title": "Mindlings — Mind Council 原创像素角色",
+  "style": "Pixel Art / Abstract digital lifeforms",
+  "grid": 16,
+  "scale": 8,
+  "offline": true,
+  "states": [
+    "idle",
+    "thinking",
+    "speaking",
+    "agreeing",
+    "disagreeing",
+    "warning",
+    "sleeping"
+  ],
+  "roles": [
+    {
+      "id": "core",
+      "name": "主脑核心 · 零",
+      "form": "菱形能量体，中心悬浮光核，四向碎片环绕",
+      "temperament": "平和、聪明",
+      "primary": "#6C7CF0",
+      "accent": "#5FE0D0"
+    },
+    {
+      "id": "finance",
+      "name": "财政议员 · 衡",
+      "form": "几何晶体，切面分明，底部收成尖角",
+      "temperament": "谨慎、理性",
+      "primary": "#D8B25E",
+      "accent": "#F0C87A"
+    },
+    {
+      "id": "strategy",
+      "name": "战略议员 · 辰",
+      "form": "漂浮四角星体，腰部环绕椭圆轨道",
+      "temperament": "冷静、深远",
+      "primary": "#7FA6E8",
+      "accent": "#A08CE6"
+    },
+    {
+      "id": "life",
+      "name": "生活议员 · 绒",
+      "form": "柔软不规则三瓣生命体，带短触角与斑点",
+      "temperament": "温和、活泼",
+      "primary": "#E88FA8",
+      "accent": "#F3B96B"
+    },
+    {
+      "id": "tech",
+      "name": "科技议员 · 枢",
+      "form": "方形电路芯片，两侧引脚，内部走线",
+      "temperament": "好奇、敏捷",
+      "primary": "#57CFA8",
+      "accent": "#4AA8E8"
+    },
+    {
+      "id": "inspector",
+      "name": "监察议员 · 棱",
+      "form": "不对称楔形异体，单只大眼，右侧尖刺",
+      "temperament": "严谨、挑剔",
+      "primary": "#D97A6C",
+      "accent": "#8C7BA8"
+    },
+    {
+      "id": "social",
+      "name": "社交议员 · 双",
+      "form": "双瓣抽象生命体，腰部相连，顶部两根触须",
+      "temperament": "敏锐、善解情绪",
+      "primary": "#B58BE8",
+      "accent": "#6FD6C0"
+    },
+    {
+      "id": "expert",
+      "name": "临时专家 / 自定义议员",
+      "form": "中性八边形几何体，中心菱形徽记",
+      "temperament": "中立、通用",
+      "primary": "#8FA0B4",
+      "accent": "#6FD6C0"
+    }
+  ]
+}

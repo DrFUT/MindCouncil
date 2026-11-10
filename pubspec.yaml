@@ -1,0 +1,23 @@
+name: mind_council
+description: "主脑议会 Mind Council — 个人 AI 决策辅助系统（模拟议事 + OpenAI-compatible 真实 AI 议事）"
+publish_to: 'none'
+version: 0.2.1+3
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.0
+  http: ^1.2.0
+  flutter_secure_storage: ^9.2.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/mindlings/
