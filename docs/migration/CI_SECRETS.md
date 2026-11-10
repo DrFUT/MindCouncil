@@ -111,3 +111,35 @@ minSdkVersion=24
   而且一旦我误操作，问题会直接体现在"公开发布"上。
 - 我没有把口令写进任何脚本、日志、报告或聊天记录；脚本只做"运行期读文件"。
 - 我没有触碰发行仓库 `DrFUT/MindCouncil-Releases` 的任何内容。
+
+---
+
+## 6. `ANDROID_KEYSTORE_BASE64` 的两个坑（2026-11-10 实际踩到）
+
+**坑一：keystore 改过口令之后，这个 Secret 立刻失效。**
+
+`keytool -storepasswd` 会把整个 keystore 文件重写（盐和加密参数都换），文件字节全变，
+但 GitHub Secret 里存的还是改口令之前那份 Base64。CI 用新口令去开旧文件，必然打不开。
+**每次轮换口令后都必须重新上传这个 Secret**（口令那两个 Secret 同理）。
+
+**坑二：复制粘贴会带进 CRLF，`base64 -d` 直接报 `invalid input`。**
+
+```
+base64: invalid input        ← 这就是 42795698231 那次运行失败的原因
+```
+
+而且它失败得很阴险：`base64 -d` 会先写出半截文件（几十字节），后面的步骤拿到一个
+残缺 keystore，要等到打包签名时才炸成一句看不懂的错。
+
+现在的 `release.yml` 已经改成：解码前先 `tr -d ' \t\r\n'` 清洗 → 校验还原体积 →
+立刻用口令 `keytool -list` 开一次 → 比对 `EXPECTED_CERT_SHA256`。
+任何一步不过都当场失败并说清是哪一环，不再拖到签名步骤。
+
+**重新上传用这个脚本，别手搓：**
+
+```powershell
+.\tool\update_keystore_secret.ps1            # 加 -DryRun 只校验不写
+```
+
+它做三件事：读文件 → 单行 Base64（不折行、无 BOM、无 CRLF）→ 先自己解回来比对长度再
+用标准输入交给 `gh`。Base64 不进命令行参数、不打印。

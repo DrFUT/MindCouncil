@@ -109,7 +109,41 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p android/app/keystore
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/keystore/release.jks
+          KS=android/app/keystore/release.jks
+          # Secret 里的 Base64 经常被 CRLF、折行、首尾空白污染。
+          # 不清洗直接 base64 -d，只会写出半截文件，然后在五分钟后的签名步骤
+          # 报一个完全看不出病因的错（2026-11-10 就是这么卡住的）。
+          if ! printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d ' \t\r\n' | base64 -d > "$KS" 2>/tmp/b64.err; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 不是合法 Base64：$(cat /tmp/b64.err)"
+            echo "常见原因：复制时带进了换行或回车、内容被截断、或混入了 Base64 之外的内容。"
+            exit 1
+          fi
+          KS_SIZE=$(stat -c%s "$KS")
+          echo "keystore 已还原：${KS_SIZE} 字节，SHA-256 $(sha256sum "$KS" | awk '{print $1}')"
+          if [ "$KS_SIZE" -lt 1024 ]; then
+            echo "::error::还原出的 keystore 只有 ${KS_SIZE} 字节，明显不完整，拒绝继续。"
+            exit 1
+          fi
+          # 立刻用口令打开一次。keystore 与口令对不上必须在这里报，
+          # 不要拖到打包时才炸成一句「签名失败」。
+          if ! printf '%s\n' "$KS_PASSWORD" | keytool -J-Duser.language=en -J-Duser.country=US \
+                 -list -keystore "$KS" -alias "$KS_ALIAS" > /dev/null 2>&1; then
+            echo "::error::用 ANDROID_KEYSTORE_PASSWORD 打不开还原出的 keystore，或别名 ${KS_ALIAS} 不存在。"
+            echo "最常见原因：keystore 换过口令之后，Secret 里存的还是换口令之前的那份旧文件。请重新上传当前 keystore 的 Base64。"
+            exit 1
+          fi
+          KS_CERT="$(printf '%s\n' "$KS_PASSWORD" | keytool -J-Duser.language=en -J-Duser.country=US \
+                 -list -v -keystore "$KS" -alias "$KS_ALIAS" 2>/dev/null \
+                 | grep -i 'SHA256:' | head -1 | awk '{print $2}' | tr -d ':' | tr 'A-F' 'a-f')"
+          echo "keystore 证书 SHA-256=${KS_CERT}"
+          if [ -n "${{ vars.EXPECTED_CERT_SHA256 }}" ]; then
+            EXPECTED_KS="$(echo '${{ vars.EXPECTED_CERT_SHA256 }}' | tr -d ':' | tr 'A-F' 'a-f')"
+            if [ "$KS_CERT" != "$EXPECTED_KS" ]; then
+              echo "::error::还原出的 keystore 证书指纹与 EXPECTED_CERT_SHA256 不一致，拒绝用它签名。"
+              exit 1
+            fi
+            echo "keystore 证书与 EXPECTED_CERT_SHA256 一致。"
+          fi
           cat > android/key.properties <<EOF
           storeFile=keystore/release.jks
           storePassword=${KS_PASSWORD}
