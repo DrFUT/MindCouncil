@@ -8,8 +8,13 @@ import 'package:http/testing.dart';
 import 'package:mind_council/core/update_config.dart';
 import 'package:mind_council/services/apk_bridge.dart';
 
-/// 真实的 debug 证书指纹（历史三版 APK 都用它），用作「本机签名」样本。
-const String certA =
+/// v0.4.0 起的正式 Release 证书指纹（2048/3072-bit RSA · SHA256withRSA）。
+/// 用作「正常情况」的本机签名与清单声明签名。
+const String certA = UpdateConfig.releaseSigningCertificateSha256;
+
+/// 历史 debug 证书（v0.1.0–v0.3.0 四个 APK 共用）。
+/// 只用于构造「跨签名迁移」场景。
+const String legacyCert =
     '78428665a7d626e159c428717101757feb97e70995133e15e402b953c4f51948';
 
 /// 另一张证书：用于构造「签名不一致」的场景。

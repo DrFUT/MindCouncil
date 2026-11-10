@@ -86,6 +86,24 @@ class AiConfigService {
     await prefs.remove(AppConstants.aiConfigKey);
   }
 
+  /// 从加密备份恢复**非敏感**配置（Base URL / 模型名 / 供应商标签 / 超时）。
+  ///
+  /// 刻意不接受也不写入任何密钥：备份里本来就没有密钥，安全存储中的现有密钥
+  /// 也不会被这次恢复清除（如果用户在新机上是空密钥，恢复后仍为空，
+  /// UI 会显示「未配置 API Key」，这是事实而不是缺陷）。
+  Future<AiConfig> restoreImported(Map<String, dynamic> json) async {
+    final prefs = await _instance();
+    final AiConfig normalized = AiConfig.fromJson(json);
+    await prefs.setString(
+      AppConstants.aiConfigKey,
+      jsonEncode(normalized.toJson()),
+    );
+    final key = await _secure.read(AppConstants.apiKeySecureKey);
+    return normalized.copyWith(
+      hasApiKey: key != null && key.trim().isNotEmpty,
+    );
+  }
+
   /// 归一化为 chat/completions 端点，不写死任何供应商。
   static String normalizeBaseUrl(String raw) {
     var value = raw.trim();

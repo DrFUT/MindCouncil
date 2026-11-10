@@ -7,13 +7,33 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// 正式签名从 android/key.properties 读取（该文件被 .gitignore 排除，绝不入库）。
-// 文件不存在时回退 debug 签名，保证本地 `flutter build apk --release` 仍可用；
-// CI 的发布流程会强制要求正式密钥，因此不会把 debug 包当成正式版发出去。
+// 正式签名配置的查找顺序（v0.4.0 起）：
+//   1. 环境变量 MINDCOUNCIL_KEY_PROPERTIES 指向的绝对路径 —— 推荐用法。
+//      这样口令与 keystore 都放在项目目录**之外**（%USERPROFILE%\MindCouncil-Signing\），
+//      仓储与构建目录里永远不会出现密钥材料。
+//   2. 否则回退 android/key.properties（CI 用 secrets 写在这里；该文件被 .gitignore 排除）。
+//
+// 两者都找不到时回退 debug 签名，保证 `flutter build apk --release` 在任意机器上
+// 仍能出包用于自测；但 CI 的发布闸门会强制要求正式密钥，不会把 debug 包当正式版发出去。
 val keystoreProperties = Properties()
-val keystorePropertiesFile = rootProject.file("key.properties")
+val keystorePropertiesPath: String? =
+    System.getenv("MINDCOUNCIL_KEY_PROPERTIES")?.takeIf { it.isNotBlank() }
+val keystorePropertiesFile: File = if (keystorePropertiesPath != null) {
+    val external = File(keystorePropertiesPath)
+    if (!external.exists()) {
+        throw GradleException(
+            "MINDCOUNCIL_KEY_PROPERTIES 指向的文件不存在：$keystorePropertiesPath"
+        )
+    }
+    external
+} else {
+    rootProject.file("key.properties")
+}
 if (keystorePropertiesFile.exists()) {
     FileInputStream(keystorePropertiesFile).use { keystoreProperties.load(it) }
+    logger.lifecycle("签名配置来源：${keystorePropertiesFile.absolutePath}")
+} else {
+    logger.lifecycle("签名配置来源：未找到，本次将使用 debug 签名（仅限自测）")
 }
 
 android {

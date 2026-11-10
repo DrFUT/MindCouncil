@@ -64,10 +64,52 @@ class UpdateConfig {
   /// 启动时自动检查的最小间隔：避免每次冷启动都打一次网络。
   static const Duration autoCheckInterval = Duration(hours: 12);
 
-  /// 固定签名证书指纹（SHA-256，大写十六进制、无冒号）。
+  /// 固定签名证书指纹（SHA-256，小写十六进制、无冒号）。
   ///
-  /// 留空表示「不额外固定」：此时仍会强制校验
-  /// 「清单声明的指纹 == 下载后 APK 的实际指纹 == 已安装 App 的签名指纹」，
-  /// 三者相等才能安装。等正式发行证书确定后再填这里做额外钉扎。
-  static const String pinnedSigningCertificateSha256 = '';
+  /// v0.4.0 起改为钉扎正式 Release 证书：清单声明的、下载到的 APK、以及这张
+  /// 写在二进制里的指纹必须三者一致。清单本身来自 GitHub 仓库，如果只信任清单，
+  /// 仓库一旦被换掉就等于没有签名校验；把指纹编译进 App 才能挡住这种替换。
+  static const String pinnedSigningCertificateSha256 =
+      releaseSigningCertificateSha256;
+
+  /// ── v0.4.0 正式 Release 签名身份 ─────────────────────────
+  ///
+  /// 这张证书与 v0.1.0–v0.3.0 使用的历史 debug 证书**完全不同**。
+  /// 记录来源：docs/migration/RELEASE_SIGNING_RECORD.md（只记指纹，不记口令）。
+  static const String releaseSigningCertificateSha256 =
+      'fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f';
+
+  /// 历史 debug 证书（v0.1.0–v0.3.0 四个 APK 共用）。
+  ///
+  /// 它只用于**识别迁移场景**：当「本机已装」是这张证书、而新版本是正式证书时，
+  /// Android 一定装不上（签名不同无法覆盖安装），App 必须提前说清楚要卸载重装，
+  /// 而不是让系统抛一个 INSTALL_FAILED_UPDATE_INCOMPATIBLE 了事。
+  ///
+  /// 注意：这里不做任何「放宽信任」的处理——不会因为它出现在白名单里
+  /// 就允许安装一个 debug 签名的包。
+  static const Set<String> legacyDebugSigningCertificates =
+      <String>{
+        '78428665a7d626e159c428717101757feb97e70995133e15e402b953c4f51948',
+      };
+
+  /// 该指纹是否为本机历史 debug 证书。
+  static bool isLegacyDebugCertificate(String? fingerprint) {
+    if (fingerprint == null || fingerprint.isEmpty) return false;
+    return legacyDebugSigningCertificates.contains(fingerprint.toLowerCase());
+  }
+
+  /// 该指纹是否为本项目的正式 Release 证书。
+  static bool isReleaseCertificate(String? fingerprint) {
+    if (fingerprint == null || fingerprint.isEmpty) return false;
+    return fingerprint.toLowerCase() == releaseSigningCertificateSha256;
+  }
+
+  /// 是否需要走「卸载重装」的迁移路径：
+  /// 本机是历史 debug 证书，而目标包是正式 Release 证书。
+  static bool requiresSignatureMigration({
+    required String? installedFingerprint,
+    required String? targetFingerprint,
+  }) =>
+      isLegacyDebugCertificate(installedFingerprint) &&
+      isReleaseCertificate(targetFingerprint);
 }

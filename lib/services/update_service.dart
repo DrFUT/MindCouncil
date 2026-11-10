@@ -24,6 +24,11 @@ enum UpdateFailureCode {
   packageMismatch('安装包的应用标识与本 App 不一致，已拒绝安装。'),
   versionCodeMismatch('安装包版本与清单声明不一致，已拒绝安装。'),
   signatureMismatch('安装包签名与当前应用不一致，无法覆盖安装。'),
+  signatureMigrationRequired(
+    '这个版本换用了正式签名证书，Android 不允许跨签名覆盖安装。'
+    '请先在「档案 → 数据备份」导出加密备份，然后卸载旧版、安装新版，'
+    '再用同一个口令把备份导入回来；API Key 需要在导入后重新填写。',
+  ),
   downgrade('该版本不比当前版本更新，已拒绝降级安装。'),
   storage('设备存储空间不足或写入失败。'),
   installPermission('尚未允许本应用安装应用，请在系统设置中开启。'),
@@ -431,6 +436,15 @@ class UpdateService {
     final String installedCert = installed.signingCertificateSha256;
     if (installedCert.isNotEmpty &&
         inspection.signingCertificateSha256 != installedCert) {
+      // 先判断是不是「历史 debug 证书 → 正式证书」的迁移场景：
+      // 这种情况不是出错，而是必须换一条路走，所以给专门的提示。
+      if (UpdateConfig.requiresSignatureMigration(
+        installedFingerprint: installedCert,
+        targetFingerprint: inspection.signingCertificateSha256,
+      )) {
+        await _cleanup(partFile);
+        throw UpdateException(UpdateFailureCode.signatureMigrationRequired);
+      }
       await _cleanup(partFile);
       throw UpdateException(
         UpdateFailureCode.signatureMismatch,

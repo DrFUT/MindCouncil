@@ -153,6 +153,9 @@ class CouncilController extends ChangeNotifier {
   }
 
   Future<void> init() async {
+    // 上次「加密备份导入」若在中途被打断，先把数据恢复成导入前的样子，
+    // 再正常加载。这一步必须在 load() 之前，否则会读到写到一半的状态。
+    await _storage.recoverJournalIfNeeded();
     final loaded = await _storage.load();
     if (loaded == null || !loaded.seeded || loaded.members.isEmpty) {
       await _bootstrap();
@@ -164,6 +167,17 @@ class CouncilController extends ChangeNotifier {
       }
     }
     _ready = true;
+    notifyListeners();
+  }
+
+  /// 从本地存储重新读取整份状态。
+  ///
+  /// 只给「加密备份导入」用：导入已经把数据整体换掉，内存里的那份必须跟着换，
+  /// 否则界面会继续显示导入前的会议，直到下次冷启动才"突然"变化。
+  Future<void> reloadFromStorage() async {
+    final loaded = await _storage.load();
+    if (loaded == null) return;
+    state = loaded;
     notifyListeners();
   }
 

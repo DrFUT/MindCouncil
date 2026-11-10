@@ -1,5 +1,6 @@
 package com.mindcouncil.mind_council
 
+import android.app.Activity
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -9,6 +10,7 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
+import android.provider.OpenableColumns
 import android.provider.Settings
 import android.net.Uri
 import io.flutter.embedding.android.FlutterActivity
@@ -36,6 +38,12 @@ class MainActivity : FlutterActivity() {
     private val channelName = "mind_council/updater"
     private var channel: MethodChannel? = null
     private var installReceiver: BroadcastReceiver? = null
+
+    // v0.4.0 备份读写：一次只允许一个未完成的选择器会话。
+    private var pendingSaveResult: MethodChannel.Result? = null
+    private var pendingSaveBytes: ByteArray? = null
+    private var pendingSaveName: String = ""
+    private var pendingPickResult: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -76,6 +84,158 @@ class MainActivity : FlutterActivity() {
                 result.error("native_error", e.message ?: e.toString(), null)
             }
         }
+
+        registerBackupChannel(flutterEngine)
+    }
+
+    // ------------------------------------------------------- v0.4.0 备份文件通道
+
+    /**
+     * 备份读写走系统文件选择器（SAF），这样用户可以把 `.mcbak` 存到
+     * 「下载」等**卸载后仍然存在**的位置——App 私有目录会随卸载一起消失，
+     * 存那里等于没备份。
+     *
+     * 只用 ACTION_CREATE_DOCUMENT / ACTION_OPEN_DOCUMENT：
+     * * 不需要任何存储权限（SAF 授权即访问）；
+     * * 不扫描用户存储，只读写用户亲手选中的那一个文件。
+     */
+    private fun registerBackupChannel(flutterEngine: FlutterEngine) {
+        val backupChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, BACKUP_CHANNEL)
+        backupChannel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "saveBackup" -> {
+                    val bytes = call.argument<ByteArray>("bytes")
+                    val name = call.argument<String>("name") ?: "mindcouncil-backup.mcbak"
+                    if (bytes == null || bytes.isEmpty()) {
+                        result.error("bad_args", "备份内容为空", null)
+                    } else if (pendingSaveResult != null) {
+                        result.error("busy", "上一次保存尚未结束", null)
+                    } else {
+                        pendingSaveBytes = bytes
+                        pendingSaveName = name
+                        pendingSaveResult = result
+                        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                            addCategory(Intent.CATEGORY_OPENABLE)
+                            type = "application/octet-stream"
+                            putExtra(Intent.EXTRA_TITLE, name)
+                        }
+                        try {
+                            startActivityForResult(intent, REQ_SAVE_BACKUP)
+                        } catch (e: Exception) {
+                            pendingSaveBytes = null
+                            pendingSaveResult = null
+                            result.error("no_picker", e.message ?: "无法打开文件选择器", null)
+                        }
+                    }
+                }
+                "pickBackup" -> {
+                    if (pendingPickResult != null) {
+                        result.error("busy", "上一次读取尚未结束", null)
+                    } else {
+                        pendingPickResult = result
+                        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                            addCategory(Intent.CATEGORY_OPENABLE)
+                            type = "*/*"
+                        }
+                        try {
+                            startActivityForResult(intent, REQ_PICK_BACKUP)
+                        } catch (e: Exception) {
+                            pendingPickResult = null
+                            result.error("no_picker", e.message ?: "无法打开文件选择器", null)
+                        }
+                    }
+                }
+                else -> result.notImplemented()
+            }
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == REQ_SAVE_BACKUP) {
+            val result = pendingSaveResult
+            val bytes = pendingSaveBytes
+            val name = pendingSaveName
+            pendingSaveResult = null
+            pendingSaveBytes = null
+            val uri = data?.data
+            if (resultCode != Activity.RESULT_OK || uri == null || bytes == null) {
+                // 用户取消：返回 null，由 Dart 层显示「已取消」而不是「失败」。
+                result?.success(null)
+                return
+            }
+            try {
+                contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
+                    ?: throw IllegalStateException("无法写入所选位置")
+                result?.success(
+                    mapOf(
+                        "name" to name,
+                        "uri" to uri.toString(),
+                        "bytes" to bytes.size
+                    )
+                )
+            } catch (e: Exception) {
+                result?.error("write_failed", e.message ?: "写入失败", null)
+            }
+            return
+        }
+        if (requestCode == REQ_PICK_BACKUP) {
+            val result = pendingPickResult
+            pendingPickResult = null
+            val uri = data?.data
+            if (resultCode != Activity.RESULT_OK || uri == null) {
+                result?.success(null)
+                return
+            }
+            try {
+                val bytes = readAllBytes(uri)
+                result?.success(
+                    mapOf(
+                        "name" to displayName(uri),
+                        "bytes" to bytes
+                    )
+                )
+            } catch (e: Exception) {
+                result?.error("read_failed", e.message ?: "读取失败", null)
+            }
+            return
+        }
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
+    /** 读取所选文件，超过上限直接失败——不把 500MB 的文件读进内存。 */
+    private fun readAllBytes(uri: Uri): ByteArray {
+        val input = contentResolver.openInputStream(uri)
+            ?: throw IllegalStateException("无法读取所选文件")
+        input.use { stream ->
+            val buffer = java.io.ByteArrayOutputStream()
+            val chunk = ByteArray(64 * 1024)
+            var total = 0
+            while (true) {
+                val read = stream.read(chunk)
+                if (read <= 0) break
+                total += read
+                if (total > MAX_BACKUP_BYTES) {
+                    throw IllegalStateException("备份文件超过 64MB 上限")
+                }
+                buffer.write(chunk, 0, read)
+            }
+            return buffer.toByteArray()
+        }
+    }
+
+    private fun displayName(uri: Uri): String {
+        try {
+            contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+                val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (index >= 0 && cursor.moveToFirst()) {
+                    val name = cursor.getString(index)
+                    if (!name.isNullOrBlank()) return name
+                }
+            }
+        } catch (_: Exception) {
+            // 查询失败不影响读取，退回 Uri 末段。
+        }
+        return uri.lastPathSegment ?: "backup.mcbak"
     }
 
     override fun onDestroy() {
@@ -319,5 +479,9 @@ class MainActivity : FlutterActivity() {
 
     private companion object {
         const val ACTION_INSTALL_RESULT = "com.mindcouncil.mind_council.INSTALL_RESULT"
+        const val BACKUP_CHANNEL = "mind_council/backup"
+        const val REQ_SAVE_BACKUP = 4001
+        const val REQ_PICK_BACKUP = 4002
+        const val MAX_BACKUP_BYTES = 64 * 1024 * 1024
     }
 }

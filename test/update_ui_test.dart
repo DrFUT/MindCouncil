@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mind_council/app/app.dart';
 import 'package:mind_council/features/settings/about_page.dart';
 import 'package:mind_council/features/settings/update_page.dart';
+import 'package:mind_council/core/constants.dart';
 import 'package:mind_council/models/update_manifest.dart';
 import 'package:mind_council/services/apk_bridge.dart';
 import 'package:mind_council/services/council_controller.dart';
@@ -145,7 +146,7 @@ void main() {
     final Text versionText = tester.widget<Text>(
       find.byKey(const Key('update_current_version')),
     );
-    expect(versionText.data, 'v0.3.0');
+    expect(versionText.data, 'v${AppConstants.version}');
     expect(find.byKey(const Key('update_check_button')), findsOneWidget);
     expect(find.byKey(const Key('update_download_button')), findsNothing);
     expect(find.textContaining('公开发行仓库'), findsOneWidget);
@@ -341,7 +342,7 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('about_update_entry')), findsOneWidget);
     expect(find.text('软件更新'), findsOneWidget);
-    expect(find.text('v0.3.0'), findsWidgets);
+    expect(find.text('v${AppConstants.version}'), findsWidgets);
     expect(find.textContaining('只写入本机存储'), findsOneWidget);
   });
 

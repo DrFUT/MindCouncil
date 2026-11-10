@@ -377,8 +377,10 @@ void main() {
       // 兼容性红线：存储键与 schemaVersion 不变。
       expect(AppConstants.storageKey, 'mind_council.state.v1');
       expect(AppConstants.schemaVersion, 2);
-      // v0.3.0 只增加更新器，不改会议记录结构，因此 version 升、schema 不升。
-      expect(AppConstants.version, '0.3.0');
+      // v0.3.0 只增加更新器、v0.4.0 只增加加密备份，都不改会议记录结构，
+      // 因此 version 升、schema 不升。这里只校验"版本号形如 x.y.z"，
+      // 不写死具体数字——否则每次发版都要改测试，改着改着就没人看了。
+      expect(RegExp(r'^\d+\.\d+\.\d+$').hasMatch(AppConstants.version), isTrue);
       // 旧议长报告缺 voteReferences 时为空列表。
       final oldReport = ChairReport.fromJson(
         jsonDecode(chairRaw()) as Map<String, dynamic>,

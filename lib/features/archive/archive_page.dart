@@ -7,6 +7,7 @@ import 'package:mind_council/core/constants.dart';
 import 'package:mind_council/features/archive/decision_detail_page.dart';
 import 'package:mind_council/features/council/session_detail_page.dart';
 import 'package:mind_council/features/proposals/proposals_page.dart';
+import 'package:mind_council/features/settings/backup_page.dart';
 import 'package:mind_council/models/council_session.dart';
 import 'package:mind_council/models/decision.dart';
 import 'package:mind_council/models/proposal.dart';
@@ -120,6 +121,41 @@ class _ArchivePageState extends State<ArchivePage> {
                 label: const Text('重置为示例数据'),
               ),
             ),
+            const SizedBox(height: 18),
+            const SectionHeader(
+              '数据',
+              subtitle: '加密备份、恢复与签名迁移前的准备',
+            ),
+            ListTile(
+              key: const Key('archive_backup_entry'),
+              onTap: () => openBackup(context),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 6,
+              ),
+              leading: const Icon(
+                Icons.lock_outline,
+                size: 19,
+                color: AppColors.textMuted,
+              ),
+              title: const Text(
+                '数据备份',
+                style: TextStyle(color: AppColors.text, fontSize: 13.5),
+              ),
+              subtitle: const Padding(
+                padding: EdgeInsets.only(top: 3),
+                child: Text(
+                  '导出加密备份 · 从备份恢复 · 换签名版本前必读',
+                  style: TextStyle(color: AppColors.textFaint, fontSize: 11),
+                ),
+              ),
+              trailing: const Icon(
+                Icons.chevron_right,
+                color: AppColors.textFaint,
+                size: 18,
+              ),
+            ),
+            const Hairline(),
             const SizedBox(height: 18),
             const SectionHeader(
               '关于',

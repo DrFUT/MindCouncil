@@ -1,16 +1,18 @@
-# 主脑议会 Mind Council — Android 软件原型 v0.3.0
+# 主脑议会 Mind Council — Android 软件原型 v0.5.0
 
 > 一款「个人 AI 决策辅助议会」原型：用户提出问题，多位拥有不同人格的议员独立分析、交叉质疑、保留分歧，由议长归纳，最终**由用户裁定**。
 >
-> **v0.3.0 只做一件事**：给这个只在本地装着跑的原型，补上一条**能长期维护的发行链**——私有源码仓库 + 公开发行仓库 + GitHub Actions 自动构建签名发布，以及 App 内的更新器（档案 → 关于主脑议会 → 软件更新）。
+> **v0.5.0 只做一件事**：给这个 App 换上一条**能长期用下去的正式签名身份**，并且保证换签名的过程中**你的历史会议记录不会丢**。为此新增了「加密备份导出 / 导入」（档案 → 数据备份），并因为签名变了，v0.3.0 及更早版本**必须先卸载再装**——卸载前先导一份备份，装完再导回去。完整步骤见 `docs/migration/MIGRATION_GUIDE.md`。
 >
-> 更新器不做「静默升级」：检查 → 你看更新日志 → 你点下载 → 五层校验（体积 / SHA-256 / 包名 / versionCode / 签名证书）→ 交给**系统安装程序**，由系统的确认界面决定装不装。任何一层校验不过就停在那里，不会「跳过继续装」。
+> 为什么不能直接覆盖安装：Android 只允许签名相同的 APK 覆盖升级，这是系统级保护，没有绕过办法（除非 root）。前四个版本用的是 Flutter 默认 debug 证书，那张证书不能作为长期发行身份。所以这次拆成两步——**v0.4.0 保持旧证书**（能覆盖 v0.3.0，负责把数据导出来），**v0.5.0 换正式证书**（负责从今往后的所有版本，可以一直覆盖升级）。
+>
+> **v0.3.0 的发行链全部保留**：私有源码仓库 + 公开发行仓库 + GitHub Actions 自动构建签名发布 + App 内更新器（档案 → 关于主脑议会 → 软件更新）。更新器不做「静默升级」：检查 → 你看更新日志 → 你点下载 → 五层校验（体积 / SHA-256 / 包名 / versionCode / 签名证书）→ 交给**系统安装程序**，由系统的确认界面决定装不装。任何一层校验不过就停在那里，不会「跳过继续装」。唯一的变化是钉扎的证书指纹换成了正式证书，并且遇到「本机是旧 debug 证书」时会明确提示「需要迁移」而不是报签名冲突。
 >
 > v0.1.0 的本地模拟议事、v0.2.0 的真实 AI 议事、v0.2.1 的表决卡**全部保留，没有重写**。**默认仍是模拟议事**；只有你在「模型配置」里填好服务地址、密钥、模型名，并显式切到「真实 AI 议事」，才会把议题文本发给那个服务。
 >
 > **权力边界（未改动）**：无论模拟还是真实 AI，议会都只提供建议，最终决定权始终属于用户；不自动付款、不发送消息、不执行现实操作、不读取其它 App 的私人数据；AI 立场是模型生成的观点，不代表客观事实或统计投票结果。
 >
-> ⚠️ **签名阻塞（未擅自处理）**：v0.1.0 / v0.2.0 / v0.2.1 / v0.3.0 四个 APK 用的都是同一张 **debug 证书**（指纹 `78428665…f51948`）。它保证了你现在能直接覆盖安装、不丢会议记录与 API Key，但它**不是长期正式发行密钥**。迁移方案与三种选择的代价写在 `docs/SIGNING-MIGRATION.md`，等你确认后才会动。
+> ✅ **签名已迁移（v0.5.0）**：正式发布证书 RSA 3072 / SHA256withRSA，`CN=Mind Council Release`，有效期至 2056-11-02，SHA-256 `fa12d315…521f`。私钥在项目目录之外，不入 Git、不上发行仓库，口令只在你自己的密码管理器里（见 `docs/migration/RELEASE_SIGNING_RECORD.md`，该文档只记录公开身份信息，不含任何口令）。
 
 ---
 
@@ -18,19 +20,23 @@
 
 | 项目 | 内容 |
 |---|---|
-| v0.3.0 安装包 | `MindCouncil-Android-Prototype-v0.3.0.apk`（项目根目录，54,824,796 字节） |
+| **v0.5.0 安装包（当前）** | `MindCouncil-v0.5.0.apk`（项目根目录，55,415,116 字节，**正式证书签名**） |
+| **v0.4.0 迁移中转包** | `MindCouncil-Android-Prototype-v0.4.0.apk`（55,415,116 字节，**仍是旧 debug 证书**，用于覆盖 v0.3.0 导出备份） |
+| v0.3.0 安装包 | `MindCouncil-Android-Prototype-v0.3.0.apk`（**保留未改动**，SHA-256 `0cb00107…8a47e5`） |
 | v0.2.1 安装包 | `MindCouncil-Android-Prototype-v0.2.1.apk`（**保留未改动**，SHA-256 `c7f126ce…98618bc7`） |
 | v0.2.0 安装包 | `MindCouncil-Android-Prototype-v0.2.0.apk`（**保留未改动**，SHA-256 `b5a979f8…24ae3357`） |
 | v0.1.0 安装包 | `MindCouncil-Android-Prototype-v0.1.0.apk`（**保留未改动**，SHA-256 `0573dfa1…5f0bf2cac`） |
-| 包名 | `com.mindcouncil.mind_council` |
-| 版本 | `0.3.0+4`（`versionCode 4`） |
+| 包名 | `com.mindcouncil.mind_council`（全程未变，所以数据能接上） |
+| 版本 | v0.5.0 = `0.5.0+6`（`versionCode 6`）；v0.4.0 = `0.4.0+5`（`versionCode 5`） |
 | 应用名 | 主脑议会 |
 | 最低系统 | Android 7.0+（`minSdk 24`；`targetSdk / compileSdk 36`） |
 | 支持 ABI | `arm64-v8a` / `armeabi-v7a` / `x86_64` |
-| APK 签名 | v2 签名有效；**仍是 Flutter 默认 debug keystore**（与前三版同一张证书，可覆盖安装） |
-| SHA-256（v0.3.0） | `0cb0010767bd3ef15a77f21f3eff57bcbc1545628285d959989f6128be8a47e5` |
-| 安装 | `adb install -r MindCouncil-Android-Prototype-v0.3.0.apk`，或直接在手机上打开 APK 安装 |
-| 权限 | `INTERNET` + `REQUEST_INSTALL_PACKAGES`（应用内更新必需）+ AndroidX 自动生成的 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` |
+| APK 签名（v0.5.0） | v2 签名有效；`CN=Mind Council Release` / RSA 3072 / SHA-256 `fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f` |
+| SHA-256（v0.5.0） | `b6ff8edd7ee4fda0baace8f1b0f8b18cebe1443828b1af2d53c8cbd3167abdec` |
+| SHA-256（v0.4.0） | `14850f89461814059ab32193f5a8bd0a835f615653c5f33c9483b7d181d36a57` |
+| 安装（v0.5.0） | **必须先卸载旧版**：`adb uninstall com.mindcouncil.mind_council` 再 `adb install MindCouncil-v0.5.0.apk`。卸载前先导出加密备份 |
+| 权限 | `INTERNET` + `REQUEST_INSTALL_PACKAGES`（应用内更新必需）+ AndroidX 自动生成的 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`；备份走系统文件选择器（SAF），**不需要**存储权限 |
+
 
 > **`INTERNET` 权限说明**：v0.1.0 release 包刻意不申请网络权限；v0.2.0 为支持用户自己配置的 OpenAI-compatible 模型服务，在 `android/app/src/main/AndroidManifest.xml` 中补上该权限。它**只用于**访问用户在配置页填写的地址；默认的模拟议事完全离线，不发请求。`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` 是 AndroidX Core 为动态广播接收器自动加入的签名级权限，不涉及网络、位置、通讯录或任何私人数据。
 
@@ -64,7 +70,7 @@
 
 ```
 mind_council/
-├── lib/                              # 59 个 Dart 文件，约 12,311 行
+├── lib/                              # 74 个 Dart 文件，约 17,785 行
 │   ├── main.dart                     # 入口：先恢复本地数据再渲染
 │   ├── app/                          # MaterialApp、InheritedNotifier 状态注入、跳转
 │   ├── core/                         # 常量（版本 / 存储键 / 权力边界 / AI 标识）、JSON 容错、id
@@ -89,11 +95,16 @@ mind_council/
 │       └── settings/ai_config_page.dart   # v0.2.0：模型配置页
 ├── assets/mindlings/                 # 56 张原创像素角色 PNG + manifest.json
 ├── tooling/                          # 像素角色 / 桌面图标生成器（纯 Python 标准库）
-├── test/                             # 6 组测试、65 项（新增 vote_readability_test.dart 15 项）
-├── android/                          # Flutter 生成的 Android 工程（main manifest 补 INTERNET）
+├── test/                             # 14 组测试、215 项（含 backup_* 五组 + 迁移演练）
+├── docs/                             # 更新器协议 + migration/（盘点、签名记录、迁移手册、CI Secrets）
+├── tool/                             # 清单校验器 + GitHub Secrets 配置脚本
+├── android/                          # Flutter 生成的 Android 工程（main manifest 补 INTERNET / REQUEST_INSTALL_PACKAGES）
 ├── MindCouncil-Android-Prototype-v0.1.0.apk   # v0.1.0 交付包（保留）
 ├── MindCouncil-Android-Prototype-v0.2.0.apk   # v0.2.0 交付包（保留）
-├── MindCouncil-Android-Prototype-v0.2.1.apk   # v0.2.1 当前交付包
+├── MindCouncil-Android-Prototype-v0.2.1.apk   # v0.2.1 交付包（保留）
+├── MindCouncil-Android-Prototype-v0.3.0.apk   # v0.3.0 交付包（保留）
+├── MindCouncil-Android-Prototype-v0.4.0.apk   # v0.4.0 迁移中转包（旧 debug 签名）
+├── MindCouncil-v0.5.0.apk             # v0.5.0 当前交付包（正式签名）
 └── README.md
 ```
 
@@ -139,7 +150,7 @@ mind_council/
 第 3 节全部页面与闭环；v0.2.0 的真实模型网关、密钥安全存储、连接测试、议员独立提示词、动态调度器、事件流执行器、结构化议长报告、失败 / 重试 / 取消、双引擎标识；v0.2.1 的结构化表决协议、紧凑表决卡、完整论证折叠与收起、议长引用真实投票、新旧记录兼容、议事记录去重、提示词字数与口语化约束。
 
 ### ✅ 已测试通过（本机）
-`flutter analyze` 0 issues；`flutter test` **65/65 通过**（v0.1.0 30 项 + v0.2.0 20 项 + v0.2.1 15 项）；debug / release APK 构建成功；包名版本、权限、签名、随包素材、SHA-256 全部核验。详见第 5 节。
+`flutter analyze` 0 issues；`flutter test` **65/65 通过**（v0.2.1 当时的口径；当前为 215/215，见 §16.5）；debug / release APK 构建成功；包名版本、权限、签名、随包素材、SHA-256 全部核验。详见第 5 节。
 
 ### ❌ 未实现（本版本）
 真实外部事实核查 / 联网检索、多模型供应商并行路由与计费、真实长期向量记忆、主动提案的事件源、云端同步 / 账号体系、正式发布 keystore、adaptive icon、自动付款 / 消息 / 日历 / 天气 / 票务集成、复杂逐帧动画、多语言。
@@ -528,3 +539,96 @@ v0.2.1 补充：表决卡里的「赞成 / 反对」是议员观点，不是你�
 2. **`RELEASES_REPO_TOKEN`**：需要在 GitHub 建 fine-grained PAT（仅 `MindCouncil-Releases` 的 `Contents: Read and write`），否则正式发布步骤会被闸门拦住。
 3. **真机安装验收**：本机没有 Android 设备/模拟器，安装与覆盖升级只做了单元与 Widget 层验证，**未在真机执行**。
 4. 首次真正的 `v0.3.0` 公开发布未执行（等签名决定）——现在走 dry-run 只构建不发布。
+
+---
+
+## 16. v0.4.0 / v0.5.0：正式签名迁移与加密备份
+
+### 16.1 为什么要拆成两个包
+
+Android 只允许**签名相同**的 APK 覆盖升级，这是系统级保护。前四个版本用的是 Flutter 默认 debug 证书（`78428665…f51948`），它能让用户一路覆盖升级，但不能作为长期发行身份——证书在别人手里，任何拿到那个 debug keystore 的人都能签出一个「看起来是你发的更新」。
+
+所以真正的问题不是「换不换证书」，而是「换的时候怎么不丢数据」。拆成两步：
+
+| 版本 | 签名 | 干什么 | 能不能覆盖上一版 |
+|---|---|---|---|
+| v0.3.0 及更早 | debug `78428665…f51948` | 历史版本 | 能，一路覆盖 |
+| **v0.4.0** | debug `78428665…f51948`（不变） | 装上它，把数据**加密导出** | ✅ 能覆盖 v0.3.0 |
+| **v0.5.0** | 正式 `fa12d315…521f` | 从今往后的正式版本，导入备份继续用 | ❌ 必须先卸载 v0.4.0 |
+
+一句话记住：**v0.4.0 负责把东西拿出来，v0.5.0 负责从今往后。**
+
+### 16.2 加密备份做了什么
+
+**格式**（`docs/migration/DATA_INVENTORY.md` 有完整字段级盘点）
+
+- 文件后缀 `.mcbak`，内容是三行纯文本：`MCBAK/1` + base64(头部 JSON) + base64(密文‖GCM 标签)。不是 zip，不引入打包依赖，用文本编辑器能看出「这是个加密文件」但看不到任何内容。
+- 密钥派生：PBKDF2-HMAC-SHA256，21 万次迭代，16 字节随机盐（已用 RFC 标准向量验证实现正确）。
+- 加密：AES-256-GCM，12 字节随机 nonce，认证标签覆盖密文 + 头部身份字段。
+- 头部里存的是**你本来就会看见的信息**：格式版本、数据 schema 版本、导出时间、各表条数、KDF 参数、盐、nonce、密文长度与摘要。改任何一位（包括盐和参数）都会让解密失败，不会被悄悄降级成弱加密。
+
+**边界**
+
+- 备份里**没有 API Key**。它只存在 Android `EncryptedSharedPreferences`，不进 `AppState`、不进备份、不进日志、不进界面。导入后需要重新填一次。
+- 导入是**整体替换**，不是合并。合并要在 6 处引用（发言的讲者、表决的议员、提案的发起人、决议的依据……）上静默重映射 ID，一旦映射出错，你就没法确认「这条发言到底是谁说的」——那比丢数据更糟。
+- 导入前必须通过校验：`seeded` 必须为 true、议员列表不能为空（否则下次启动会被「首次运行播种」冲掉）、ID 不能重复、所有引用必须存在、`artId` 必须匹配 `^[A-Za-z0-9_]{1,32}$`（防路径穿越）、条数必须和头部对得上、`schemaVersion` 不能比本机新。
+- 写入是原子的：写盘前存一份回滚日志 → 写入 → **回读并逐字段深度比对** → 不一致就回滚 → 成功后清日志。中途被系统杀掉，下次启动会先读日志尝试恢复。
+
+### 16.3 新增文件
+
+| 文件 | 职责 |
+|---|---|
+| `lib/core/backup_config.dart` | 格式契约常量（魔数、版本、算法名、迭代次数、随机数长度、体积上限、建议文件名） |
+| `lib/models/backup_manifest.dart` | 头部模型 + 25 个问题码 + AAD 序列化 |
+| `lib/services/backup_crypto.dart` | PBKDF2 派生、AES-GCM 封装 / 解封、参数合法性、失败分类 |
+| `lib/services/backup_validator.dart` | 载荷深度校验（结构、唯一性、6 条引用规则、条数交叉核对） |
+| `lib/services/backup_service.dart` | 导出（含导出后立即回读自检）、只读头、容器编解码、深度比对 |
+| `lib/services/backup_import_service.dart` | 导入（校验闸门 → 回滚日志 → 写入 → 回读 → 恢复模型配置 → 清日志）、崩溃恢复 |
+| `lib/services/backup_file_gateway.dart` | 文件读写抽象（MethodChannel 实现 + 测试内存实现） |
+| `lib/features/settings/backup_page.dart` | 数据备份页（概览 / 导出 / 导入预览 / 覆盖确认 / 结果报告） |
+| `docs/migration/DATA_INVENTORY.md` | 数据盘点：6 个存储键、必迁字段、可重建字段、6 条引用规则、15 个易漏字段 |
+| `docs/migration/RELEASE_SIGNING_RECORD.md` | 证书公开身份记录（不含口令） |
+| `docs/migration/MIGRATION_GUIDE.md` | 换签名操作手册（9 节，含故障排查表） |
+| `docs/migration/CI_SECRETS.md` | GitHub Secrets / Variables 配置与 dry-run 验证方法 |
+| `tool/setup_release_secrets.ps1` | Secrets 配置脚本（运行时读文件、口令经 stdin、临时文件即删、不含任何密钥字面量） |
+
+### 16.4 修改文件
+
+| 文件 | 改了什么 |
+|---|---|
+| `lib/services/storage_service.dart` | 新增回滚日志键、原始读写、`recoverJournalIfNeeded()` |
+| `lib/services/council_controller.dart` | `init()` 最先执行日志恢复（必须在 `load()` 之前）；新增 `reloadFromStorage()` |
+| `lib/services/ai_config_service.dart` | 新增 `restoreImported()`：只写非敏感字段，不写 / 不清密钥 |
+| `android/.../MainActivity.kt` | 新增 `mind_council/backup` 通道：`saveBackup` / `pickBackup`（系统文件选择器，64MB 上限） |
+| `lib/features/archive/archive_page.dart` | 「数据」分区 + 数据备份入口 |
+| `lib/core/update_config.dart` | 钉扎指纹换成正式证书；新增历史 debug 证书集合与 `requiresSignatureMigration()` |
+| `lib/services/update_service.dart` | 新增 `signatureMigrationRequired` 失败码；证书不一致时先判断是不是迁移场景 |
+| `android/app/build.gradle.kts` | 签名配置支持项目外的 `MINDCOUNCIL_KEY_PROPERTIES` 环境变量，并打印配置来源 |
+| `lib/core/constants.dart` / `pubspec.yaml` | 版本 `0.5.0+6`；新增 `cryptography: ^2.7.0` |
+| `test/widget_test.dart` | 新增「档案 → 数据备份」路径；「关于」测试改用不依赖动画静止的等待方式 |
+
+**没有动**：会议 / 议员 / 提案 / 决议 / 表决的数据模型与序列化、`storageKey`、`schemaVersion`、模型网关、调度器、表决协议、模拟与真实双引擎。
+
+### 16.5 本次验证结果
+
+| 项目 | 结果 |
+|---|---|
+| `flutter analyze` | ✅ 0 issues |
+| `flutter test` | ✅ **215 / 215 通过**（原 130 + 新增 85） |
+| 加密实现正确性 | ✅ PBKDF2 与 RFC 标准向量逐字节一致（1 次 / 4096 次迭代两组） |
+| 备份往返 | ✅ 全字段深度比对一致，含换行 / 引号 / emoji / 旧版无 `votes` 的记录 |
+| 伪造与篡改 | ✅ 13 种篡改（改密文、改标签、改盐、改参数、改条数、改版本、截断、空文件……）全部拒绝 |
+| 导入回滚 | ✅ 写盘失败 / 回读不一致都会回滚；回滚本身失败时给出中文提示而非底层异常 |
+| 合成数据迁移演练 | ✅ v0.5.0 新装 → 播种 → 导入 → 二次冷启动，数据未被重新播种冲掉 |
+| v0.4.0 APK | ✅ 55,415,116 B，`0.4.0` / `versionCode 5`，v2 有效，证书 `78428665…f51948` |
+| v0.5.0 APK | ✅ 55,415,116 B，`0.5.0` / `versionCode 6`，v2 有效，证书 `fa12d315…521f` |
+| 旧包未动 | ✅ v0.1.0 / v0.2.0 / v0.2.1 / v0.3.0 四个 APK 哈希与之前一致 |
+| GitHub Secrets 实际写入 | ⬜ **未执行** — 需要有仓库写权限的账号，见 `docs/migration/CI_SECRETS.md` |
+| `release.yml` dry-run | ⬜ **未执行** — 依赖上一条 |
+| 真机迁移演练 | ⬜ **未执行** — 本机无 Android 设备 / 模拟器 |
+
+### 16.6 留给你的三件事
+
+1. **口令**：`keystore-password.txt` 与 `key.properties` 里的口令存进密码管理器，然后删掉这两个明文文件。
+2. **异地备份**：keystore 已经有两份（同盘 + 异盘），再往 U 盘或网盘放一份。**丢了 keystore 就永远无法再发能覆盖升级的新版本**，只能让所有用户卸载重装。
+3. **CI Secrets**：`docs/migration/CI_SECRETS.md` 第 2 节有命令，跑完先走一次 dry-run，确认 runner 上还原出的指纹是 `fa12d315…521f` 而不是 `78428665…` 或 `afff71eb…`。

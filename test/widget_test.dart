@@ -151,11 +151,37 @@ void main() {
     await tapTab(tester, '档案');
 
     final entry = find.byKey(const Key('archive_about_entry'));
-    await tester.scrollUntilVisible(entry, 200);
+    await tester.scrollUntilVisible(entry, 240);
+    // 档案页比一屏长，条目可能只「找到」但仍在底部导航栏后面；
+    // ensureVisible 才会把它真正推进可点击区域。
+    await tester.ensureVisible(entry);
+    await tester.pump();
     await tester.tap(entry);
-    await tester.pumpAndSettle();
+    // 这里不用 pumpAndSettle：档案页上有常驻动画，settle 永远等不到静止。
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('关于主脑议会'), findsWidgets);
     expect(find.byKey(const Key('about_update_entry')), findsOneWidget);
+  });
+
+  testWidgets('档案页可以进入「数据备份」', (WidgetTester tester) async {
+    final controller = await boot();
+    await pumpApp(tester, controller);
+    await tapTab(tester, '档案');
+
+    final entry = find.byKey(const Key('archive_backup_entry'));
+    await tester.scrollUntilVisible(entry, 240);
+    await tester.ensureVisible(entry);
+    await tester.pump();
+    await tester.tap(entry);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('数据备份'), findsWidgets);
+    // 备份页必须展示「当前本机数据」与导出入口，而不是一个空壳页面。
+    expect(find.byKey(const Key('backup_overview')), findsOneWidget);
+    expect(find.byKey(const Key('backup_export_button')), findsOneWidget);
+    expect(find.byKey(const Key('backup_pick_button')), findsOneWidget);
   });
 }

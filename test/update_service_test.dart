@@ -361,6 +361,104 @@ void main() {
       await other.dispose();
     });
 
+    test('本机是历史 debug 证书、目标是正式证书时，给出「需要迁移」而不是含糊的签名冲突', () async {
+      // 这正是 v0.3.0/v0.4.0 用户升级到正式签名版时的真实情形：
+      // Android 不允许跨签名覆盖安装，所以必须把话说明白，让用户先备份再卸载。
+      final UpdateManifest m = UpdateManifest.parse(
+        manifestJson(signingCert: certA),
+      );
+      final FakeApkBridge legacy = FakeApkBridge(
+        installed: fakeInstalled(cert: legacyCert),
+      );
+      await expectLater(
+        service(withBridge: legacy).downloadAndVerify(
+          manifest: m,
+          currentVersionCode: 3,
+          installed: legacy.installed,
+        ),
+        throwsA(
+          isA<UpdateException>()
+              .having(
+                (UpdateException e) => e.code,
+                'code',
+                UpdateFailureCode.signatureMigrationRequired,
+              )
+              .having(
+                (UpdateException e) => e.userMessage,
+                'message',
+                allOf(
+                  contains('导出加密备份'),
+                  contains('卸载旧版'),
+                  contains('API Key'),
+                ),
+              ),
+        ),
+      );
+      await legacy.dispose();
+    });
+
+    test('迁移场景同样不会调用安装程序，也不会留下半成品', () async {
+      final UpdateManifest m = UpdateManifest.parse(
+        manifestJson(signingCert: certA),
+      );
+      final FakeApkBridge legacy = FakeApkBridge(
+        installed: fakeInstalled(cert: legacyCert),
+      );
+      final UpdateService s = service(withBridge: legacy);
+      await expectLater(
+        s.downloadAndVerify(
+          manifest: m,
+          currentVersionCode: 3,
+          installed: legacy.installed,
+        ),
+        throwsA(isA<UpdateException>()),
+      );
+      expect(legacy.installCalls, 0);
+      expect(filesInTemp(), isEmpty, reason: '校验失败的文件必须删干净');
+      await legacy.dispose();
+    });
+
+    test('历史 debug 证书升级到「另一张非正式证书」仍按普通签名冲突处理', () async {
+      // 不能因为「本机是 debug 证书」就放松成「任何新证书都算迁移」。
+      final UpdateManifest m = UpdateManifest.parse(
+        manifestJson(signingCert: certB),
+      );
+      final FakeApkBridge legacy = FakeApkBridge(
+        installed: fakeInstalled(cert: legacyCert),
+      );
+      await expectLater(
+        service(withBridge: legacy).downloadAndVerify(
+          manifest: m,
+          currentVersionCode: 3,
+          installed: legacy.installed,
+        ),
+        throwsA(
+          isA<UpdateException>().having(
+            (UpdateException e) => e.code,
+            'code',
+            UpdateFailureCode.signatureMismatch,
+          ),
+        ),
+      );
+      await legacy.dispose();
+    });
+
+    test('已装正式证书时，同证书的新版本可以正常通过', () async {
+      final UpdateManifest m = UpdateManifest.parse(
+        manifestJson(signingCert: certA),
+      );
+      final FakeApkBridge same = FakeApkBridge(
+        installed: fakeInstalled(cert: certA),
+      );
+      final VerifiedApk apk = await service(withBridge: same).downloadAndVerify(
+        manifest: m,
+        currentVersionCode: 3,
+        installed: same.installed,
+      );
+      expect(apk.signingCertificateSha256, certA);
+      await same.dispose();
+    });
+
     test('拒绝降级：清单版本不高于本机时直接失败', () async {
       final UpdateManifest m = UpdateManifest.parse(manifestJson());
       await expectLater(
@@ -480,6 +578,69 @@ void main() {
       ]);
       expect(events.last.isTerminal, isTrue);
       expect(events[1].isTerminal, isFalse);
+    });
+  });
+
+  group('v0.4.0 签名身份常量', () {
+    test('正式证书与历史 debug 证书是两张不同的证书', () {
+      expect(
+        UpdateConfig.releaseSigningCertificateSha256.length,
+        64,
+        reason: 'SHA-256 十六进制必须 64 位',
+      );
+      expect(
+        UpdateConfig.legacyDebugSigningCertificates
+            .contains(UpdateConfig.releaseSigningCertificateSha256),
+        isFalse,
+      );
+      expect(UpdateConfig.isLegacyDebugCertificate(legacyCert), isTrue);
+      expect(UpdateConfig.isReleaseCertificate(certA), isTrue);
+    });
+
+    test('钉扎指纹就是正式证书（不再留空）', () {
+      expect(
+        UpdateConfig.pinnedSigningCertificateSha256,
+        UpdateConfig.releaseSigningCertificateSha256,
+      );
+    });
+
+    test('只有「历史 debug → 正式」才算迁移', () {
+      expect(
+        UpdateConfig.requiresSignatureMigration(
+          installedFingerprint: legacyCert,
+          targetFingerprint: certA,
+        ),
+        isTrue,
+      );
+      // 反向、同证书、陌生证书都不算迁移。
+      expect(
+        UpdateConfig.requiresSignatureMigration(
+          installedFingerprint: certA,
+          targetFingerprint: legacyCert,
+        ),
+        isFalse,
+      );
+      expect(
+        UpdateConfig.requiresSignatureMigration(
+          installedFingerprint: certA,
+          targetFingerprint: certA,
+        ),
+        isFalse,
+      );
+      expect(
+        UpdateConfig.requiresSignatureMigration(
+          installedFingerprint: legacyCert,
+          targetFingerprint: certB,
+        ),
+        isFalse,
+      );
+      expect(
+        UpdateConfig.requiresSignatureMigration(
+          installedFingerprint: null,
+          targetFingerprint: certA,
+        ),
+        isFalse,
+      );
     });
   });
 }

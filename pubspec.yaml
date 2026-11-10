@@ -1,7 +1,7 @@
 name: mind_council
 description: "主脑议会 Mind Council — 个人 AI 决策辅助系统（模拟议事 + OpenAI-compatible 真实 AI 议事）"
 publish_to: 'none'
-version: 0.3.0+4
+version: 0.5.0+6
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -14,6 +14,9 @@ dependencies:
   flutter_secure_storage: ^9.2.4
   # v0.3.0 更新器：流式计算下载文件的 SHA-256，避免把 50MB APK 读进内存。
   crypto: ^3.0.3
+  # v0.4.0 加密备份：AES-256-GCM 认证加密 + PBKDF2-HMAC-SHA256 口令派生。
+  # 只用成熟实现，不自研密码学原语。
+  cryptography: ^2.7.0
 
 dev_dependencies:
   flutter_test:

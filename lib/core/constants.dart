@@ -5,10 +5,11 @@
 class AppConstants {
   static const String appName = '主脑议会';
   static const String appNameEn = 'Mind Council';
-  static const String version = '0.3.0';
+  static const String version = '0.5.0';
   // v0.2.1 新增的 votes 是可选字段，旧记录缺字段时读为空列表即可兼容，
   // 无需数据迁移，因此存储键与 schemaVersion 都不变；v0.3.0 只增加更新器，
-  // 不触碰会议记录结构，schemaVersion 继续为 2。
+  // 不触碰会议记录结构；v0.4.0 只增加「加密备份」，备份是额外产物、
+  // 不改动已落盘的 AppState 结构，因此 schemaVersion 继续为 2。
   static const int schemaVersion = 2;
 
   /// 保持 v1 键名不变：v0.1.0 用户升级后，历史会议、裁定与议员资料无损恢复。
