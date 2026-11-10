@@ -110,12 +110,22 @@ jobs:
           set -euo pipefail
           mkdir -p android/app/keystore
           KS=android/app/keystore/release.jks
-          # Secret 里的 Base64 经常被 CRLF、折行、首尾空白污染。
+          # Secret 里的 Base64 经常被 CRLF、折行、首尾空白，甚至 UTF-8 BOM 污染。
           # 不清洗直接 base64 -d，只会写出半截文件，然后在五分钟后的签名步骤
           # 报一个完全看不出病因的错（2026-11-10 就是这么卡住的）。
-          if ! printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d ' \t\r\n' | base64 -d > "$KS" 2>/tmp/b64.err; then
-            echo "::error::ANDROID_KEYSTORE_BASE64 不是合法 Base64：$(cat /tmp/b64.err)"
-            echo "常见原因：复制时带进了换行或回车、内容被截断、或混入了 Base64 之外的内容。"
+          B64_CLEAN="$(printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d ' \t\r\n')"
+          echo "Base64 长度：${#B64_CLEAN} 字符"
+          if ! printf '%s' "$B64_CLEAN" | grep -qE '^[A-Za-z0-9+/=]+$'; then
+            BAD_COUNT="$(printf '%s' "$B64_CLEAN" | tr -d 'A-Za-z0-9+/=' | wc -c | tr -d ' ')"
+            BAD_BYTES="$(printf '%s' "$B64_CLEAN" | tr -d 'A-Za-z0-9+/=' | head -c 8 | od -An -tx1 | tr -s ' ' | sed 's/^ //')"
+            echo "::error::ANDROID_KEYSTORE_BASE64 含 ${BAD_COUNT} 个非 Base64 字符，首个非法字节：${BAD_BYTES}"
+            echo "对照：ef bb bf = UTF-8 BOM；e3/e4 = 中文标点或全角字符；22 = 引号。"
+            echo "请用 tool/update_keystore_secret.ps1 重新上传，它生成的是一定能解码的单行 ASCII Base64。"
+            exit 1
+          fi
+          if ! printf '%s' "$B64_CLEAN" | base64 -d > "$KS" 2>/tmp/b64.err; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 解码失败：$(cat /tmp/b64.err)"
+            echo "常见原因：内容被截断，或尾部没有对齐到 4 的倍数。"
             exit 1
           fi
           KS_SIZE=$(stat -c%s "$KS")
