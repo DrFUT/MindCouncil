@@ -117,7 +117,7 @@ jobs:
           echo "Base64 长度：${#B64_CLEAN} 字符"
           if ! printf '%s' "$B64_CLEAN" | grep -qE '^[A-Za-z0-9+/=]+$'; then
             BAD_COUNT="$(printf '%s' "$B64_CLEAN" | tr -d 'A-Za-z0-9+/=' | wc -c | tr -d ' ')"
-            BAD_BYTES="$(printf '%s' "$B64_CLEAN" | tr -d 'A-Za-z0-9+/=' | head -c 8 | od -An -tx1 | tr -s ' ' | sed 's/^ //')"
+            BAD_BYTES="$(printf '%s' "$B64_CLEAN" | tr -d 'A-Za-z0-9+/=' | head -c 3 | od -An -tx1 | tr -s ' ' | sed 's/^ //')"
             echo "::error::ANDROID_KEYSTORE_BASE64 含 ${BAD_COUNT} 个非 Base64 字符，首个非法字节：${BAD_BYTES}"
             echo "对照：ef bb bf = UTF-8 BOM；e3/e4 = 中文标点或全角字符；22 = 引号。"
             echo "请用 tool/update_keystore_secret.ps1 重新上传，它生成的是一定能解码的单行 ASCII Base64。"
