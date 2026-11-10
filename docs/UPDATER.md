@@ -97,7 +97,16 @@ MethodChannel：`mind_council/updater`
 * 签名 keystore 只在 CI 里临时解码、构建后 `rm`；仓库里只有 `*.jks` 的忽略规则，没有密钥本体。
 * 发行仓库只放 `MindCouncil-vX.Y.Z.apk`、`SHA256SUMS.txt`、`update-manifest.json`、`release-notes.md`，不含源码、不含用户数据。
 
-## 7. 测试覆盖（`flutter test`）
+## 7. 本地校验清单（发布后自查）
+
+```bash
+dart run tool/validate_manifest.dart ../MindCouncil-Releases/update-manifest.json
+```
+
+用 App 自己的解析器把清单过一遍，退出码 0 才算通过；不通过会逐条打印问题码。
+CI 的 dry-run 产物也可以这样验：`gh run download <run-id> -n mindcouncil-dry-run-v<ver> -D /tmp/dry` 之后指向 `update-manifest.json`。
+
+## 8. 测试覆盖（`flutter test`）
 
 | 文件 | 覆盖 |
 |---|---|
