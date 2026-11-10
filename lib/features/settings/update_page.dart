@@ -452,7 +452,7 @@ class _UpdatePageState extends State<UpdatePage> {
           color: AppColors.green,
           title: '已是最新稳定版',
           body: _result?.manifest == null
-              ? '当前没有可安装的更新。'
+              ? (_message.isEmpty ? '当前没有可安装的更新。' : _message)
               : '线上稳定版为 v${_result!.manifest!.versionName}，与本机一致。',
           key: const Key('update_up_to_date'),
         );

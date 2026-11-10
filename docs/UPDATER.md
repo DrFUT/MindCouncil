@@ -102,7 +102,7 @@ MethodChannel：`mind_council/updater`
 | 文件 | 覆盖 |
 |---|---|
 | `test/update_manifest_test.dart` | 23 项：16 字段全绿用例 + 每个字段的非法用例 + 多错误并报 + 指纹归一化 + 往返序列化 |
-| `test/update_service_test.dart` | 24 项：有更新 / 已最新 / 本机更新 / 设备不兼容 / 5xx / 连接异常 / 超时 / Draft / Pre-release / JSON 损坏 / 下载成功 / 体积不符 / 截断 / SHA 不符 / 取消 / 包名不符 / versionCode 不符 / 签名与清单不符 / 签名与本机不符 / 降级 / 非白名单地址 / 404 / APK 损坏 / 安装事件映射 |
+| `test/update_service_test.dart` | 25 项：有更新 / 已最新 / 本机更新 / 设备不兼容 / 5xx / 连接异常 / 超时 / Draft / Pre-release / JSON 损坏 / 下载成功 / 体积不符 / 截断 / SHA 不符 / 取消 / 包名不符 / versionCode 不符 / 签名与清单不符 / 签名与本机不符 / 降级 / 非白名单地址 / 清单 404 / APK 404 / APK 损坏 / 安装事件映射 |
 | `test/update_ui_test.dart` | 16 项：当前版本展示 / 新版本卡 / 已最新 / 网络错误重试 / 安装权限引导 / 下载→校验→调用安装 / 取消下载 / 校验失败不调用安装 / 安装成功 / 取消安装 / 签名冲突 / 关于页入口 / 启动检查提示 / 已最新不打扰 / 关闭开关不发请求 / 12 小时内不重复请求 |
 
 测试用 `FakeApkBridge` + `MockClient` + 真实临时目录，**不需要真机**；UI 测试的下载器是替身（`testWidgets` 的 FakeAsync 推不动真实文件 I/O），真实下载与五层校验由 service 层用真实临时目录覆盖。

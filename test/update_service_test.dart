@@ -108,6 +108,15 @@ void main() {
       expect(r.message, UpdateFailureCode.timeout.userMessage);
     });
 
+    test('HTTP 404（发行仓库还没有稳定版）按「暂无可用版本」处理，不报错', () async {
+      final UpdateCheckResult r = await service(
+        client: buildClient(manifestStatus: 404),
+      ).checkForUpdate(currentVersionCode: 3, deviceSdkInt: 34);
+      expect(r.status, UpdateCheckStatus.upToDate);
+      expect(r.hasUpdate, isFalse);
+      expect(r.message, contains('暂时没有可用的稳定版本'));
+    });
+
     test('Draft 清单被拒绝，不会当成可更新版本', () async {
       final UpdateCheckResult r = await service(
         client: buildClient(manifest: manifestJson(draft: true)),

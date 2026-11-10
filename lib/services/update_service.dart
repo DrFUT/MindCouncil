@@ -193,6 +193,16 @@ class UpdateService {
       );
     }
 
+    if (response.statusCode == 404) {
+      // 发行仓库还没有任何正式稳定版（例如刚建仓、或只有预发布）。
+      // 这不是故障，不该在用户面前报错，按「暂无可用版本」处理。
+      return UpdateCheckResult(
+        status: UpdateCheckStatus.upToDate,
+        checkedAt: checkedAt,
+        message: '公开发行仓库暂时没有可用的稳定版本。',
+      );
+    }
+
     if (response.statusCode != 200) {
       return UpdateCheckResult(
         status: UpdateCheckStatus.networkError,
