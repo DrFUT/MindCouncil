@@ -131,8 +131,14 @@ jobs:
           PKG="$(echo "$BADGING" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")"
           VNAME="$(echo "$BADGING" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)"
           VCODE="$(echo "$BADGING" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p" | head -1)"
-          MINSDK="$(echo "$BADGING" | sed -n "s/^sdkVersion:'\([^']*\)'.*/\1/p")"
+          # aapt2 在不同版本里分别输出 sdkVersion:'24' 与 minSdkVersion:'24'，
+          # 两种都要认；读不到就直接失败，绝不拿默认值糊过去。
+          MINSDK="$(echo "$BADGING" | sed -n -E "s/^(min)?[sS]dkVersion:'([0-9]+)'.*/\2/p" | head -1)"
           echo "包名=${PKG} 版本=${VNAME}(${VCODE}) minSdk=${MINSDK}"
+          [ -n "$PKG" ] || { echo "::error::无法读取包名"; exit 1; }
+          [ -n "$VNAME" ] || { echo "::error::无法读取 versionName"; exit 1; }
+          [ -n "$VCODE" ] || { echo "::error::无法读取 versionCode"; exit 1; }
+          [ -n "$MINSDK" ] || { echo "::error::无法读取 minSdkVersion"; exit 1; }
           [ "$PKG" = "$PACKAGE_NAME" ] || { echo "::error::包名不匹配：$PKG"; exit 1; }
           [ "$VNAME" = "${{ steps.ver.outputs.name }}" ] || { echo "::error::versionName 不匹配：$VNAME"; exit 1; }
           [ "$VCODE" = "${{ steps.ver.outputs.code }}" ] || { echo "::error::versionCode 不匹配：$VCODE"; exit 1; }
@@ -214,7 +220,7 @@ jobs:
               "apkSize": int(os.environ["APK_SIZE"]),
               "sha256": os.environ["APK_SHA256"],
               "signingCertificateSha256": os.environ["CERT"],
-              "minSdkVersion": int(os.environ["MINSDK"] or 24),
+              "minSdkVersion": int(os.environ["MINSDK"]),
               "releaseNotesUrl": f"https://github.com/{repo}/releases/tag/{tag}",
               "releaseNotes": notes[:2000],
               # 客户端会拒绝 draft / prerelease；这里显式声明，
