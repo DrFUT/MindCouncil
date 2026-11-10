@@ -18,7 +18,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| v0.3.0 安装包 | `MindCouncil-Android-Prototype-v0.3.0.apk`（项目根目录，54,808,412 字节） |
+| v0.3.0 安装包 | `MindCouncil-Android-Prototype-v0.3.0.apk`（项目根目录，54,824,796 字节） |
 | v0.2.1 安装包 | `MindCouncil-Android-Prototype-v0.2.1.apk`（**保留未改动**，SHA-256 `c7f126ce…98618bc7`） |
 | v0.2.0 安装包 | `MindCouncil-Android-Prototype-v0.2.0.apk`（**保留未改动**，SHA-256 `b5a979f8…24ae3357`） |
 | v0.1.0 安装包 | `MindCouncil-Android-Prototype-v0.1.0.apk`（**保留未改动**，SHA-256 `0573dfa1…5f0bf2cac`） |
@@ -28,7 +28,7 @@
 | 最低系统 | Android 7.0+（`minSdk 24`；`targetSdk / compileSdk 36`） |
 | 支持 ABI | `arm64-v8a` / `armeabi-v7a` / `x86_64` |
 | APK 签名 | v2 签名有效；**仍是 Flutter 默认 debug keystore**（与前三版同一张证书，可覆盖安装） |
-| SHA-256（v0.3.0） | `e566f272414d3674f982d46d0553703afd5a76fde39878952b46ed6c6955b7fa` |
+| SHA-256（v0.3.0） | `08013e4a8fb198cea2750557ced58ee018db5681d88945c2da9346c7298dd826` |
 | 安装 | `adb install -r MindCouncil-Android-Prototype-v0.3.0.apk`，或直接在手机上打开 APK 安装 |
 | 权限 | `INTERNET` + `REQUEST_INSTALL_PACKAGES`（应用内更新必需）+ AndroidX 自动生成的 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` |
 
@@ -488,7 +488,7 @@ v0.2.1 补充：表决卡里的「赞成 / 反对」是议员观点，不是你�
 - `lib/features/settings/update_page.dart` — 软件更新页（版本、检查、更新日志、进度、取消、重试、自动检查开关）
 - `lib/features/settings/about_page.dart` — 关于主脑议会（版本、更新入口、模型配置、数据边界、发行渠道）
 - `docs/UPDATER.md` — 清单协议、校验链、安装桥、测试覆盖表
-- `test/update_manifest_test.dart`（23）/ `test/update_service_test.dart`（24）/ `test/update_ui_test.dart`（12）
+- `test/update_manifest_test.dart`（23）/ `test/update_service_test.dart`（24）/ `test/update_ui_test.dart`（16，含启动检查 4 项）
 
 **修改**
 
@@ -514,13 +514,13 @@ v0.2.1 补充：表决卡里的「赞成 / 反对」是议员观点，不是你�
 | 项目 | 结果 |
 |---|---|
 | `flutter analyze` | 0 issues |
-| `flutter test` | **125 / 125 通过**（v0.2.1 的 65 项 + 新增 60 项） |
-| Release 构建 | 成功，`54,808,412` 字节 |
+| `flutter test` | **129 / 129 通过**（v0.2.1 的 65 项 + 新增 64 项）；GitHub Actions 上同样通过 |
+| Release 构建 | 成功，`54,824,796` 字节 |
 | 包名 / 版本 | `com.mindcouncil.mind_council` / `0.3.0`（`versionCode 4`） |
 | 签名 | v2 有效，证书 SHA-256 `78428665a7d626e159c428717101757feb97e70995133e15e402b953c4f51948`（与前三版同一张） |
 | ABI | `arm64-v8a` / `armeabi-v7a` / `x86_64` |
 | 权限 | `INTERNET` + `REQUEST_INSTALL_PACKAGES` + AndroidX 动态接收器权限 |
-| SHA-256 | `e566f272414d3674f982d46d0553703afd5a76fde39878952b46ed6c6955b7fa` |
+| SHA-256 | `08013e4a8fb198cea2750557ced58ee018db5681d88945c2da9346c7298dd826` |
 
 ### 15.5 未完成 / 待你确认
 

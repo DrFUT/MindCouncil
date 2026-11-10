@@ -77,6 +77,8 @@ git push origin vX.Y.Z
 6. 检查发行仓库里 Tag / Release 是否已存在，**存在就失败，绝不覆盖**。
 7. 提交清单到发行仓库，打轻量 Tag。
 8. 创建 Release 并上传 `MindCouncil-vX.Y.Z.apk`、`SHA256SUMS.txt`、`update-manifest.json`、`release-notes.md`。
+9. 发布后调用 Release Asset API 取回资产 `digest`，与清单里的 `sha256` 比对，**不一致即失败**（GitHub 未提供 digest 时降级为 warning，清单哈希仍由本工作流自行计算）。
+10. 无论成败，收尾都删掉 `android/key.properties`、临时 keystore 目录与工作目录里的 APK。
 
 ### 3.4 预发布
 

@@ -6,10 +6,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:mind_council/app/app.dart';
 import 'package:mind_council/features/settings/about_page.dart';
 import 'package:mind_council/features/settings/update_page.dart';
 import 'package:mind_council/models/update_manifest.dart';
 import 'package:mind_council/services/apk_bridge.dart';
+import 'package:mind_council/services/council_controller.dart';
 import 'package:mind_council/services/update_preferences.dart';
 import 'package:mind_council/services/update_service.dart';
 import 'package:mind_council/theme/app_theme.dart';
@@ -70,9 +72,27 @@ class StubDownloadService extends UpdateService {
   }
 }
 
+/// 启动检查用的替身：只回放一个固定的检查结果，不发网络请求。
+class StubCheckService extends UpdateService {
+  StubCheckService({super.bridge, required this.result});
+
+  final UpdateCheckResult result;
+  int checks = 0;
+
+  @override
+  Future<UpdateCheckResult> checkForUpdate({
+    required int currentVersionCode,
+    required int deviceSdkInt,
+    bool prerelease = false,
+    DateTime? now,
+  }) async {
+    checks += 1;
+    return result;
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-
   late Directory tempDir;
 
   setUp(() async {
@@ -323,5 +343,85 @@ void main() {
     expect(find.text('软件更新'), findsOneWidget);
     expect(find.text('v0.3.0'), findsWidgets);
     expect(find.textContaining('只写入本机存储'), findsOneWidget);
+  });
+
+  group('启动时检查更新', () {
+    Future<StubCheckService> pumpApp(
+      WidgetTester tester, {
+      required UpdateCheckResult result,
+    }) async {
+      final CouncilController controller = CouncilController();
+      await controller.init();
+      final StubCheckService stub = StubCheckService(
+        bridge: FakeApkBridge(),
+        result: result,
+      );
+      await tester.pumpWidget(
+        MindCouncilApp(controller: controller, updateService: stub),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 120));
+      await tester.pump(const Duration(milliseconds: 300));
+      return stub;
+    }
+
+    testWidgets('发现新版本时用非阻塞提示告知，不自动下载', (WidgetTester tester) async {
+      final StubCheckService stub = await pumpApp(
+        tester,
+        result: UpdateCheckResult(
+          status: UpdateCheckStatus.updateAvailable,
+          checkedAt: DateTime.now(),
+          manifest: UpdateManifest.parse(manifestJson()),
+        ),
+      );
+      expect(stub.checks, 1);
+      expect(find.textContaining('发现新版本 v0.3.0'), findsOneWidget);
+      expect(find.text('查看'), findsOneWidget);
+      // 只是提示：不会自己进入下载，也不会出现下载按钮。
+      expect(find.byKey(const Key('update_download_button')), findsNothing);
+    });
+
+    testWidgets('已是最新版本时不打扰用户', (WidgetTester tester) async {
+      final StubCheckService stub = await pumpApp(
+        tester,
+        result: UpdateCheckResult(
+          status: UpdateCheckStatus.upToDate,
+          checkedAt: DateTime.now(),
+        ),
+      );
+      expect(stub.checks, 1);
+      expect(find.textContaining('发现新版本'), findsNothing);
+    });
+
+    testWidgets('关掉「启动时检查更新」后不发请求', (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        UpdatePreferences.autoCheckKey: false,
+      });
+      final StubCheckService stub = await pumpApp(
+        tester,
+        result: UpdateCheckResult(
+          status: UpdateCheckStatus.updateAvailable,
+          checkedAt: DateTime.now(),
+          manifest: UpdateManifest.parse(manifestJson()),
+        ),
+      );
+      expect(stub.checks, 0);
+      expect(find.textContaining('发现新版本'), findsNothing);
+    });
+
+    testWidgets('12 小时内已经检查过就不重复请求', (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        UpdatePreferences.lastCheckKey: DateTime.now().toIso8601String(),
+      });
+      final StubCheckService stub = await pumpApp(
+        tester,
+        result: UpdateCheckResult(
+          status: UpdateCheckStatus.updateAvailable,
+          checkedAt: DateTime.now(),
+          manifest: UpdateManifest.parse(manifestJson()),
+        ),
+      );
+      expect(stub.checks, 0);
+    });
   });
 }
