@@ -1,0 +1,1166 @@
+build / verify / publish	UNKNOWN STEP	﻿2026-11-11T04:45:14.0324291Z Current runner version: '2.338.2'
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0349422Z ##[group]Runner Image Provisioner
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0350237Z Hosted Compute Agent
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0350839Z Version: 20261028.624
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0351452Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0352184Z Build Date: 2026-10-28T21:51:42Z
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0353583Z Worker ID: {2c876b82-dd40-4b37-b813-f63904c782a5}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0354480Z Region: eastus2
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0355281Z Cloud: Azure
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0355945Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0357916Z ##[group]Operating System
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0358761Z Ubuntu
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0359393Z 24.04.5
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0360234Z LTS
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0360926Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0361756Z ##[group]Runner Image
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0362629Z Image: ubuntu-24.04
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0363394Z Version: 20261101.360.1
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0365062Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0367397Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0368614Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0370252Z ##[group]GITHUB_TOKEN Permissions
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0372819Z Contents: read
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0373713Z Metadata: read
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0374460Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0377600Z Secret source: Actions
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0378804Z Cache mode: write
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.0379999Z Prepare workflow directory
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.1002045Z Prepare all required actions
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.1061449Z Getting action download info
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.3259575Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.4641640Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.8934304Z Download action repository 'subosito/flutter-action@v2' (SHA:1a449444c387b1966244ae4d4f8c696479add0b2)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:14.9942132Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.3552322Z Getting action download info
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.4216428Z Download action repository 'actions/cache@v5' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.7123179Z Complete job name: build / verify / publish
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8009240Z ##[group]Run actions/checkout@v4
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8010221Z with:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8010861Z   repository: DrFUT/MindCouncil
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8014775Z   token: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8015418Z   ssh-strict: true
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8016051Z   ssh-user: git
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8016960Z   persist-credentials: true
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8017657Z   clean: true
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8018298Z   sparse-checkout-cone-mode: true
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8019027Z   fetch-depth: 1
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8019670Z   fetch-tags: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8020315Z   show-progress: true
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8021000Z   lfs: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8021611Z   submodules: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8022260Z   set-safe-directory: true
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8022969Z   allow-unsafe-pr-checkout: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8024184Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8024841Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8025727Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8026633Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8027272Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8027907Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8064530Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:15.8065638Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.0333530Z Syncing repository: DrFUT/MindCouncil
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.0356379Z ##[group]Getting Git version info
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.0378265Z Working directory is '/home/runner/work/MindCouncil/MindCouncil'
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.0385151Z [command]/usr/bin/git version
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.0386868Z git version 2.56.0
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.0393976Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.0422596Z Temporarily overriding HOME='/home/runner/work/_temp/73e6e0fd-935b-4050-b71d-6f337e5a5e19' before making global git config changes
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.0426521Z Adding repository directory to the temporary git global config as a safe directory
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.0428628Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MindCouncil/MindCouncil
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1618798Z Deleting the contents of '/home/runner/work/MindCouncil/MindCouncil'
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1621724Z ##[group]Initializing the repository
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1627512Z [command]/usr/bin/git init /home/runner/work/MindCouncil/MindCouncil
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1642294Z hint: Using 'master' as the name for the initial branch. This default branch name
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1644137Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1646809Z hint: to use in all of your new repositories, which will suppress this warning,
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1648558Z hint: call:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1650156Z hint:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1651512Z hint: 	git config --global init.defaultBranch <name>
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1653246Z hint:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1654615Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1657132Z hint: 'development'. The just-created branch can be renamed via this command:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1658753Z hint:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1660410Z hint: 	git branch -m <name>
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1661639Z hint:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1663702Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1666093Z Initialized empty Git repository in /home/runner/work/MindCouncil/MindCouncil/.git/
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1671121Z [command]/usr/bin/git remote add origin https://github.com/DrFUT/MindCouncil
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1718283Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1753983Z ##[group]Disabling automatic garbage collection
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1757753Z [command]/usr/bin/git config --local gc.auto 0
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1772496Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1776966Z ##[group]Setting up auth
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1778740Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1783516Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1790354Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.1795361Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.2000735Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.2047113Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.2265379Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.2312657Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.2314790Z ##[group]Fetching the repository
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.2324170Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d054360615bc08192e8bf09f54d9c47e25b16f91:refs/remotes/origin/main
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.5583145Z From https://github.com/DrFUT/MindCouncil
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.5608659Z  * [new ref]         d054360615bc08192e8bf09f54d9c47e25b16f91 -> origin/main
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.5788483Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.5811824Z ##[group]Determining the checkout info
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.5879112Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.5919275Z [command]/usr/bin/git sparse-checkout disable
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.5965950Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6208694Z ##[group]Checking out the ref
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6228343Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6376065Z Switched to a new branch 'main'
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6400782Z branch 'main' set up to track 'origin/main'.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6420126Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6461454Z [command]/usr/bin/git log -1 --format=%H
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6507971Z d054360615bc08192e8bf09f54d9c47e25b16f91
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6909615Z ##[group]Run actions/setup-java@v4
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6910612Z with:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6911425Z   distribution: temurin
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6912372Z   java-version: 17
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6913277Z   java-package: jdk
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6914175Z   check-latest: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6915092Z   server-id: github
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6916028Z   server-username: GITHUB_ACTOR
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6917230Z   server-password: GITHUB_TOKEN
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6918290Z   overwrite-settings: true
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6919295Z   job-status: success
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6925738Z   token: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6926873Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6927841Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6929129Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6930195Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6931104Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6932027Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6990071Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.6991338Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.9500428Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.9511998Z ##[group]Installed distributions
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.9817636Z (node:2019) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.9819877Z Resolved Java 17.0.21+9 from tool-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.9821962Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.9823581Z Setting Java 17.0.21+9 as the default
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.9887518Z Creating toolchains.xml for JDK version 17 from temurin
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.9905037Z Writing to /home/runner/.m2/toolchains.xml
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.9939823Z 
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.9960744Z Java configuration:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.9968495Z   Distribution: temurin
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:16.9984882Z   Version: 17.0.21+9
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0017528Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0036661Z 
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0046127Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0080174Z Creating settings.xml with server-id: github
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0083051Z Writing to /home/runner/.m2/settings.xml
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0690982Z ##[group]Run subosito/flutter-action@v2
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0691896Z with:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0692540Z   flutter-version: 3.47.9
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0693284Z   channel: stable
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0693932Z   cache: true
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0694588Z   architecture: X64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0695295Z   pub-cache-path: default
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0696054Z   dry-run: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0697132Z   git-source: https://github.com/flutter/flutter.git
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0698083Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0698759Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0699871Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0700710Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0701385Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0702056Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0773149Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0774267Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0775821Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0777100Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0842408Z ##[start-action display=Make yq tool available on Windows runners;id=__subosito_flutter-action.__run]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0862324Z ##[end-action id=__subosito_flutter-action.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0867961Z ##[start-action display=Make setup script executable;id=__subosito_flutter-action.__run_2]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0921681Z ##[group]Run chmod +x "$GITHUB_ACTION_PATH/setup.sh"
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0922862Z ^[[36;1mchmod +x "$GITHUB_ACTION_PATH/setup.sh"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0948434Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0949485Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0950202Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0951288Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0952150Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0952853Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.0953591Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1023942Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1025085Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1026706Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1027966Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1138655Z ##[end-action id=__subosito_flutter-action.__run_2;outcome=success;conclusion=success;duration_ms=26]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1144569Z ##[start-action display=Set action inputs;id=__subosito_flutter-action.flutter-action]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1197787Z ##[group]Run $GITHUB_ACTION_PATH/setup.sh -p \
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1198907Z ^[[36;1m$GITHUB_ACTION_PATH/setup.sh -p \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1199840Z ^[[36;1m  -n '3.47.9' \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1200602Z ^[[36;1m  -f '' \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1201329Z ^[[36;1m  -a 'X64' \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1202058Z ^[[36;1m  -k '' \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1202757Z ^[[36;1m  -c '' \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1203469Z ^[[36;1m  -l '' \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1204204Z ^[[36;1m  -d 'default' \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1205196Z ^[[36;1m  -g 'https://github.com/flutter/flutter.git' \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1206369Z ^[[36;1m  stable^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1227023Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1228077Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1228799Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1229940Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1230803Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1231506Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1232200Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1301998Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1303161Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1304664Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.1305867Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3328851Z ##[end-action id=__subosito_flutter-action.flutter-action;outcome=success;conclusion=success;duration_ms=218]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3337337Z ##[start-action display=Cache Flutter;id=__subosito_flutter-action.cache-flutter]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3433349Z ##[group]Run actions/cache@v5
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3434234Z with:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3435092Z   path: /opt/hostedtoolcache/flutter/stable-3.47.9-x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3436815Z   key: flutter-linux-stable-3.47.9-x64-c197ca5199e9ee5661e865596c9c07294dfab51c
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3438240Z   enableCrossOsArchive: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3439134Z   fail-on-cache-miss: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3439988Z   lookup-only: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3440788Z   save-always: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3441547Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3442313Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3443453Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3444375Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3445129Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3445881Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3521878Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3523597Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3525703Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.3527176Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:17.5595620Z Cache hit for: flutter-linux-stable-3.47.9-x64-c197ca5199e9ee5661e865596c9c07294dfab51c
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:18.6085643Z Received 167772160 of 1727454217 (9.7%), 158.7 MBs/sec
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:19.6133404Z Received 419430400 of 1727454217 (24.3%), 198.8 MBs/sec
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:20.6167992Z Received 671088640 of 1727454217 (38.8%), 212.4 MBs/sec
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:21.6167261Z Received 939524096 of 1727454217 (54.4%), 223.2 MBs/sec
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:22.6374706Z Received 1153433600 of 1727454217 (66.8%), 219.1 MBs/sec
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:23.7896605Z Received 1342177280 of 1727454217 (77.7%), 207.3 MBs/sec
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:24.9067829Z Received 1476395008 of 1727454217 (85.5%), 192.9 MBs/sec
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:25.9107720Z Received 1669332992 of 1727454217 (96.6%), 191.6 MBs/sec
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:26.5611913Z Received 1727454217 of 1727454217 (100.0%), 183.9 MBs/sec
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:26.5619389Z Cache Size: ~1647 MB (1727454217 B)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:26.5653562Z [command]/usr/bin/tar -xf /home/runner/work/_temp/d0ad8eef-e83d-486b-ab2c-def4e4d76c3d/cache.tzst -P -C /home/runner/work/MindCouncil/MindCouncil --use-compress-program unzstd
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.4411306Z Cache restored successfully
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.6789694Z Cache restored from key: flutter-linux-stable-3.47.9-x64-c197ca5199e9ee5661e865596c9c07294dfab51c
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.7093306Z ##[end-action id=__subosito_flutter-action.cache-flutter;outcome=success;conclusion=success;duration_ms=36375]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.7096695Z ##[start-action display=Cache pub dependencies;id=__subosito_flutter-action.cache-pub]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8212150Z ##[group]Run actions/cache@v5
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8212410Z with:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8212628Z   path: /home/runner/.pub-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8213257Z   key: flutter-pub-linux-stable-3.47.9-x64-c197ca5199e9ee5661e865596c9c07294dfab51c-974a07dbe529f437af4f0e31ac07bf0f2f32a15f8fcdb18e660daf0f8231365b
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8213878Z   enableCrossOsArchive: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8214120Z   fail-on-cache-miss: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8214350Z   lookup-only: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8214561Z   save-always: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8214752Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8214973Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8215336Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8215593Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8215794Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8215995Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8235123Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8235513Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8235931Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:53.8237370Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:54.0310329Z Cache hit for: flutter-pub-linux-stable-3.47.9-x64-c197ca5199e9ee5661e865596c9c07294dfab51c-974a07dbe529f437af4f0e31ac07bf0f2f32a15f8fcdb18e660daf0f8231365b
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:54.3971384Z Received 46310904 of 46310904 (100.0%), 150.2 MBs/sec
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:54.3972193Z Cache Size: ~44 MB (46310904 B)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:54.3994684Z [command]/usr/bin/tar -xf /home/runner/work/_temp/e63aa609-7cef-4c9b-8841-bca80d3818ac/cache.tzst -P -C /home/runner/work/MindCouncil/MindCouncil --use-compress-program unzstd
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.6568876Z Cache restored successfully
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.6651034Z Cache restored from key: flutter-pub-linux-stable-3.47.9-x64-c197ca5199e9ee5661e865596c9c07294dfab51c-974a07dbe529f437af4f0e31ac07bf0f2f32a15f8fcdb18e660daf0f8231365b
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.6785040Z ##[end-action id=__subosito_flutter-action.cache-pub;outcome=success;conclusion=success;duration_ms=1968]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.6789273Z ##[start-action display=Run setup script;id=__subosito_flutter-action.__run_3]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8442451Z ##[group]Run $GITHUB_ACTION_PATH/setup.sh \
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8442956Z ^[[36;1m$GITHUB_ACTION_PATH/setup.sh \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8443355Z ^[[36;1m  -n '3.47.9' \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8443676Z ^[[36;1m  -a 'x64' \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8444077Z ^[[36;1m  -c '/opt/hostedtoolcache/flutter/stable-3.47.9-x64' \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8444568Z ^[[36;1m  -d '/home/runner/.pub-cache' \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8445149Z ^[[36;1m  stable^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8463046Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8463345Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8463562Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8463940Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8464188Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8464386Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8464585Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8483529Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8483855Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8484279Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:55.8484617Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0139278Z ##[end-action id=__subosito_flutter-action.__run_3;outcome=success;conclusion=success;duration_ms=334]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0192134Z ##[group]Run flutter pub get
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0192409Z ^[[36;1mflutter pub get^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0211195Z shell: /usr/bin/bash -e {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0211435Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0211653Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0212024Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0212277Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0212471Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0212678Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0235603Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0235953Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0236567Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0236976Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.47.9-x64/flutter
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0237305Z   PUB_CACHE: /home/runner/.pub-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.0237544Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.1853013Z Resolving dependencies...
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4287560Z Downloading packages...
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4287880Z * args 2.7.0 (was 2.7.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4288265Z * async 2.13.1 (was 2.13.1)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4288530Z * boolean_selector 2.1.2 (was 2.1.2)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4288780Z * characters 1.4.1 (was 1.4.1)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4289140Z * clock 1.1.3 (was 1.1.3)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4289464Z * code_assets 2.2.0 (was 2.2.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4289790Z * collection 1.19.1 (was 1.19.1)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4290129Z * crypto 3.0.8 (was 3.0.8)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4290492Z * cryptography 2.9.0 (was 2.9.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4290851Z * fake_async 1.3.3 (was 1.3.3)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4291203Z * ffi 2.2.0 (was 2.2.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4291526Z * file 7.0.1 (was 7.0.1)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4291954Z * flutter_secure_storage 9.2.4 (was 9.2.4) (11.2.0 available)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4292533Z * flutter_secure_storage_linux 1.2.3 (was 1.2.3) (3.0.3 available)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4293092Z * flutter_secure_storage_macos 3.1.3 (was 3.1.3) (4.0.0 available)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4293696Z * flutter_secure_storage_platform_interface 1.1.2 (was 1.1.2) (2.1.1 available)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4294341Z * flutter_secure_storage_web 1.2.1 (was 1.2.1) (2.1.1 available)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4294932Z * flutter_secure_storage_windows 3.1.2 (was 3.1.2) (4.2.2 available)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4295432Z * hooks 2.2.0 (was 2.2.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4295753Z * http 1.6.0 (was 1.6.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4296082Z * http_parser 4.1.2 (was 4.1.2)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4296807Z * jni 1.1.2 (was 1.1.2)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4297138Z * jni_flutter 1.0.4+1 (was 1.0.4+1)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4297511Z * jni_util 1.0.0 (was 1.0.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4297857Z * js 0.6.7 (was 0.6.7) (0.7.2 available)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4298244Z * leak_tracker 11.0.2 (was 11.0.2)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4298689Z * leak_tracker_flutter_testing 3.0.10 (was 3.0.10)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4299119Z * leak_tracker_testing 3.0.2 (was 3.0.2)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4299505Z * logging 1.3.0 (was 1.3.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4299858Z * matcher 0.12.20 (was 0.12.20)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4300300Z * material_color_utilities 0.13.0 (was 0.13.0) (0.13.1 available)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4301073Z * meta 1.19.0 (was 1.19.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4301403Z * objective_c 9.6.3 (was 9.6.3)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4301745Z * package_config 3.0.0 (was 3.0.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4302116Z * path 1.9.1 (was 1.9.1)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4302462Z * path_provider 2.1.6 (was 2.1.6)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4302845Z * path_provider_android 2.3.1 (was 2.3.1)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4303275Z * path_provider_foundation 2.6.0 (was 2.6.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4303691Z * path_provider_linux 2.2.2 (was 2.2.2)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4304121Z * path_provider_platform_interface 2.1.3 (was 2.1.3)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4304569Z * path_provider_windows 2.3.0 (was 2.3.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4304976Z * platform 3.2.0 (was 3.2.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4305352Z * plugin_platform_interface 2.1.8 (was 2.1.8)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4305780Z * pub_semver 2.2.1 (was 2.2.1)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4306562Z * record_use 1.1.1 (was 1.1.1)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4306920Z * shared_preferences 2.5.6 (was 2.5.6)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4307320Z * shared_preferences_android 2.5.4 (was 2.5.4)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4307782Z * shared_preferences_foundation 2.6.1 (was 2.6.1)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4308233Z * shared_preferences_linux 2.4.1 (was 2.4.1)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4308714Z * shared_preferences_platform_interface 2.4.2 (was 2.4.2)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4309193Z * shared_preferences_web 2.4.3 (was 2.4.3)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4309953Z * shared_preferences_windows 2.4.1 (was 2.4.1)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4310492Z * source_span 1.10.2 (was 1.10.2)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4310862Z * stack_trace 1.12.2 (was 1.12.2)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4311213Z * stream_channel 2.1.4 (was 2.1.4)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4311593Z * string_scanner 1.4.1 (was 1.4.1)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4311976Z * term_glyph 1.2.2 (was 1.2.2)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4312375Z * test_api 0.7.12 (was 0.7.12) (0.7.15 available)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4312810Z * typed_data 1.4.0 (was 1.4.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4313193Z * vector_math 2.4.4 (was 2.4.4)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4313567Z * vm_service 15.4.0 (was 15.4.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4313933Z * web 1.1.2 (was 1.1.2)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4314298Z * win32 5.15.0 (was 5.15.0) (6.4.0 available)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4314791Z * xdg_directories 1.1.0 (was 1.1.0)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4315189Z * yaml 3.1.4 (was 3.1.4)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4315561Z Changed 65 dependencies!
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4316049Z 10 packages have newer versions incompatible with dependency constraints.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.4316744Z Try `flutter pub outdated` for more information.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6123333Z ##[group]Run flutter analyze
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6123618Z ^[[36;1mflutter analyze^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6141147Z shell: /usr/bin/bash -e {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6141389Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6141607Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6141958Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6142206Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6142405Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6142608Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6169075Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6169618Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6170352Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6171036Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.47.9-x64/flutter
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6171536Z   PUB_CACHE: /home/runner/.pub-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:45:56.6171871Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8227453Z Analyzing MindCouncil...                                        
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8275995Z No issues found! (ran in 8.6s)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8718733Z ##[group]Run flutter test --reporter expanded
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8719238Z ^[[36;1mflutter test --reporter expanded^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8742853Z shell: /usr/bin/bash -e {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8743195Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8743494Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8744050Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8744422Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8744702Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8745184Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8779018Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8779518Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8780194Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8780861Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.47.9-x64/flutter
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8781379Z   PUB_CACHE: /home/runner/.pub-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:05.8781726Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:08.0866000Z 00:00 +0: loading /home/runner/work/MindCouncil/MindCouncil/test/migration_drill_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:15.6503806Z 00:00 +0: /home/runner/work/MindCouncil/MindCouncil/test/migration_drill_test.dart: 合成数据迁移演练：造数据 → 加密导出 → 模拟卸载 → 新装播种 → 导入 → 逐项比对
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:16.1218182Z 00:00 +1: /home/runner/work/MindCouncil/MindCouncil/test/migration_drill_test.dart: 迁移后的状态满足「不会被重新播种」的两个前提
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:16.3136630Z 00:00 +2: /home/runner/work/MindCouncil/MindCouncil/test/migration_drill_test.dart: 导入后再导出，得到的是同一份数据的另一把锁（内容一致、密文不同）
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:16.5917816Z 00:00 +3: loading /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.4008008Z 00:01 +3: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 检查更新 线上 versionCode 更大时报告有更新
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.4408147Z 00:01 +4: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 检查更新 线上与本机一致时报告已是最新
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.4467821Z 00:01 +5: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 检查更新 本机比公开稳定版更新时不会被要求降级
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.4507550Z 00:01 +6: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 检查更新 设备 SDK 低于 minSdkVersion 时报告不兼容
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.4589506Z 00:01 +7: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 检查更新 HTTP 非 200 时给出网络错误而不是当成没更新
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.4633585Z 00:01 +8: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 检查更新 连接异常时返回网络错误
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.4698654Z 00:01 +9: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 检查更新 清单请求超时单独报告超时
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5046578Z 00:01 +10: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 检查更新 HTTP 404（发行仓库还没有稳定版）按「暂无可用版本」处理，不报错
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5090200Z 00:01 +11: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 检查更新 Draft 清单被拒绝，不会当成可更新版本
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5137823Z 00:01 +12: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 检查更新 稳定通道遇到 Pre-release 清单直接拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5174538Z 00:01 +13: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 检查更新 清单 JSON 坏掉时报告无效而不是崩溃
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5211943Z 00:01 +14: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 下载成功后落盘、SHA-256 一致、无残留 .part
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5354343Z 00:01 +15: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 体积与清单不一致时立刻终止，不下载完才失败
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5426479Z 00:01 +16: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 下载被截断时按体积不符拒绝并清理半成品
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5480715Z 00:01 +17: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 SHA-256 不匹配时拒绝安装
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5537495Z 00:01 +18: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 取消下载后回到可重试状态并清理文件
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5601423Z 00:01 +19: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 APK 包名与本 App 不一致时拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5644253Z 00:01 +20: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 APK 实际 versionCode 与清单不一致时拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5683453Z 00:01 +21: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 APK 签名与清单声明的指纹不一致时拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5723782Z 00:01 +22: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 APK 签名与本机已安装版本不一致时拒绝（装不上就别下）
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5791696Z 00:01 +23: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 本机是历史 debug 证书、目标是正式证书时，给出「需要迁移」而不是含糊的签名冲突
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5840482Z 00:01 +24: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 迁移场景同样不会调用安装程序，也不会留下半成品
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5889921Z 00:01 +25: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 历史 debug 证书升级到「另一张非正式证书」仍按普通签名冲突处理
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5925305Z 00:01 +26: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 已装正式证书时，同证书的新版本可以正常通过
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.5972575Z 00:01 +27: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 拒绝降级：清单版本不高于本机时直接失败
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.6032608Z 00:01 +28: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 非白名单下载地址被拒绝（即使清单绕过了校验）
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.6062578Z 00:01 +29: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 APK 下载返回 404 时报 HTTP 错误并清理
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.6104519Z 00:01 +30: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 下载与校验 APK 无法被系统解析时报「安装包已损坏」
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.6151873Z 00:01 +31: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: 安装结果映射 安装事件能区分成功、取消与签名冲突
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.6189273Z 00:01 +32: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: v0.4.0 签名身份常量 正式证书与历史 debug 证书是两张不同的证书
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.6211779Z 00:01 +33: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: v0.4.0 签名身份常量 钉扎指纹就是正式证书（不再留空）
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.6230856Z 00:01 +34: /home/runner/work/MindCouncil/MindCouncil/test/update_service_test.dart: v0.4.0 签名身份常量 只有「历史 debug → 正式」才算迁移
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:17.6349180Z 00:01 +35: loading /home/runner/work/MindCouncil/MindCouncil/test/widget_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:19.0818187Z 00:03 +35: /home/runner/work/MindCouncil/MindCouncil/test/widget_test.dart: 五个底部导航页面均可打开
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:20.2907004Z 00:04 +36: /home/runner/work/MindCouncil/MindCouncil/test/widget_test.dart: 三种交互模式可以切换并立即反映到状态
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:20.6666675Z 00:05 +37: /home/runner/work/MindCouncil/MindCouncil/test/widget_test.dart: 首页展示像素角色、议会状态、模式与发起入口
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:20.9231471Z 00:05 +38: /home/runner/work/MindCouncil/MindCouncil/test/widget_test.dart: 创建议题页可打开、输入并提交，生成新会议
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:21.6617424Z 00:06 +39: /home/runner/work/MindCouncil/MindCouncil/test/widget_test.dart: 会议详情页可打开并显式标注模拟议事
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:21.7318370Z 00:06 +40: /home/runner/work/MindCouncil/MindCouncil/test/widget_test.dart: 小屏设备下五个页面均可正常布局
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:22.0479753Z 00:06 +41: /home/runner/work/MindCouncil/MindCouncil/test/widget_test.dart: 档案页可以进入「关于主脑议会」
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:22.3700836Z 00:06 +42: /home/runner/work/MindCouncil/MindCouncil/test/widget_test.dart: 档案页可以进入「数据备份」
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:22.6352073Z 00:06 +43: loading /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:23.5238262Z 00:07 +43: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 整体替换 导入后盘上就是备份里的内容，一条不多一条不少
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:23.8264838Z 00:08 +44: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 整体替换 会议内容逐字段保留（含议长报告、表决、裁定原文）
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:23.9501149Z 00:08 +45: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 整体替换 导入报告带上非致命警告
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:24.0664980Z 00:08 +46: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 整体替换 未通过校验的备份直接拒绝，不动盘上数据
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:24.0755207Z 00:08 +47: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 写盘失败必须回滚 写新数据失败 → 原数据完好无损
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:24.1944385Z 00:08 +48: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 写盘失败必须回滚 回读校验失败 → 同样回滚
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:24.3351844Z 00:08 +49: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 写盘失败必须回滚 回滚也失败时，提示必须说人话且不得漏出底层异常
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:24.4540744Z 00:08 +50: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 回滚日志与崩溃恢复 导入成功后日志被清空
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:24.5738102Z 00:08 +51: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 回滚日志与崩溃恢复 上次导入没走完时，启动能恢复导入前的数据
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:24.5767480Z 00:08 +52: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 回滚日志与崩溃恢复 没有日志时启动不做任何事
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:24.5784144Z 00:08 +53: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 回滚日志与崩溃恢复 日志记录「原本就没有数据」时，恢复成空状态而不是写坏 JSON
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:24.5802217Z 00:08 +54: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 模型配置恢复 只恢复非敏感字段，且不伪造 API Key
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:24.6970923Z 00:09 +55: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 模型配置恢复 用户选择不恢复模型配置时不写入
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:24.8192300Z 00:09 +56: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 模型配置恢复 备份里没有模型配置时也如实报告未恢复
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:24.9382070Z 00:09 +57: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 描述文案 描述备份来源时只显示版本与时间
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.0146731Z 00:09 +58: /home/runner/work/MindCouncil/MindCouncil/test/backup_import_test.dart: 描述文案 描述模型配置时不显示完整 URL 与密钥
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.0289022Z 00:09 +59: loading /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.7632692Z 00:10 +59: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 合法清单可完整解析出 16 个约定字段
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.7918258Z 00:10 +60: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 清单不是对象时直接拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.7948197Z 00:10 +61: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 schemaVersion 缺失或不受支持时拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8000570Z 00:10 +62: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 包名不一致时拒绝（防止装成别的 App）
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8049441Z 00:10 +63: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 版本号格式错误时拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8117848Z 00:10 +64: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 versionCode 必须为正整数
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8219735Z 00:10 +65: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 tagName 与 versionName 必须一致
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8285792Z 00:10 +66: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 apkAssetName 命名与版本必须对得上
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8311107Z 00:10 +67: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 下载地址非 HTTPS 时拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8335422Z 00:10 +68: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 下载地址主机不在白名单时拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8353218Z 00:10 +69: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 下载地址指向别的仓库时拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8373701Z 00:10 +70: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 下载地址里的文件名必须等于 apkAssetName
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8394262Z 00:10 +71: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 apkSize 超出合理范围时拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8413332Z 00:10 +72: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 sha256 与签名指纹必须是 64 位十六进制
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8434388Z 00:10 +73: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 minSdkVersion 必须存在且为正
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8461813Z 00:10 +74: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 发行说明地址必须指向本发行仓库
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8479664Z 00:10 +75: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 发行说明为空时拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8496873Z 00:10 +76: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 Draft 一律拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8512306Z 00:10 +77: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 稳定通道拒绝 Pre-release，预发布通道允许
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8530985Z 00:10 +78: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: update-manifest 字段校验 多个问题一次性全部报出来，而不是只报第一条
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8552288Z 00:10 +79: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: 指纹归一化 归一化兼容大小写与冒号分隔
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8592955Z 00:10 +80: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: 指纹归一化 GitHub 的 sha256: 前缀 digest 也能解析
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8611349Z 00:10 +81: /home/runner/work/MindCouncil/MindCouncil/test/update_manifest_test.dart: toJson 往返不丢字段
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:25.8748121Z 00:10 +82: loading /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:27.1665210Z 00:11 +82: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 显示当前版本，并只把「检查更新」作为主动作
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:27.8852215Z 00:12 +83: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 检查到新版本后展示版本号、体积、更新日志与下载按钮
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:28.0835393Z 00:12 +84: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 已是最新版本时明确提示没有更新
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:28.1779122Z 00:12 +85: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 网络失败时给出可行动的提示与重试按钮
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:28.2846778Z 00:12 +86: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 没有安装权限时先引导去系统设置，不会直接开始下载
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:28.4616428Z 00:12 +87: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 下载进度可见，校验通过后调用系统安装程序而不是静默安装
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:28.6210650Z 00:12 +88: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 下载中可以取消，取消后回到可重试状态
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:28.8242212Z 00:13 +89: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 下载校验失败时展示具体原因并允许重试
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:28.9520796Z 00:13 +90: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 系统报告安装成功后提示重新打开应用
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:29.0771753Z 00:13 +91: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 用户取消安装时保留当前版本与数据，不报成功
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:29.2054818Z 00:13 +92: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 签名冲突时明确拒绝并给出原因
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:29.3223403Z 00:13 +93: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 关于页提供软件更新入口与版本号
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:29.3702902Z 00:13 +94: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 启动时检查更新 发现新版本时用非阻塞提示告知，不自动下载
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:29.7684638Z 00:14 +95: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 启动时检查更新 已是最新版本时不打扰用户
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:29.9901428Z 00:14 +96: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 启动时检查更新 关掉「启动时检查更新」后不发请求
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:30.1656054Z 00:14 +97: /home/runner/work/MindCouncil/MindCouncil/test/update_ui_test.dart: 启动时检查更新 12 小时内已经检查过就不重复请求
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:30.3786166Z 00:14 +98: loading /home/runner/work/MindCouncil/MindCouncil/test/backup_ui_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:31.2803183Z 00:15 +98: /home/runner/work/MindCouncil/MindCouncil/test/backup_ui_test.dart: 导出 页面展示当前数据的真实条数
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:31.9790155Z 00:16 +99: /home/runner/work/MindCouncil/MindCouncil/test/backup_ui_test.dart: 导出 空口令直接拦下，不产生任何文件
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:32.1598155Z 00:16 +100: /home/runner/work/MindCouncil/MindCouncil/test/backup_ui_test.dart: 导出 口令过短被拒
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:32.3883361Z 00:16 +101: /home/runner/work/MindCouncil/MindCouncil/test/backup_ui_test.dart: 导出 两次口令不一致被拒
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:32.5237655Z 00:16 +102: /home/runner/work/MindCouncil/MindCouncil/test/backup_ui_test.dart: 导出 导出成功展示文件名、大小与完整性说明
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:33.3238115Z 00:17 +103: /home/runner/work/MindCouncil/MindCouncil/test/backup_ui_test.dart: 导出 用户取消保存位置时如实显示「已取消」
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:34.0429920Z 00:18 +104: /home/runner/work/MindCouncil/MindCouncil/test/backup_ui_test.dart: 导入 选中文件后先显示来源，不要求立刻输入口令
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:34.8034367Z 00:19 +105: /home/runner/work/MindCouncil/MindCouncil/test/backup_ui_test.dart: 导入 选了不是备份的文件会明确报错
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:35.4776951Z 00:19 +106: /home/runner/work/MindCouncil/MindCouncil/test/backup_ui_test.dart: 导入 错误口令给出统一提示，不区分「口令错」与「被篡改」
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:36.9569881Z 00:21 +107: /home/runner/work/MindCouncil/MindCouncil/test/backup_ui_test.dart: 导入 正确口令后展示条数、模型配置与「API Key 不在备份中」
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:38.4589693Z 00:22 +108: /home/runner/work/MindCouncil/MindCouncil/test/backup_ui_test.dart: 导入 覆盖确认对话框里写明将被覆盖的条数；取消则不写盘
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:39.9318135Z 00:24 +109: /home/runner/work/MindCouncil/MindCouncil/test/backup_ui_test.dart: 导入 确认后真正写入存储并显示导入报告
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:42.0792424Z 00:26 +110: loading /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:43.2174189Z 00:27 +110: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 表决协议与解析 六种表决立场全部可解析，立场只来自 vote 字段
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:43.2421525Z 00:27 +111: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 表决协议与解析 简短理由与完整论证分层保存，原始响应一字不丢
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:43.2455662Z 00:27 +112: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 表决协议与解析 保留意见允许为空，不编造内容
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:43.2480658Z 00:27 +113: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 表决协议与解析 超长理由只在展示层兜底，存储的原文与完整论证不裁剪
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:43.2512700Z 00:27 +114: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 表决协议与解析 模型输出格式错误一律兜底，原文完整保留、不伪造立场
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:43.2551200Z 00:27 +115: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 表决协议与解析 VoteRecord / VoteReference JSON 往返保留全部字段
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:43.2584789Z 00:27 +116: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 新旧会议记录兼容 v0.1.0 / v0.2.0 旧会议 JSON 缺 votes 时仍完整可读
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:43.2788251Z 00:27 +117: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 新旧会议记录兼容 模拟会议与旧式发言在 UI 上走兼容卡，立场沿用原记录
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:43.9191008Z 00:28 +118: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 议长总结引用真实投票 议长报告依据结构化 vote 字段，不从发言摘要推断立场
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:43.9297609Z 00:28 +119: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 议长总结引用真实投票 议长与表决提示词明确分层，独立阶段仍互不可见
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:43.9417245Z 00:28 +120: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 表决卡 UI 可读性 完整论证默认折叠，点击展开与收起
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:44.0528238Z 00:28 +121: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 表决卡 UI 可读性 超长理由与空保留意见在默认视图的行为
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:44.1163162Z 00:28 +122: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 表决卡 UI 可读性 多位议员表决紧凑、统一、可纵向比较
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:44.2038200Z 00:28 +123: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 表决卡 UI 可读性 会议详情页：结构化表决用紧凑卡，不再铺开长篇发言
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:44.5341629Z 00:28 +124: /home/runner/work/MindCouncil/MindCouncil/test/vote_readability_test.dart: 表决卡 UI 可读性 会议详情页：旧记录走兼容卡，不改写立场
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:44.6588043Z 00:29 +125: loading /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.3165331Z 00:29 +125: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: PBKDF2-HMAC-SHA256 与标准向量一致 password/salt @ 1 次迭代
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.3388808Z 00:29 +126: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: PBKDF2-HMAC-SHA256 与标准向量一致 password/salt @ 2 次迭代
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.3410183Z 00:29 +127: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: PBKDF2-HMAC-SHA256 与标准向量一致 password/salt @ 4096 次迭代
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.3715933Z 00:29 +128: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: 加密与解密 往返后原文一字不差
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.4707030Z 00:29 +129: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: 加密与解密 口令错误时失败，且错误信息不区分「口令错」与「被篡改」
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.5526158Z 00:29 +130: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: 加密与解密 篡改密文任意一位都会失败（GCM 认证）
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.6295572Z 00:29 +131: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: 加密与解密 篡改 GCM 标签同样失败
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.7101882Z 00:30 +132: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: 加密与解密 AAD 被改动（等价于备份头被改）会失败
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.7823832Z 00:30 +133: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: 加密与解密 salt 不同则同一口令派生的密钥不同
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.8595067Z 00:30 +134: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: 加密与解密 每次加密都产生新的 salt 与 nonce
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.9315443Z 00:30 +135: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: 口令与参数校验 空口令被拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.9341119Z 00:30 +136: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: 口令与参数校验 过短口令被拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.9360566Z 00:30 +137: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: 口令与参数校验 salt / nonce 长度不对直接拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.9381557Z 00:30 +138: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: 口令与参数校验 解密时迭代次数超出允许区间会被拒绝（防 DoS）
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.9751318Z 00:30 +139: /home/runner/work/MindCouncil/MindCouncil/test/backup_crypto_test.dart: 口令与参数校验 默认迭代次数与格式契约一致
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:45.9872331Z 00:30 +140: loading /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:46.8561230Z 00:31 +140: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 导出与回读 导出后立刻回读，会议记录逐字段相同
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:47.1178130Z 00:31 +141: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 导出与回读 条数统计与真实内容一致
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:47.2091616Z 00:31 +142: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 导出与回读 容器是三层文本结构，首行可人工确认
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:47.2897063Z 00:31 +143: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 导出与回读 备份文件不含 API Key，也不含任何密钥字段名
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:47.4177581Z 00:31 +144: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 导出与回读 两次导出产生不同的 salt / nonce / 字节
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:47.5732347Z 00:31 +145: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 导出与回读 导出文件名带时间戳与扩展名
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:47.6531328Z 00:31 +146: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 导出与回读 空口令在导出阶段就被拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:47.6558910Z 00:32 +147: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 被破坏或伪造的文件一律拒绝 空文件
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:47.7337834Z 00:32 +148: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 被破坏或伪造的文件一律拒绝 不是备份文件（魔数不对）
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:47.8215377Z 00:32 +149: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 被破坏或伪造的文件一律拒绝 格式版本高于本版本
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:47.8950191Z 00:32 +150: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 被破坏或伪造的文件一律拒绝 头部损坏（不是 Base64）
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:47.9713430Z 00:32 +151: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 被破坏或伪造的文件一律拒绝 声明未加密的备份被拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:48.0534959Z 00:32 +152: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 被破坏或伪造的文件一律拒绝 密文被截断
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:48.1266721Z 00:32 +153: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 被破坏或伪造的文件一律拒绝 密文被改动但摘要同步伪造 → GCM 认证失败
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:48.2470190Z 00:32 +154: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 被破坏或伪造的文件一律拒绝 篡改备份头里的条数 → 头已参与认证，解密即失败
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:48.3597563Z 00:32 +155: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 被破坏或伪造的文件一律拒绝 口令错误
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:48.4710639Z 00:32 +156: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 被破坏或伪造的文件一律拒绝 salt 长度被改成非法值
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:48.5495049Z 00:32 +157: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 被破坏或伪造的文件一律拒绝 nonce 长度被改成非法值
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:48.6289470Z 00:32 +158: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 被破坏或伪造的文件一律拒绝 备份来自其它应用（包名不同）
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:48.7048464Z 00:33 +159: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 被破坏或伪造的文件一律拒绝 文件超过体积上限时在解密前就被拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:48.7930217Z 00:33 +160: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 载荷校验 seeded=false 的备份被拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:48.8655378Z 00:33 +161: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 载荷校验 没有任何议员的状态被拒绝（否则下次启动会被重新播种覆盖）
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:48.9385994Z 00:33 +162: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 载荷校验 来自更高数据版本的备份被拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:49.0132814Z 00:33 +163: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 载荷校验 会议 id 重复被拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:49.0898792Z 00:33 +164: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 载荷校验 表决引用了本会议内不存在的发言
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:49.1690283Z 00:33 +165: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 载荷校验 决议引用了不存在的会议
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:49.2494329Z 00:33 +166: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 载荷校验 提案引用了不存在的会议
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:49.3244052Z 00:33 +167: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 载荷校验 备份头声明的条数与载荷不一致
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:49.3985407Z 00:33 +168: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 载荷校验 形象标识里的路径穿越写法被拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:49.4733509Z 00:33 +169: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 载荷校验 嵌套过深的内容被拒绝
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:49.5454218Z 00:33 +170: /home/runner/work/MindCouncil/MindCouncil/test/backup_service_test.dart: 载荷校验 历史引用缺失只告警，不阻止导入
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:49.6338793Z 00:33 +171: loading /home/runner/work/MindCouncil/MindCouncil/test/persistence_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:50.3714977Z 00:34 +171: /home/runner/work/MindCouncil/MindCouncil/test/persistence_test.dart: 首次启动播种三个示例会议、七位角色与五项提案
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:50.4239593Z 00:34 +172: /home/runner/work/MindCouncil/MindCouncil/test/persistence_test.dart: 模式切换可持久化，且不改写历史会议的模式快照
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:50.4428043Z 00:34 +173: /home/runner/work/MindCouncil/MindCouncil/test/persistence_test.dart: 修改议员档案在 App 重启后仍然存在
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:50.4553339Z 00:34 +174: /home/runner/work/MindCouncil/MindCouncil/test/persistence_test.dart: 暂停议员后不会被自动匹配
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:50.4631534Z 00:34 +175: /home/runner/work/MindCouncil/MindCouncil/test/persistence_test.dart: 创建议题 → 用户发言 → 裁定 → 归档，重启后完整可见
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:50.4734811Z 00:34 +176: /home/runner/work/MindCouncil/MindCouncil/test/persistence_test.dart: 用户裁定可以修改，且不会重复生成决议
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:50.4802494Z 00:34 +177: /home/runner/work/MindCouncil/MindCouncil/test/persistence_test.dart: 不同会议之间的发言与裁定互不混淆
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:50.4855088Z 00:34 +178: /home/runner/work/MindCouncil/MindCouncil/test/persistence_test.dart: 提案状态变化可持久化
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:50.4907403Z 00:34 +179: /home/runner/work/MindCouncil/MindCouncil/test/persistence_test.dart: 由提案发起讨论会创建会议并关联提案
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:50.5077202Z 00:34 +180: loading /home/runner/work/MindCouncil/MindCouncil/test/deliberation_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.0467594Z 00:35 +180: /home/runner/work/MindCouncil/MindCouncil/test/deliberation_test.dart: 三个完整案例都能生成结构完整的模拟议事
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.0712640Z 00:35 +181: /home/runner/work/MindCouncil/MindCouncil/test/deliberation_test.dart: 三个案例的辩论内容确实不同，不是随机拼接
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.0744766Z 00:35 +182: /home/runner/work/MindCouncil/MindCouncil/test/deliberation_test.dart: 简单议题快速审议，不强行凑辩论轮数
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.0769029Z 00:35 +183: /home/runner/work/MindCouncil/MindCouncil/test/deliberation_test.dart: 标准议题两轮审议；复杂议题才邀请专家与委员会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.0802467Z 00:35 +184: /home/runner/work/MindCouncil/MindCouncil/test/deliberation_test.dart: 自定义议题可以复用完整流程，并坦白说明没有外部数据
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.0829765Z 00:35 +185: /home/runner/work/MindCouncil/MindCouncil/test/deliberation_test.dart: 被暂停的议员不会被匹配，也不会发言
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.0850133Z 00:35 +186: /home/runner/work/MindCouncil/MindCouncil/test/deliberation_test.dart: 手动指定参与者生效
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.0880922Z 00:35 +187: /home/runner/work/MindCouncil/MindCouncil/test/deliberation_test.dart: 三种模式改变主持规则，但不改变会议数据结构
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.0907493Z 00:35 +188: /home/runner/work/MindCouncil/MindCouncil/test/deliberation_test.dart: 议长总结明确记录未达成一致，且不伪装成客观事实
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.1028026Z 00:35 +189: loading /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.8128315Z 00:36 +189: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 配置与密钥安全 1 配置保存与读取：非敏感字段持久化、Base URL 归一化
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.8708576Z 00:36 +190: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 配置与密钥安全 2 API Key 只进入安全存储，不落入普通 JSON / 会议记录 / 日志
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.9021122Z 00:36 +191: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 配置与密钥安全 3 删除配置会同时删除密钥，并回到安全的模拟模式
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.9105661Z 00:36 +192: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 配置与密钥安全 4 连接测试真正请求模型：成功返回 echo 与模型名
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.9179822Z 00:36 +193: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 配置与密钥安全 5 连接测试失败：401 分类、安全文案、不伪装成功
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.9237677Z 00:36 +194: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 配置与密钥安全 6 模型响应解析：文本、分段 content、usage、model、attempts
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.9295447Z 00:36 +195: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 配置与密钥安全 7 错误分类：401/403 不重试、无效响应、未配置不发起请求
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.9466017Z 00:36 +196: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 配置与密钥安全 8 超时与 429：超时分类、429 有限重试后成功或如实失败
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.9675695Z 00:36 +197: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 提示词隔离与动态调度 9 不同议员系统提示词互相独立，且包含人格、方法、风险、风格、边界
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.9733486Z 00:36 +198: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 提示词隔离与动态调度 10 独立分析提示词只含议题，不含任何其他议员发言
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.9781220Z 00:36 +199: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 提示词隔离与动态调度 11 动态参与者选择：不凑人数、不凑轮数，复杂议题才请专家与委员会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:51.9848084Z 00:36 +200: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 真实议事执行与议长报告 12 标准议题：独立分析互不可见 → 交叉质疑带目标 → 议长总结
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.0227595Z 00:36 +201: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 真实议事执行与议长报告 13 复杂议题：回应、专家补充研究与结构化报告字段完整
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.0674135Z 00:36 +202: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 真实议事执行与议长报告 14 议长报告解析：不伪造共识、补齐分歧、标注待验证、拒绝无效输出
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.0704565Z 00:36 +203: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 真实议事执行与议长报告 15 模型失败时会议标记未完成、不伪造总结；重试可恢复
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.0972627Z 00:36 +204: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 真实议事执行与议长报告 16 用户取消议事：状态为已取消，已产生发言保留
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.2243187Z 00:36 +205: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 持久化、重启、模式标识与权力边界 17 会议记录持久化：模型信息、各轮发言、报告、裁定都落盘且不含密钥
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.2507199Z 00:36 +206: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 持久化、重启、模式标识与权力边界 18 应用重启后历史会议、结构化报告与用户裁定完整恢复
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.2680940Z 00:36 +207: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 持久化、重启、模式标识与权力边界 19 模拟 / 真实模式标识：默认模拟且零请求，显式切换才真实调用
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.2808025Z 00:36 +208: /home/runner/work/MindCouncil/MindCouncil/test/real_ai_test.dart: 持久化、重启、模式标识与权力边界 20 用户最终裁定不受 AI 结果覆盖，AI 建议不等于用户决定
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.3051626Z 00:36 +209: loading /home/runner/work/MindCouncil/MindCouncil/test/models_test.dart
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.9011466Z 00:37 +209: /home/runner/work/MindCouncil/MindCouncil/test/models_test.dart: CouncilMember JSON 往返保留可编辑字段
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.9182309Z 00:37 +210: /home/runner/work/MindCouncil/MindCouncil/test/models_test.dart: Speech JSON 往返保留阶段 / 立场 / 质疑对象
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.9235083Z 00:37 +211: /home/runner/work/MindCouncil/MindCouncil/test/models_test.dart: Proposal JSON 往返保留状态与可信程度
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.9265821Z 00:37 +212: /home/runner/work/MindCouncil/MindCouncil/test/models_test.dart: CouncilSession JSON 往返保留发言、分歧与裁定
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.9323097Z 00:37 +213: /home/runner/work/MindCouncil/MindCouncil/test/models_test.dart: Decision 与 AppState JSON 往返
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.9380317Z 00:37 +214: /home/runner/work/MindCouncil/MindCouncil/test/models_test.dart: 损坏 / 缺失的枚举 id 会安全回退
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:52.9541112Z 00:37 +215: All tests passed!
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0321069Z ##[group]Run RAW="$(grep -E '^version:' pubspec.yaml | head -1 | awk '{print $2}')"
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0321883Z ^[[36;1mRAW="$(grep -E '^version:' pubspec.yaml | head -1 | awk '{print $2}')"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0322428Z ^[[36;1mVERSION_NAME="${RAW%%+*}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0322819Z ^[[36;1mVERSION_CODE="${RAW##*+}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0323435Z ^[[36;1mif [ -n "" ]; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0323785Z ^[[36;1m  VERSION_NAME=""^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0324114Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0324410Z ^[[36;1mTAG="v${VERSION_NAME}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0324838Z ^[[36;1mecho "name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0325325Z ^[[36;1mecho "code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0325801Z ^[[36;1mecho "tag=${TAG}" >> "$GITHUB_OUTPUT"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0326491Z ^[[36;1mecho "asset=MindCouncil-${TAG}.apk" >> "$GITHUB_OUTPUT"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0327153Z ^[[36;1mecho "版本：${VERSION_NAME}（versionCode ${VERSION_CODE}）/ ${TAG}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0351417Z shell: /usr/bin/bash -e {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0351779Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0352115Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0352660Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0353041Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0353346Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0353677Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0383952Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0384332Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0384767Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0385177Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.47.9-x64/flutter
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0385515Z   PUB_CACHE: /home/runner/.pub-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0385772Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0489087Z 版本：0.5.0（versionCode 6）/ v0.5.0
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0586951Z ##[group]Run set -euo pipefail
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0587472Z ^[[36;1mset -euo pipefail^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0587865Z ^[[36;1mmkdir -p android/app/keystore^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0588311Z ^[[36;1mKS=android/app/keystore/release.jks^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0588849Z ^[[36;1m# Secret 里的 Base64 经常被 CRLF、折行、首尾空白，甚至 UTF-8 BOM 污染。^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0589385Z ^[[36;1m# 不清洗直接 base64 -d，只会写出半截文件，然后在五分钟后的签名步骤^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0589871Z ^[[36;1m# 报一个完全看不出病因的错（2026-11-10 就是这么卡住的）。^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0590466Z ^[[36;1mB64_CLEAN="$(printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d ' \t\r\n')"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0591043Z ^[[36;1mecho "Base64 长度：${#B64_CLEAN} 字符"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0591556Z ^[[36;1mif ! printf '%s' "$B64_CLEAN" | grep -qE '^[A-Za-z0-9+/=]+$'; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0592264Z ^[[36;1m  BAD_COUNT="$(printf '%s' "$B64_CLEAN" | tr -d 'A-Za-z0-9+/=' | wc -c | tr -d ' ')"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0593192Z ^[[36;1m  BAD_BYTES="$(printf '%s' "$B64_CLEAN" | tr -d 'A-Za-z0-9+/=' | head -c 3 | od -An -tx1 | tr -s ' ' | sed 's/^ //')"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0594086Z ^[[36;1m  echo "::error::ANDROID_KEYSTORE_BASE64 含 ${BAD_COUNT} 个非 Base64 字符，首个非法字节：${BAD_BYTES}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0594801Z ^[[36;1m  echo "对照：ef bb bf = UTF-8 BOM；e3/e4 = 中文标点或全角字符；22 = 引号。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0595470Z ^[[36;1m  echo "请用 tool/update_keystore_secret.ps1 重新上传，它生成的是一定能解码的单行 ASCII Base64。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0596051Z ^[[36;1m  exit 1^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0596846Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0597272Z ^[[36;1mif ! printf '%s' "$B64_CLEAN" | base64 -d > "$KS" 2>/tmp/b64.err; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0597896Z ^[[36;1m  echo "::error::ANDROID_KEYSTORE_BASE64 解码失败：$(cat /tmp/b64.err)"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0598420Z ^[[36;1m  echo "常见原因：内容被截断，或尾部没有对齐到 4 的倍数。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0598788Z ^[[36;1m  exit 1^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0599087Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0599390Z ^[[36;1mKS_SIZE=$(stat -c%s "$KS")^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0599988Z ^[[36;1mecho "keystore 已还原：${KS_SIZE} 字节，SHA-256 $(sha256sum "$KS" | awk '{print $1}')"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0600586Z ^[[36;1mif [ "$KS_SIZE" -lt 1024 ]; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0601052Z ^[[36;1m  echo "::error::还原出的 keystore 只有 ${KS_SIZE} 字节，明显不完整，拒绝继续。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0601531Z ^[[36;1m  exit 1^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0601832Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0602141Z ^[[36;1m# 立刻用口令打开一次。keystore 与口令对不上必须在这里报，^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0602544Z ^[[36;1m# 不要拖到打包时才炸成一句「签名失败」。^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0603152Z ^[[36;1mif ! printf '%s\n' "$KS_PASSWORD" | keytool -J-Duser.language=en -J-Duser.country=US \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0603900Z ^[[36;1m       -list -keystore "$KS" -alias "$KS_ALIAS" > /dev/null 2>&1; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0604629Z ^[[36;1m  echo "::error::用 ANDROID_KEYSTORE_PASSWORD 打不开还原出的 keystore，或别名 ${KS_ALIAS} 不存在。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0605395Z ^[[36;1m  echo "最常见原因：keystore 换过口令之后，Secret 里存的还是换口令之前的那份旧文件。请重新上传当前 keystore 的 Base64。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0605918Z ^[[36;1m  exit 1^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0606414Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0606944Z ^[[36;1mKS_CERT="$(printf '%s\n' "$KS_PASSWORD" | keytool -J-Duser.language=en -J-Duser.country=US \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0607892Z ^[[36;1m       -list -v -keystore "$KS" -alias "$KS_ALIAS" 2>/dev/null \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0608552Z ^[[36;1m       | grep -i 'SHA256:' | head -1 | awk '{print $2}' | tr -d ':' | tr 'A-F' 'a-f')"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0609134Z ^[[36;1mecho "keystore 证书 SHA-256=${KS_CERT}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0609759Z ^[[36;1mif [ -n "fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f" ]; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0610744Z ^[[36;1m  EXPECTED_KS="$(echo 'fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f' | tr -d ':' | tr 'A-F' 'a-f')"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0611568Z ^[[36;1m  if [ "$KS_CERT" != "$EXPECTED_KS" ]; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0612155Z ^[[36;1m    echo "::error::还原出的 keystore 证书指纹与 EXPECTED_CERT_SHA256 不一致，拒绝用它签名。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0612691Z ^[[36;1m    exit 1^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0613255Z ^[[36;1m  fi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0613632Z ^[[36;1m  echo "keystore 证书与 EXPECTED_CERT_SHA256 一致。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0614064Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0614396Z ^[[36;1mcat > android/key.properties <<EOF^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0614845Z ^[[36;1mstoreFile=keystore/release.jks^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0615258Z ^[[36;1mstorePassword=${KS_PASSWORD}^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0615669Z ^[[36;1mkeyAlias=${KS_ALIAS}^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0616054Z ^[[36;1mkeyPassword=${KEY_PASSWORD}^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0616660Z ^[[36;1mEOF^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0616995Z ^[[36;1mchmod 600 android/key.properties^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0640040Z shell: /usr/bin/bash -e {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0640288Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0640516Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0641002Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0641369Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0641682Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0641996Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0663121Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0663669Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0664166Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0664583Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.47.9-x64/flutter
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0664914Z   PUB_CACHE: /home/runner/.pub-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0665188Z   KS_PASSWORD: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0665409Z   KS_ALIAS: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0665825Z   KEY_PASSWORD: ***
+build / verify / publish	UNKNOWN STEP	
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0666041Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0742903Z Base64 长度：4804 字符
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:53.0820672Z keystore 已还原：3602 字节，SHA-256 19aaa8f3ea1dd59bdc771c9120a24394663382ab110026d7adca949641a1b6a0
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1776933Z keystore 证书 SHA-256=fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1799106Z keystore 证书与 EXPECTED_CERT_SHA256 一致。
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1857410Z ##[group]Run flutter build apk --release
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1857732Z ^[[36;1mflutter build apk --release^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1875012Z shell: /usr/bin/bash -e {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1875251Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1875464Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1875814Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1876062Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1876414Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1876622Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1895200Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1895558Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1895992Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1896540Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.47.9-x64/flutter
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1896873Z   PUB_CACHE: /home/runner/.pub-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:46:56.1897111Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:49.2316829Z Running Gradle task 'assembleRelease'...                        
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:49.2318044Z Loading package information...                                                  
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:49.3283318Z Loading local repository...                                                     
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:49.3309650Z [                                       ] 3% Loading local repository...        
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:49.7497777Z [                                       ] 3% Fetch remote repository...         
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:50.4263586Z [=                                      ] 3% Fetch remote repository...         
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:50.4287082Z [=                                      ] 4% Fetch remote repository...         
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:50.5276152Z [=                                      ] 5% Fetch remote repository...         
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:50.5277276Z [==                                     ] 5% Fetch remote repository...         
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:50.6267353Z [==                                     ] 6% Fetch remote repository...         
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:50.9259684Z [==                                     ] 7% Fetch remote repository...         
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:50.9283857Z [==                                     ] 7% Computing updates...               
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:50.9284626Z [===                                    ] 8% Computing updates...               
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:50.9285317Z [===                                    ] 10% Computing updates...              
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:51.0258810Z [===                                    ] 10% Installing NDK (Side by side) 28.2
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:51.3276756Z [===                                    ] 10% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:51.4252356Z [====                                   ] 10% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:51.5271380Z [====                                   ] 11% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:51.7253238Z [====                                   ] 12% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:51.8253422Z [=====                                  ] 13% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:51.9252397Z [=====                                  ] 14% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.0268119Z [=====                                  ] 15% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.0270490Z [======                                 ] 15% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.1252800Z [======                                 ] 16% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.2267580Z [======                                 ] 17% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.2268943Z [=======                                ] 18% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.3293627Z [=======                                ] 19% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.4257976Z [=======                                ] 20% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.4259739Z [========                               ] 20% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.5258129Z [========                               ] 21% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.6268236Z [========                               ] 22% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.6269485Z [=========                              ] 23% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.7253503Z [=========                              ] 24% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.7258544Z [=========                              ] 25% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.8252526Z [==========                             ] 25% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:52.9252722Z [==========                             ] 26% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:53.1267712Z [==========                             ] 27% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:53.3251740Z [===========                            ] 28% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:53.4252227Z [===========                            ] 29% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:53.5252680Z [===========                            ] 30% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:53.7251292Z [============                           ] 30% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:53.9251014Z [============                           ] 31% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:54.1251870Z [============                           ] 32% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:54.1252699Z [============                           ] 33% Downloading android-ndk-r28c-linux
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:54.6256897Z [============                           ] 33% Unzipping...                      
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:54.6257890Z [============                           ] 33% Unzipping... android-ndk-r28c/    
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:54.6258609Z [============                           ] 33% Unzipping... android-ndk-r28c/READ
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:54.6259353Z [=============                          ] 33% Unzipping... android-ndk-r28c/READ
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:54.6260058Z [=============                          ] 33% Unzipping... android-ndk-r28c/meta
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:56.2257502Z [=============                          ] 33% Unzipping... android-ndk-r28c/shad
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:56.2258079Z [=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:56.2258570Z [=============                          ] 33% Unzipping... android-ndk-r28c/wrap
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:56.2259098Z [=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:56.5253439Z [=============                          ] 33% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:48:58.8287485Z [=============                          ] 34% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:01.0252612Z [=============                          ] 35% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:01.2252922Z [==============                         ] 35% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:01.6256356Z [==============                         ] 36% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:03.6252797Z [==============                         ] 37% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:06.5251219Z [===============                        ] 38% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:07.7251954Z [===============                        ] 39% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:08.2257467Z [===============                        ] 40% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:08.8251165Z [================                       ] 40% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:10.3252882Z [================                       ] 41% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:11.5251508Z [================                       ] 42% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:15.0252978Z [=================                      ] 43% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:16.8252441Z [=================                      ] 44% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:17.7252522Z [=================                      ] 45% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:19.2254182Z [==================                     ] 45% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:20.3251058Z [==================                     ] 46% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:21.6251976Z [==================                     ] 47% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:22.7252912Z [===================                    ] 48% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:23.8253265Z [===================                    ] 49% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:24.4277250Z [===================                    ] 50% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:25.1268732Z [====================                   ] 50% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:26.6254283Z [====================                   ] 51% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:27.0251819Z [====================                   ] 52% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:28.9251415Z [=====================                  ] 53% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:29.4251485Z [=====================                  ] 54% Unzipping... android-ndk-r28c/tool
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:29.6256755Z [=====================                  ] 54% Unzipping... android-ndk-r28c/buil
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:30.0287067Z [=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:30.0287694Z [=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:30.0288057Z [=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:30.1251025Z [=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:30.1253216Z [=====================                  ] 54% Unzipping... android-ndk-r28c/pyth
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:30.2251720Z [=====================                  ] 54% Unzipping... android-ndk-r28c/preb
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:30.2252589Z [=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:30.2253116Z [=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:30.3251230Z [=====================                  ] 54% Unzipping... android-ndk-r28c/simp
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:30.6251738Z [=====================                  ] 55% Unzipping... android-ndk-r28c/simp
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:30.7252658Z [=====================                  ] 55% Unzipping... android-ndk-r28c/CHAN
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:30.7253494Z [=======================================] 100% Unzipping... android-ndk-r28c/CHA
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:49:31.0266948Z 
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:50:46.2256177Z Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 10308 bytes (99.4% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:50:57.7257587Z Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:50:57.7276889Z License for package CMake 3.22.1 accepted.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:50:57.7297436Z Preparing "Install CMake 3.22.1 v.3.22.1".
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:50:59.3276757Z "Install CMake 3.22.1 v.3.22.1" ready.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:50:59.3284212Z Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:50:59.3284915Z "Install CMake 3.22.1 v.3.22.1" complete.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:50:59.6277709Z "Install CMake 3.22.1 v.3.22.1" finished.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:51:53.0282131Z Caught exception: Already watching path: /home/runner/work/MindCouncil/MindCouncil/android
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:39.7340856Z Running Gradle task 'assembleRelease'...                          403.1s
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.5665553Z ✓ Built build/app/outputs/flutter-apk/app-release.apk (55.4MB)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.7960278Z ##[group]Run set -euo pipefail
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.7968648Z ^[[36;1mset -euo pipefail^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.7970746Z ^[[36;1mAPK="build/app/outputs/flutter-apk/app-release.apk"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.7973190Z ^[[36;1mAAPT2="$(ls -1 "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.7976191Z ^[[36;1mBADGING="$("$AAPT2" dump badging "$APK")"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.7981139Z ^[[36;1mPKG="$(echo "$BADGING" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.7982356Z ^[[36;1mVNAME="$(echo "$BADGING" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.7988653Z ^[[36;1mVCODE="$(echo "$BADGING" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p" | head -1)"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.7991481Z ^[[36;1m# aapt2 在不同版本里分别输出 sdkVersion:'24' 与 minSdkVersion:'24'，^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.7993989Z ^[[36;1m# 两种都要认；读不到就直接失败，绝不拿默认值糊过去。^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.7998166Z ^[[36;1mMINSDK="$(echo "$BADGING" | sed -n -E "s/^(min)?[sS]dkVersion:'([0-9]+)'.*/\2/p" | head -1)"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.7999120Z ^[[36;1mecho "包名=${PKG} 版本=${VNAME}(${VCODE}) minSdk=${MINSDK}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8002710Z ^[[36;1m[ -n "$PKG" ] || { echo "::error::无法读取包名"; exit 1; }^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8005475Z ^[[36;1m[ -n "$VNAME" ] || { echo "::error::无法读取 versionName"; exit 1; }^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8007933Z ^[[36;1m[ -n "$VCODE" ] || { echo "::error::无法读取 versionCode"; exit 1; }^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8009710Z ^[[36;1m[ -n "$MINSDK" ] || { echo "::error::无法读取 minSdkVersion"; exit 1; }^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8014622Z ^[[36;1m[ "$PKG" = "$PACKAGE_NAME" ] || { echo "::error::包名不匹配：$PKG"; exit 1; }^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8016807Z ^[[36;1m[ "$VNAME" = "0.5.0" ] || { echo "::error::versionName 不匹配：$VNAME"; exit 1; }^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8018881Z ^[[36;1m[ "$VCODE" = "6" ] || { echo "::error::versionCode 不匹配：$VCODE"; exit 1; }^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8021092Z ^[[36;1mecho "minsdk=${MINSDK}" >> "$GITHUB_OUTPUT"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8281466Z shell: /usr/bin/bash -e {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8283656Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8285829Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8291197Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8293077Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8295116Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8297176Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8334673Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8336751Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8339177Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8341629Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.47.9-x64/flutter
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8343820Z   PUB_CACHE: /home/runner/.pub-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:40.8345913Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3163388Z 包名=com.***.mind_council 版本=0.5.0(6) minSdk=24
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3462273Z ##[group]Run set -euo pipefail
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3467269Z ^[[36;1mset -euo pipefail^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3469649Z ^[[36;1mAPK="build/app/outputs/flutter-apk/app-release.apk"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3471547Z ^[[36;1mAPKSIGNER="$(ls -1 "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3474920Z ^[[36;1m"$APKSIGNER" verify --print-certs "$APK"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3481856Z ^[[36;1mCERT="$("$APKSIGNER" verify --print-certs "$APK" \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3484329Z ^[[36;1m       | grep -i 'certificate SHA-256 digest' \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3486115Z ^[[36;1m       | head -1 | awk '{print $NF}' | tr -d ':' | tr 'A-F' 'a-f')"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3488517Z ^[[36;1mecho "证书 SHA-256=${CERT}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3490468Z ^[[36;1m# 证书指纹是更新链的根，读不到就直接失败，不允许空指纹进清单。^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3492572Z ^[[36;1m[ -n "$CERT" ] || { echo "::error::无法读取签名证书指纹"; exit 1; }^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3494928Z ^[[36;1mif [ -n "fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f" ]; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3498209Z ^[[36;1m  EXPECTED="$(echo 'fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f' | tr -d ':' | tr 'A-F' 'a-f')"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3500488Z ^[[36;1m  [ "$CERT" = "$EXPECTED" ] || { echo "::error::签名证书与固定指纹不一致"; exit 1; }^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3502294Z ^[[36;1melse^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3505375Z ^[[36;1m  echo "::warning::未配置 EXPECTED_CERT_SHA256，本次未做固定指纹比对。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3507558Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3509454Z ^[[36;1mecho "cert=${CERT}" >> "$GITHUB_OUTPUT"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3553984Z shell: /usr/bin/bash -e {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3567653Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3569212Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3571406Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3573484Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3575586Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3577592Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3633358Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3635729Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3640905Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3642931Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.47.9-x64/flutter
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3645251Z   PUB_CACHE: /home/runner/.pub-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:41.3647412Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.2247822Z V2 Signer: certificate DN: CN=Mind Council Release, OU=Android, O=DrFUT, L=Unknown, ST=Unknown, C=CN
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.2262034Z V2 Signer: certificate SHA-256 digest: fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.2282998Z V2 Signer: certificate SHA-1 digest: 75bfeec3c97143d68ee724527bb33d738085c3ce
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.2285463Z V2 Signer: certificate MD5 digest: be506a110635ac20900d126ace190142
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8236651Z 证书 SHA-256=fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8501814Z ##[group]Run set -euo pipefail
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8537659Z ^[[36;1mset -euo pipefail^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8546926Z ^[[36;1mAPK="build/app/outputs/flutter-apk/app-release.apk"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8559647Z ^[[36;1mcp "$APK" "$ASSET"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8562052Z ^[[36;1mSHA="$(sha256sum "$ASSET" | awk '{print $1}')"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8566510Z ^[[36;1mSIZE="$(stat -c%s "$ASSET")"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8577195Z ^[[36;1mprintf '%s  %s\n' "$SHA" "$ASSET" > SHA256SUMS.txt^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8586434Z ^[[36;1mexport APK_SHA256="$SHA"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8586952Z ^[[36;1mexport APK_SIZE="$SIZE"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8597263Z ^[[36;1mif [ -f "docs/release-notes/${TAG}.md" ]; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8607144Z ^[[36;1m  cp "docs/release-notes/${TAG}.md" release-notes.md^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8637222Z ^[[36;1melse^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8646964Z ^[[36;1m  {^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8656706Z ^[[36;1m    echo "# ${APP_NAME} ${TAG}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8676721Z ^[[36;1m    echo^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8677312Z ^[[36;1m    echo "- 版本：${VERSION_NAME}（versionCode ${VERSION_CODE}）"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8687334Z ^[[36;1m    echo "- 构建时间：$(date -u +%Y-%m-%dT%H:%M:%SZ)"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8697055Z ^[[36;1m    echo "- SHA-256：\`${SHA}\`"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8707254Z ^[[36;1m    echo "- 签名证书 SHA-256：\`${CERT}\`"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8716705Z ^[[36;1m    echo^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8727075Z ^[[36;1m    echo "本版本的详细变更请参考私有源码仓库的提交记录。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8736707Z ^[[36;1m  } > release-notes.md^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8746608Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8756735Z ^[[36;1mpython3 - <<'PY'^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8766669Z ^[[36;1mimport json, os, pathlib, subprocess^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.8776707Z ^[[36;1mnotes = pathlib.Path("release-notes.md").read_text(encoding="utf-8")^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9290981Z ^[[36;1mpublished = subprocess.check_output(^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9293486Z ^[[36;1m    ["date", "-u", "+%Y-%m-%dT%H:%M:%SZ"], text=True^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9296550Z ^[[36;1m).strip()^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9302500Z ^[[36;1mrepo = os.environ["RELEASES_REPO"]^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9317010Z ^[[36;1mtag = os.environ["TAG"]^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9319235Z ^[[36;1masset = os.environ["ASSET"]^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9319815Z ^[[36;1mmanifest = {^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9330807Z ^[[36;1m    "schemaVersion": 1,^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9332940Z ^[[36;1m    "appName": os.environ["APP_NAME"],^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9335198Z ^[[36;1m    "packageName": os.environ["PACKAGE_NAME"],^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9337311Z ^[[36;1m    "versionName": os.environ["VERSION_NAME"],^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9339775Z ^[[36;1m    "versionCode": int(os.environ["VERSION_CODE"]),^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9353921Z ^[[36;1m    "tagName": tag,^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9357226Z ^[[36;1m    "releaseName": f'{os.environ["APP_NAME"]} {tag}',^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9360330Z ^[[36;1m    "publishedAt": published,^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9362292Z ^[[36;1m    "apkAssetName": asset,^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9370370Z ^[[36;1m    "apkDownloadUrl": f"https://github.com/{repo}/releases/download/{tag}/{asset}",^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9373899Z ^[[36;1m    "apkSize": int(os.environ["APK_SIZE"]),^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9375828Z ^[[36;1m    "sha256": os.environ["APK_SHA256"],^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9398489Z ^[[36;1m    "signingCertificateSha256": os.environ["CERT"],^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9400962Z ^[[36;1m    "minSdkVersion": int(os.environ["MINSDK"]),^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9401747Z ^[[36;1m    "releaseNotesUrl": f"https://github.com/{repo}/releases/tag/{tag}",^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9404327Z ^[[36;1m    "releaseNotes": notes[:2000],^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9409170Z ^[[36;1m    # 客户端会拒绝 draft / prerelease；这里显式声明，^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9411568Z ^[[36;1m    # 预发布版本的清单绝对不会出现在稳定通道文件里。^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9415731Z ^[[36;1m    "draft": False,^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9418263Z ^[[36;1m    "prerelease": os.environ.get("IS_PRERELEASE") == "true",^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9420951Z ^[[36;1m}^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9421909Z ^[[36;1mpathlib.Path("update-manifest.json").write_text(^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9424585Z ^[[36;1m    json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9427163Z ^[[36;1m    encoding="utf-8",^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9429354Z ^[[36;1m)^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9432183Z ^[[36;1mprint("manifest 已生成：", manifest["versionName"], manifest["sha256"])^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9434449Z ^[[36;1mPY^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9475487Z shell: /usr/bin/bash -e {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9477560Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9479002Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9480685Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9485516Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9487793Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9489837Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9525774Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9530069Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9532647Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9535189Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.47.9-x64/flutter
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9537736Z   PUB_CACHE: /home/runner/.pub-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9539425Z   VERSION_NAME: 0.5.0
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9541625Z   VERSION_CODE: 6
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9543493Z   TAG: v0.5.0
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9545432Z   ASSET: MindCouncil-v0.5.0.apk
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9548219Z   CERT: fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9550558Z   MINSDK: 24
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9550993Z   IS_PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:42.9552595Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2444931Z manifest 已生成： 0.5.0 a787287ef6b0a72e4a9e7a97bf3f8222fb2fa851a32195be24c964d3a8165767
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2571665Z ##[group]Run set -euo pipefail
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2572167Z ^[[36;1mset -euo pipefail^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2572572Z ^[[36;1mif [ -z "${GH_TOKEN:-}" ]; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2572995Z ^[[36;1m  echo "::error::缺少 RELEASES_REPO_TOKEN"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2573409Z ^[[36;1m  exit 1^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2573686Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2574130Z ^[[36;1mif gh release view "$TAG" --repo "$RELEASES_REPO" >/dev/null 2>&1; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2574699Z ^[[36;1m  echo "::error::Release $TAG 已存在，拒绝覆盖。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2575097Z ^[[36;1m  exit 1^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2575379Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2575934Z ^[[36;1mgit clone "https://x-access-token:${GH_TOKEN}@github.com/${RELEASES_REPO}.git" releases-repo^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2576730Z ^[[36;1m# 预发布只写独立清单，绝不污染稳定通道^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2577100Z ^[[36;1mif [ "$PRERELEASE_FLAG" = "true" ]; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2577588Z ^[[36;1m  MANIFEST_NAME="update-manifest-prerelease.json"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2580608Z ^[[36;1melse^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2580958Z ^[[36;1m  MANIFEST_NAME="update-manifest.json"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2581384Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2581791Z ^[[36;1mcp update-manifest.json "releases-repo/${MANIFEST_NAME}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2582301Z ^[[36;1mcp SHA256SUMS.txt releases-repo/^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2582704Z ^[[36;1mcd releases-repo^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2583168Z ^[[36;1mgit config user.name "***-release-bot"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2583727Z ^[[36;1mgit config user.email "release-bot@users.noreply.github.com"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2584275Z ^[[36;1mgit add "${MANIFEST_NAME}" SHA256SUMS.txt^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2584739Z ^[[36;1mif git diff --cached --quiet; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2585164Z ^[[36;1m  echo "清单无变化，跳过提交。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2585517Z ^[[36;1melse^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2585859Z ^[[36;1m  git commit -m "release: ${TAG}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2586457Z ^[[36;1m  git push origin HEAD:main^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2586833Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2587285Z ^[[36;1mif git ls-remote --tags origin "refs/tags/${TAG}" | grep -q .; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2587885Z ^[[36;1m  echo "::error::Tag ${TAG} 已存在，拒绝覆盖。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2588297Z ^[[36;1m  exit 1^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2588604Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2588907Z ^[[36;1mgit tag "${TAG}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2589276Z ^[[36;1mgit push origin "refs/tags/${TAG}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2589681Z ^[[36;1mcd ..^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2590037Z ^[[36;1mif [ "$PRERELEASE_FLAG" = "true" ]; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2590537Z ^[[36;1m  gh release create "$TAG" --repo "$RELEASES_REPO" \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2591186Z ^[[36;1m    --title "${APP_NAME} ${TAG}" --notes-file release-notes.md --prerelease \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2591894Z ^[[36;1m    "$ASSET" SHA256SUMS.txt update-manifest.json release-notes.md^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2592407Z ^[[36;1melse^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2592806Z ^[[36;1m  gh release create "$TAG" --repo "$RELEASES_REPO" \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2593436Z ^[[36;1m    --title "${APP_NAME} ${TAG}" --notes-file release-notes.md --latest \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2594249Z ^[[36;1m    "$ASSET" SHA256SUMS.txt update-manifest.json release-notes.md^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2595006Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2643710Z shell: /usr/bin/bash -e {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2644067Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2644404Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2644917Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2645310Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2645630Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2645925Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2682290Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2682844Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2683554Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2684246Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.47.9-x64/flutter
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2685080Z   PUB_CACHE: /home/runner/.pub-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2686000Z   GH_TOKEN: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2686444Z   TAG: v0.5.0
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2686773Z   ASSET: MindCouncil-v0.5.0.apk
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2687163Z   PRERELEASE_FLAG: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:43.2687510Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:44.0730061Z Cloning into 'releases-repo'...
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:44.3495574Z [main a5d9224] release: v0.5.0
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:44.3512822Z  2 files changed, 21 insertions(+), 2 deletions(-)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:44.3518421Z  create mode 100644 update-manifest.json
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:45.4957516Z To https://github.com/DrFUT/MindCouncil-Releases.git
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:45.4981055Z    035e6fb..a5d9224  HEAD -> main
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:46.6725604Z To https://github.com/DrFUT/MindCouncil-Releases.git
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:46.6726497Z  * [new tag]         v0.5.0 -> v0.5.0
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2813290Z https://github.com/DrFUT/MindCouncil-Releases/releases/tag/v0.5.0
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2881828Z ##[group]Run set -euo pipefail
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2882276Z ^[[36;1mset -euo pipefail^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2882908Z ^[[36;1mEXPECTED="$(python3 -c 'import json;print(json.load(open("update-manifest.json"))["sha256"])')"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2883727Z ^[[36;1mDIGEST="$(gh api "repos/${RELEASES_REPO}/releases/tags/${TAG}" \^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2884415Z ^[[36;1m  --jq ".assets[] | select(.name == \"${ASSET}\") | .digest" 2>/dev/null || true)"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2885045Z ^[[36;1mecho "manifest sha256       = ${EXPECTED}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2885568Z ^[[36;1mecho "release asset digest  = ${DIGEST:-（API 未提供）}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2886113Z ^[[36;1mif [ -z "$DIGEST" ] || [ "$DIGEST" = "null" ]; then^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2887466Z ^[[36;1m  echo "::warning::GitHub 未返回资产 digest，已跳过比对；清单里的 SHA-256 仍由本工作流自己计算。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2887976Z ^[[36;1melse^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2888298Z ^[[36;1m  ACTUAL="${DIGEST#sha256:}"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2888904Z ^[[36;1m  [ "$ACTUAL" = "$EXPECTED" ] || { echo "::error::清单 SHA-256 与发行资产 digest 不一致"; exit 1; }^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2889484Z ^[[36;1m  echo "清单与发行资产 digest 一致。"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2889862Z ^[[36;1mfi^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2913483Z shell: /usr/bin/bash -e {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2913843Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2914168Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2914654Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2915050Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2915365Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2915666Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2948074Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2948659Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2949381Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2950045Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.47.9-x64/flutter
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2950620Z   PUB_CACHE: /home/runner/.pub-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2951487Z   GH_TOKEN: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2951804Z   TAG: v0.5.0
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2952131Z   ASSET: MindCouncil-v0.5.0.apk
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.2952464Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5217114Z manifest sha256       = a787287ef6b0a72e4a9e7a97bf3f8222fb2fa851a32195be24c964d3a8165767
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5220182Z release asset digest  = sha256:a787287ef6b0a72e4a9e7a97bf3f8222fb2fa851a32195be24c964d3a8165767
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5233420Z 清单与发行资产 digest 一致。
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5287555Z ##[group]Run rm -f android/key.properties
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5289571Z ^[[36;1mrm -f android/key.properties^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5291620Z ^[[36;1mrm -rf android/app/keystore^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5293560Z ^[[36;1mrm -f "MindCouncil-v0.5.0.apk"^[[0m
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5325282Z shell: /usr/bin/bash -e {0}
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5327379Z env:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5328982Z   RELEASES_REPO: DrFUT/MindCouncil-Releases
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5329578Z   PACKAGE_NAME: com.***.mind_council
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5331282Z   APP_NAME: 主脑议会
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5332848Z   DRY_RUN: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5334910Z   PRERELEASE: false
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5368423Z   ANDROID_KEYSTORE_BASE64: ***
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5371013Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5373679Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5376808Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.47.9-x64/flutter
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5380703Z   PUB_CACHE: /home/runner/.pub-cache
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5381206Z ##[endgroup]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5914669Z Post job cleanup.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:50.5948284Z ##[start-action display=Cache pub dependencies;id=__d0b17c6a-c7be-48d3-84e5-1c5a43c56c95.cache-pub]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.2207043Z Post job cleanup.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.3592218Z Cache hit occurred on the primary key flutter-pub-linux-stable-3.47.9-x64-c197ca5199e9ee5661e865596c9c07294dfab51c-974a07dbe529f437af4f0e31ac07bf0f2f32a15f8fcdb18e660daf0f8231365b, not saving cache.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.3660938Z ##[end-action id=__d0b17c6a-c7be-48d3-84e5-1c5a43c56c95.cache-pub;outcome=success;conclusion=success;duration_ms=771]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.3664414Z ##[start-action display=Cache Flutter;id=__d0b17c6a-c7be-48d3-84e5-1c5a43c56c95.cache-flutter]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.3710919Z Post job cleanup.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.4845912Z Cache hit occurred on the primary key flutter-linux-stable-3.47.9-x64-c197ca5199e9ee5661e865596c9c07294dfab51c, not saving cache.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.4909636Z ##[end-action id=__d0b17c6a-c7be-48d3-84e5-1c5a43c56c95.cache-flutter;outcome=success;conclusion=success;duration_ms=124]
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.4985368Z Post job cleanup.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.6967029Z (node:3860) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.6971061Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.7735449Z Post job cleanup.
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.8595136Z [command]/usr/bin/git version
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.8666759Z git version 2.56.0
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.8733198Z Temporarily overriding HOME='/home/runner/work/_temp/7203fbe7-d005-4223-a0c0-c6b193b75643' before making global git config changes
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.8734193Z Adding repository directory to the temporary git global config as a safe directory
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.8735042Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MindCouncil/MindCouncil
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.8786808Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.8845751Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.9350222Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.9429351Z http.https://github.com/.extraheader
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.9477021Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.9552281Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.9847023Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:51.9891376Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:52.0293988Z Cleaning up orphan processes
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:52.0798635Z Terminate orphan process: pid (2776) (java)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:52.0890344Z Terminate orphan process: pid (2860) (java)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:52.0955952Z Terminate orphan process: pid (3492) (java)
+build / verify / publish	UNKNOWN STEP	2026-11-11T04:53:52.2130805Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

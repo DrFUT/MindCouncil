@@ -1,0 +1,5 @@
+638559fd7fdf01f57f83eb5e7de72c4e79e5d08e0a034f3e7d037948de25f606 *docs/migration/evidence/v0.5.0-release-20261111/RELEASE_VERIFICATION.md
+df8868931b7a8eb2e2e31152da0df06d42cf72a53650fa360f9c683c1e551f3c *docs/migration/evidence/v0.5.0-release-20261111/release-notes.published.md
+4a12bda09e1ad3997d8d9c0b3e0032959e36e31e6c523ea0a63ee2b911b93d48 *docs/migration/evidence/v0.5.0-release-20261111/SHA256SUMS.published.txt
+69724c0c6a8f119ec7e9be984b95326a997ad48ad950112b609264da71d14583 *docs/migration/evidence/v0.5.0-release-20261111/workflow-log-run-42961251759.txt
+9cb2c22e6ce8ca546aecbd87e42471cd9fcc46ffa42591e6ec24be95f18c7198 *docs/migration/evidence/v0.5.0-release-20261111/update-manifest.published.json
