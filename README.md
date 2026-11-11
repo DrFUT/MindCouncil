@@ -1,16 +1,20 @@
-# 主脑议会 Mind Council — Android 软件原型 v0.5.0
+# 主脑议会 Mind Council — Android 软件原型 v0.5.1
 
-> **📥 下载 v0.5.0 正式版（默认入口）**
+> **📥 下载 v0.5.1 正式版（默认入口）**
 >
-> **从这里装 App**：[GitHub Release v0.5.0](https://github.com/DrFUT/MindCouncil-Releases/releases/tag/v0.5.0)
-> APK 直链：[MindCouncil-v0.5.0.apk](https://github.com/DrFUT/MindCouncil-Releases/releases/download/v0.5.0/MindCouncil-v0.5.0.apk)
+> **从这里装 App**：[GitHub Release v0.5.1](https://github.com/DrFUT/MindCouncil-Releases/releases/tag/v0.5.1)
+> APK 直链：[MindCouncil-v0.5.1.apk](https://github.com/DrFUT/MindCouncil-Releases/releases/download/v0.5.1/MindCouncil-v0.5.1.apk)
 > 公开发行仓库：[DrFUT/MindCouncil-Releases](https://github.com/DrFUT/MindCouncil-Releases)
 >
-> 正式发行包 55,414,984 字节 · SHA-256 `a787287ef6b0a72e4a9e7a97bf3f8222fb2fa851a32195be24c964d3a8165767` · 正式签名证书 `fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f`
+> 本包由 GitHub Actions 用正式证书 `fa12d315…521f` 构建。**最终体积与 SHA-256 以该 Release 页的 `SHA256SUMS.txt` / `update-manifest.json` 为准**：CI 构建在 APK 签名块层面不可复现，不能用任何本地构建哈希代替。
 >
-> ⚠️ 项目根目录的 `MindCouncil-v0.5.0.apk` 是**另一份本地构建归档**（55,415,116 字节，SHA-256 `b6ff8edd…abdec`），**不是**上面公开 Release 的那个文件。两份包用同一张正式证书，但文件哈希不同，校验时别混用。详见 §0 与 `docs/migration/evidence/v0.5.0-release-20261111/`。
+> **v0.5.0 可直接覆盖升级**（同一张正式证书，无需卸载、无需备份）。v0.4.0 及更早的 Debug 签名版本仍需先备份 → 卸载 → 安装 → 恢复，见 §0.2。
+>
+> ⚠️ §0.1 记录的是 **v0.5.0** 两份 APK 的哈希：正式发行 `a787287e…5767`、本地构建归档 `b6ff8edd…abdec`。项目根目录的 `MindCouncil-v0.5.0.apk` 是后者，**既不是 v0.5.1 发行包，也不是 v0.5.0 发行包**；保留用于取证，不覆盖、不删除。
 
 > 一款「个人 AI 决策辅助议会」原型：用户提出问题，多位拥有不同人格的议员独立分析、交叉质疑、保留分歧，由议长归纳，最终**由用户裁定**。
+>
+> **v0.5.1 只做一件事**：修复应用内「检查更新」的网络兼容性。更新清单改为 **GitHub API 优先**（`releases/latest` → Release 资产 → Contents 接口兜底），原 Raw 地址仅作备用；网络失败明确报错，不再误报「已是最新」。SHA-256 / 包名 / versionCode / 签名证书校验与 PackageInstaller 系统确认全部保留，另加清单↔Release 元数据交叉校验。详见 `docs/UPDATER.md` 与 `docs/release-notes/v0.5.1.md`。**真机应用内升级验收尚未执行**，见 §16.6。
 >
 > **v0.5.0 只做一件事**：给这个 App 换上一条**能长期用下去的正式签名身份**，并且保证换签名的过程中**你的历史会议记录不会丢**。为此新增了「加密备份导出 / 导入」（档案 → 数据备份），并因为签名变了，**v0.4.0 及更早的旧 Debug 签名版本不能直接覆盖安装**——必须先导出 `.mcbak`、卸载旧版、装 v0.5.0、再导入备份（完整四步见 §0.2 与 `docs/migration/MIGRATION_GUIDE.md`）。**真机迁移尚未验收**，详见 §0.2。
 >
@@ -59,14 +63,16 @@
 | v0.2.0 安装包 | `MindCouncil-Android-Prototype-v0.2.0.apk`（**保留未改动**，SHA-256 `b5a979f8…24ae3357`） |
 | v0.1.0 安装包 | `MindCouncil-Android-Prototype-v0.1.0.apk`（**保留未改动**，SHA-256 `0573dfa1…5f0bf2cac`） |
 | 包名 | `com.mindcouncil.mind_council`（全程未变，所以数据能接上） |
-| 版本 | v0.5.0 = `0.5.0+6`（`versionCode 6`）；v0.4.0 = `0.4.0+5`（`versionCode 5`） |
+| 版本 | **v0.5.1 = `0.5.1+7`（`versionCode 7`）**；v0.5.0 = `0.5.0+6`（`versionCode 6`）；v0.4.0 = `0.4.0+5`（`versionCode 5`） |
 | 应用名 | 主脑议会 |
 | 最低系统 | Android 7.0+（`minSdk 24`；`targetSdk / compileSdk 36`） |
 | 支持 ABI | `arm64-v8a` / `armeabi-v7a` / `x86_64` |
 | APK 签名（v0.5.0，两份包同一张证书） | v2 签名有效；`CN=Mind Council Release` / RSA 3072 / SHA-256 `fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f` |
-| SHA-256（**正式发行包**） | `a787287ef6b0a72e4a9e7a97bf3f8222fb2fa851a32195be24c964d3a8165767` |
+| SHA-256（**v0.5.1 正式发行包**） | 由 CI 生成并写入该 Release 页的 `SHA256SUMS.txt` 与 `update-manifest.json`，**发布后以该处为准**（不预填、不猜测，也不用本地构建哈希代替） |
+| SHA-256（**v0.5.0 正式发行包**） | `a787287ef6b0a72e4a9e7a97bf3f8222fb2fa851a32195be24c964d3a8165767` |
 | SHA-256（**本地构建归档**） | `b6ff8edd7ee4fda0baace8f1b0f8b18cebe1443828b1af2d53c8cbd3167abdec` |
 | SHA-256（v0.4.0） | `14850f89461814059ab32193f5a8bd0a835f615653c5f33c9483b7d181d36a57` |
+| 安装（v0.5.1） | [Release v0.5.1](https://github.com/DrFUT/MindCouncil-Releases/releases/tag/v0.5.1) 下载，或在 v0.5.0 里走应用内更新。**同一张正式证书，可直接覆盖升级**，不需要卸载或备份 |
 | 安装（v0.5.0） | 从 §0.1 的**公开 Release** 下载。**必须先卸载旧版**（`adb uninstall com.mindcouncil.mind_council`），卸载前先导出 `.mcbak`，装完再导入。完整四步见 §0.2 |
 | 权限 | `INTERNET` + `REQUEST_INSTALL_PACKAGES`（应用内更新必需）+ AndroidX 自动生成的 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`；备份走系统文件选择器（SAF），**不需要**存储权限 |
 
@@ -427,7 +433,7 @@ v0.2.1 补充：表决卡里的「赞成 / 反对」是议员观点，不是你�
 
 ## 13. 版本与交付物（v0.2.1 历史记录）
 
-> 本节是 **v0.2.1 当时的交付记录**，保留原貌以便追溯。**当前版本 v0.5.0 的正式发行入口、两份 APK 的区分与哈希见 §0.1**，不要拿本节的数字去核对现在的安装包。
+> 本节是 **v0.2.1 当时的交付记录**，保留原貌以便追溯。**当前版本 v0.5.1 的默认下载入口见文首，v0.5.0 两份 APK 的区分与哈希见 §0.1**，不要拿本节的数字去核对现在的安装包。
 
 `0.2.1+3` — 第三版：v0.2.0 的真实 AI 议事 + 表决可读性优化。
 
@@ -522,7 +528,9 @@ v0.2.1 补充：表决卡里的「赞成 / 反对」是议员观点，不是你�
 
 源码仓库**没有**也**不会被**设为 Public。发行仓库的 Tag 打在发行仓库自己的提交上，GitHub 自动生成的源码归档只包含那几个元数据文件，不会泄露私有源码。
 
-**v0.5.0 正式发行入口（2026-11-11 发布）**：[Release v0.5.0](https://github.com/DrFUT/MindCouncil-Releases/releases/tag/v0.5.0) ｜ [APK 直链](https://github.com/DrFUT/MindCouncil-Releases/releases/download/v0.5.0/MindCouncil-v0.5.0.apk) ｜ [发行仓库](https://github.com/DrFUT/MindCouncil-Releases)。文件信息、哈希与验收记录见 §0.1 和 `docs/migration/evidence/v0.5.0-release-20261111/`。
+**v0.5.1 正式发行入口（默认下载入口）**：[Release v0.5.1](https://github.com/DrFUT/MindCouncil-Releases/releases/tag/v0.5.1) ｜ [APK 直链](https://github.com/DrFUT/MindCouncil-Releases/releases/download/v0.5.1/MindCouncil-v0.5.1.apk) ｜ [发行仓库](https://github.com/DrFUT/MindCouncil-Releases)。最终体积与 SHA-256 见该 Release 页的 `SHA256SUMS.txt` / `update-manifest.json`。
+
+**v0.5.0 正式发行入口（2026-11-11 发布，历史版本）**：[Release v0.5.0](https://github.com/DrFUT/MindCouncil-Releases/releases/tag/v0.5.0) ｜ [APK 直链](https://github.com/DrFUT/MindCouncil-Releases/releases/download/v0.5.0/MindCouncil-v0.5.0.apk)。文件信息、哈希与验收记录见 §0.1 和 `docs/migration/evidence/v0.5.0-release-20261111/`。
 
 ### 15.2 更新器实现清单
 
@@ -669,4 +677,6 @@ Android 只允许**签名相同**的 APK 覆盖升级，这是系统级保护。
 
 1. **口令**：`keystore-password.txt` 与 `key.properties` 里的口令存进密码管理器，然后删掉这两个明文文件。
 2. **异地备份**：keystore 已经有两份（同盘 + 异盘），再往 U 盘或网盘放一份。**丢了 keystore 就永远无法再发能覆盖升级的新版本**，只能让所有用户卸载重装。
-3. **真机迁移验收（唯一未完成项）**：CI Secrets、dry-run、v0.5.0 正式公开发布都已完成；**仍未执行**的是真机上的卸载 → 安装 → 导入 → 冷启动 → 异常回滚。设备就绪后按 `docs/migration/MIGRATION_GUIDE.md` 走一遍，当前状态见 `docs/migration/evidence/v0.5.0-migration-20261110/MIGRATION_ACCEPTANCE_REPORT.md`。
+3. **真机验收（两项，均未完成，均不是 PASS）**：CI Secrets、dry-run、v0.5.0 与 v0.5.1 的自动化验收都已完成，但真实 Android 设备上以下两类验收**一次都没有跑过**（本机无设备 / 模拟器）：
+   - **旧签名迁移**：卸载 → 安装 → 导入 → 冷启动 → 异常回滚。按 `docs/migration/MIGRATION_GUIDE.md` 走，状态见 `docs/migration/evidence/v0.5.0-migration-20261110/MIGRATION_ACCEPTANCE_REPORT.md`。
+   - **v0.5.1 应用内更新**：在手机上用现有 v0.5.0，通过「档案 → 关于主脑议会 → 软件更新」检查、下载并覆盖升级，核对更新来源标签与诊断信息。自动化与接口级验证**不等于真机通过**，由用户亲自验证。

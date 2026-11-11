@@ -13,6 +13,7 @@ import 'package:mind_council/core/constants.dart';
 import 'package:mind_council/models/update_manifest.dart';
 import 'package:mind_council/services/apk_bridge.dart';
 import 'package:mind_council/services/council_controller.dart';
+import 'package:mind_council/services/update_cache.dart';
 import 'package:mind_council/services/update_preferences.dart';
 import 'package:mind_council/services/update_service.dart';
 import 'package:mind_council/theme/app_theme.dart';
@@ -29,6 +30,7 @@ class StubDownloadService extends UpdateService {
   StubDownloadService({
     super.client,
     super.bridge,
+    super.cache,
     this.error,
     this.autoComplete = false,
   }) : super(downloadDirectory: Directory.systemTemp);
@@ -75,7 +77,7 @@ class StubDownloadService extends UpdateService {
 
 /// 启动检查用的替身：只回放一个固定的检查结果，不发网络请求。
 class StubCheckService extends UpdateService {
-  StubCheckService({super.bridge, required this.result});
+  StubCheckService({super.bridge, super.cache, required this.result});
 
   final UpdateCheckResult result;
   int checks = 0;
@@ -124,6 +126,7 @@ void main() {
               ),
           bridge: b,
           downloadDirectory: tempDir,
+          cache: InMemoryUpdateCacheStore(),
         );
     await tester.pumpWidget(
       MaterialApp(
@@ -186,6 +189,23 @@ void main() {
     expect(find.byKey(const Key('update_error')), findsOneWidget);
     expect(find.byKey(const Key('update_retry_button')), findsOneWidget);
     expect(find.textContaining('异常状态'), findsOneWidget);
+    expect(find.text('连接更新服务失败'), findsOneWidget);
+  });
+
+  testWidgets('GitHub API 与备用通道都失败时展示逐通道诊断，且不误报已最新', (
+    WidgetTester tester,
+  ) async {
+    await pumpPage(
+      tester,
+      client: buildClient(apiStatus: 503, rawStatus: 502),
+    );
+    await tester.tap(find.byKey(const Key('update_check_button')));
+    await tester.pumpAndSettle();
+    expect(find.text('连接更新服务失败'), findsOneWidget);
+    expect(find.byKey(const Key('update_up_to_date')), findsNothing);
+    expect(find.textContaining('诊断'), findsOneWidget);
+    expect(find.textContaining('503'), findsOneWidget);
+    expect(find.textContaining('502'), findsOneWidget);
   });
 
   testWidgets('没有安装权限时先引导去系统设置，不会直接开始下载', (
@@ -270,8 +290,32 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('update_error')), findsOneWidget);
+    expect(find.text('安装包 SHA-256 校验失败'), findsOneWidget);
     expect(find.textContaining('SHA-256 不匹配'), findsOneWidget);
     expect(b.installCalls, 0, reason: '校验失败绝不能调用安装程序');
+  });
+
+  testWidgets('签名不匹配时标题明确区分于 SHA-256 失败', (
+    WidgetTester tester,
+  ) async {
+    final FakeApkBridge b = FakeApkBridge();
+    final StubDownloadService stub = StubDownloadService(
+      client: buildClient(),
+      bridge: b,
+      cache: InMemoryUpdateCacheStore(),
+      error: UpdateException(UpdateFailureCode.signatureMismatch),
+    );
+    await pumpPage(tester, bridge: b, service: stub);
+    await tester.tap(find.byKey(const Key('update_check_button')));
+    await tester.pumpAndSettle();
+
+    stub.release();
+    await tester.tap(find.byKey(const Key('update_download_button')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('安装包签名校验失败'), findsOneWidget);
+    expect(find.text('安装包 SHA-256 校验失败'), findsNothing);
+    expect(b.installCalls, 0);
   });
 
   testWidgets('系统报告安装成功后提示重新打开应用', (WidgetTester tester) async {

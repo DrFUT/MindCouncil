@@ -86,17 +86,35 @@ git push origin vX.Y.Z
 
 ---
 
-## 4. 更新通道
+## 4. 更新通道（v0.5.1 起 API-first）
 
-App 只读这一条地址：
+> **版本记录**：API-first 更新器随 **v0.5.1（`0.5.1+7`，versionCode 7）** 首次发行。触发发布时 workflow 的 `version` 输入必须**留空**，由 `pubspec.yaml` 生成 `TAG=v0.5.1`；若传 `v0.5.1`，`TAG="v${VERSION_NAME}"` 会变成 `vv0.5.1`，且 APK 的 versionName 比对直接失败。
+
+App 的主通道是 GitHub 官方只读接口与公开 Release 资产：
+
+```
+# 1. 查询最新正式稳定版 Release
+https://api.github.com/repos/DrFUT/MindCouncil-Releases/releases/latest
+
+# 2. 从该 Release 的 assets 精确找 update-manifest.json，
+#    用 browser_download_url 下载（会 302 到官方资产 CDN）
+https://github.com/DrFUT/MindCouncil-Releases/releases/download/vX.Y.Z/update-manifest.json
+
+# 3. 资产直链不通时，同一 API 主机的 contents 端点兜底（base64 内容）
+https://api.github.com/repos/DrFUT/MindCouncil-Releases/contents/update-manifest.json?ref=main
+```
+
+原 Raw 地址**只在上面这条 API 主通道整体失败时**才作为备用使用：
 
 ```
 https://raw.githubusercontent.com/DrFUT/MindCouncil-Releases/main/update-manifest.json
 ```
 
-- 只有正式稳定版会更新这个文件。
-- 预发布版本单独写 `update-manifest-prerelease.json`，App 默认不读。
+- **为什么改**：`raw.githubusercontent.com` 在部分移动网络（含用户手机裸连 GitHub）不可达，而 `api.github.com` 与 GitHub 网页正常；旧实现只请求 Raw，导致 App 内检查更新必然失败。
+- 发行流程**必须**继续把 `update-manifest.json` 同时作为 Release 资产上传（workflow 已这么做），否则主通道的 `assets` 找不到清单，只能退回备用通道。
+- 只有正式稳定版会更新稳定的 `update-manifest.json`；预发布版本单独写 `update-manifest-prerelease.json`，App 默认不读。
 - 已存在 Tag / Release 不覆盖，旧版本不删除，便于回滚。
+- 详见 `docs/UPDATER.md`。
 
 ---
 

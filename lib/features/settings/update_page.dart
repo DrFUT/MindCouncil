@@ -60,6 +60,7 @@ class _UpdatePageState extends State<UpdatePage> {
   UpdateCheckResult? _result;
   DownloadProgress? _progress;
   String _message = '';
+  UpdateFailureCode? _failureCode;
   bool _autoCheck = true;
   DateTime? _lastCheck;
   UpdateCancelToken? _cancelToken;
@@ -108,6 +109,7 @@ class _UpdatePageState extends State<UpdatePage> {
     setState(() {
       _phase = _Phase.checking;
       _message = '';
+      _failureCode = null;
       _progress = null;
     });
     final UpdateCheckResult result = await _service.checkForUpdate(
@@ -124,6 +126,7 @@ class _UpdatePageState extends State<UpdatePage> {
       _result = result;
       _lastCheck = checkedAt;
       _message = result.message;
+      _failureCode = result.failureCode;
       switch (result.status) {
         case UpdateCheckStatus.updateAvailable:
           _phase = _Phase.available;
@@ -197,6 +200,7 @@ class _UpdatePageState extends State<UpdatePage> {
       setState(() {
         _phase = e.code == UpdateFailureCode.cancelled ? _Phase.available : _Phase.error;
         _message = e.userMessage;
+        _failureCode = e.code == UpdateFailureCode.cancelled ? null : e.code;
         _progress = null;
       });
     } on ApkBridgeException catch (e) {
@@ -204,6 +208,7 @@ class _UpdatePageState extends State<UpdatePage> {
       setState(() {
         _phase = _Phase.error;
         _message = e.message;
+        _failureCode = UpdateFailureCode.installFailed;
         _progress = null;
       });
     } finally {
@@ -244,6 +249,7 @@ class _UpdatePageState extends State<UpdatePage> {
           _message = event.message.isEmpty
               ? UpdateFailureCode.installFailed.userMessage
               : event.message;
+          _failureCode = UpdateFailureCode.installFailed;
           _progress = null;
         });
         break;
@@ -313,8 +319,9 @@ class _UpdatePageState extends State<UpdatePage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
               child: InfoBanner(
-                '更新只从公开发行仓库 ${UpdateConfig.releasesRepo} 检查正式稳定版；'
-                '下载后会依次核对体积、SHA-256、包名、版本号与签名证书指纹，全部一致才会交给系统安装。',
+                '更新走 GitHub 官方接口查询公开发行仓库 ${UpdateConfig.releasesRepo} 的正式稳定版，'
+                '并从公开 Release 资产读取清单；下载后会依次核对体积、SHA-256、包名、版本号与签名证书指纹，'
+                '全部一致才会交给系统安装。',
                 color: AppColors.accent,
               ),
             ),
@@ -337,7 +344,8 @@ class _UpdatePageState extends State<UpdatePage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: const <Widget>[
-                  _Bullet('应用内不会保存任何 GitHub 写权限 Token，更新接口全部只读。'),
+                  _Bullet('应用内不保存任何 GitHub Token；主通道是匿名只读的 GitHub 官方接口与公开 Release 资产。'),
+                  _Bullet('官方接口不可用时才回退到原来的 Raw 清单地址，接口成功时不会再用备用通道覆盖结果。'),
                   _Bullet('SHA-256 只证明文件与清单一致，不能证明发布者身份；发布者身份由 APK 签名证书独立校验。'),
                   _Bullet('签名证书必须与当前已安装版本一致，否则 Android 会拒绝覆盖安装——这一层由系统兜底，App 也会提前拦截。'),
                   _Bullet('不下载、不安装任何 Draft 或预发布版本；稳定通道只接受正式发行。'),
@@ -444,7 +452,7 @@ class _UpdatePageState extends State<UpdatePage> {
           icon: Icons.cloud_download_outlined,
           color: AppColors.blue,
           title: '正在检查更新…',
-          body: '只查询公开发行仓库的正式稳定版清单。',
+          body: '通过 GitHub 官方接口查询公开发行仓库的正式稳定版。',
         );
       case _Phase.upToDate:
         return _StatusCard(
@@ -453,7 +461,8 @@ class _UpdatePageState extends State<UpdatePage> {
           title: '已是最新稳定版',
           body: _result?.manifest == null
               ? (_message.isEmpty ? '当前没有可安装的更新。' : _message)
-              : '线上稳定版为 v${_result!.manifest!.versionName}，与本机一致。',
+              : '线上稳定版为 v${_result!.manifest!.versionName}，与本机一致。'
+                  '${_sourceLine()}',
           key: const Key('update_up_to_date'),
         );
       case _Phase.available:
@@ -489,8 +498,8 @@ class _UpdatePageState extends State<UpdatePage> {
             _StatusCard(
               icon: Icons.error_outline,
               color: AppColors.coral,
-              title: '本次更新未完成',
-              body: _message,
+              title: _errorTitle(_failureCode),
+              body: _errorBody(),
               key: const Key('update_error'),
             ),
             const SizedBox(height: 10),
@@ -562,6 +571,14 @@ class _UpdatePageState extends State<UpdatePage> {
             fontFamily: 'monospace',
           ),
         ),
+        if (_result?.source != UpdateManifestSource.none) ...<Widget>[
+          const SizedBox(height: 4),
+          Text(
+            '更新来源：${_result?.source.label ?? ''}',
+            key: const Key('update_source'),
+            style: const TextStyle(color: AppColors.textFaint, fontSize: 10.5),
+          ),
+        ],
         const SizedBox(height: 12),
         SizedBox(
           width: double.infinity,
@@ -671,6 +688,60 @@ class _UpdatePageState extends State<UpdatePage> {
       ),
     ),
   );
+
+  /// 真机验收时用来一眼看出「这次到底走的哪条网络通道」。
+  String _sourceLine() {
+    final UpdateManifestSource source =
+        _result?.source ?? UpdateManifestSource.none;
+    if (source == UpdateManifestSource.none) return '';
+    return '\n更新来源：${source.label}';
+  }
+
+  /// 按失败码给出具体标题，不再把所有错误都叫「本次更新未完成」。
+  String _errorTitle(UpdateFailureCode? code) {
+    if (code == null) return '本次更新未完成';
+    switch (code) {
+      case UpdateFailureCode.githubApiFailed:
+      case UpdateFailureCode.githubApiRateLimited:
+      case UpdateFailureCode.network:
+      case UpdateFailureCode.timeout:
+      case UpdateFailureCode.httpStatus:
+        return '连接更新服务失败';
+      case UpdateFailureCode.manifestDownloadFailed:
+        return '更新清单下载失败';
+      case UpdateFailureCode.malformedManifest:
+      case UpdateFailureCode.releaseMetadataInvalid:
+      case UpdateFailureCode.manifestDigestMismatch:
+      case UpdateFailureCode.releaseAssetMismatch:
+      case UpdateFailureCode.manifestSigningCertificateMismatch:
+      case UpdateFailureCode.untrustedUrl:
+        return '更新清单校验失败';
+      case UpdateFailureCode.apkDownloadFailed:
+      case UpdateFailureCode.downloadSizeMismatch:
+      case UpdateFailureCode.storage:
+        return '安装包下载失败';
+      case UpdateFailureCode.checksumMismatch:
+        return '安装包 SHA-256 校验失败';
+      case UpdateFailureCode.signatureMismatch:
+      case UpdateFailureCode.signatureMigrationRequired:
+        return '安装包签名校验失败';
+      default:
+        return '本次更新未完成';
+    }
+  }
+
+  /// 失败文案 + 逐通道诊断，便于在真机上判断是哪一段网络不通。
+  String _errorBody() {
+    final List<String> lines = <String>[
+      if (_message.isNotEmpty) _message,
+    ];
+    final List<String> diagnostics =
+        _result?.diagnostics ?? const <String>[];
+    if (diagnostics.isNotEmpty) {
+      lines.add('诊断：${diagnostics.join('\n')}');
+    }
+    return lines.join('\n');
+  }
 
   static String _shortCert(String cert) => cert.length <= 16
       ? cert

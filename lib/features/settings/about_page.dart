@@ -105,7 +105,8 @@ class AboutPage extends StatelessWidget {
                 children: const <Widget>[
                   _Line('公开发行仓库：${UpdateConfig.releasesRepo}', mono: true),
                   _Line('源码仓库：${UpdateConfig.sourceRepo}（私有）', mono: true),
-                  _Line('稳定版清单：${UpdateConfig.stableManifestUrl}', mono: true),
+                  _Line('更新接口：${UpdateConfig.latestReleaseApiUrl}', mono: true),
+                  _Line('备用清单：${UpdateConfig.stableManifestUrl}', mono: true),
                 ],
               ),
             ),
