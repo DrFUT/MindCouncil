@@ -1,8 +1,18 @@
 # 主脑议会 Mind Council — Android 软件原型 v0.5.0
 
+> **📥 下载 v0.5.0 正式版（默认入口）**
+>
+> **从这里装 App**：[GitHub Release v0.5.0](https://github.com/DrFUT/MindCouncil-Releases/releases/tag/v0.5.0)
+> APK 直链：[MindCouncil-v0.5.0.apk](https://github.com/DrFUT/MindCouncil-Releases/releases/download/v0.5.0/MindCouncil-v0.5.0.apk)
+> 公开发行仓库：[DrFUT/MindCouncil-Releases](https://github.com/DrFUT/MindCouncil-Releases)
+>
+> 正式发行包 55,414,984 字节 · SHA-256 `a787287ef6b0a72e4a9e7a97bf3f8222fb2fa851a32195be24c964d3a8165767` · 正式签名证书 `fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f`
+>
+> ⚠️ 项目根目录的 `MindCouncil-v0.5.0.apk` 是**另一份本地构建归档**（55,415,116 字节，SHA-256 `b6ff8edd…abdec`），**不是**上面公开 Release 的那个文件。两份包用同一张正式证书，但文件哈希不同，校验时别混用。详见 §0 与 `docs/migration/evidence/v0.5.0-release-20261111/`。
+
 > 一款「个人 AI 决策辅助议会」原型：用户提出问题，多位拥有不同人格的议员独立分析、交叉质疑、保留分歧，由议长归纳，最终**由用户裁定**。
 >
-> **v0.5.0 只做一件事**：给这个 App 换上一条**能长期用下去的正式签名身份**，并且保证换签名的过程中**你的历史会议记录不会丢**。为此新增了「加密备份导出 / 导入」（档案 → 数据备份），并因为签名变了，v0.3.0 及更早版本**必须先卸载再装**——卸载前先导一份备份，装完再导回去。完整步骤见 `docs/migration/MIGRATION_GUIDE.md`。
+> **v0.5.0 只做一件事**：给这个 App 换上一条**能长期用下去的正式签名身份**，并且保证换签名的过程中**你的历史会议记录不会丢**。为此新增了「加密备份导出 / 导入」（档案 → 数据备份），并因为签名变了，**v0.4.0 及更早的旧 Debug 签名版本不能直接覆盖安装**——必须先导出 `.mcbak`、卸载旧版、装 v0.5.0、再导入备份（完整四步见 §0.2 与 `docs/migration/MIGRATION_GUIDE.md`）。**真机迁移尚未验收**，详见 §0.2。
 >
 > 为什么不能直接覆盖安装：Android 只允许签名相同的 APK 覆盖升级，这是系统级保护，没有绕过办法（除非 root）。前四个版本用的是 Flutter 默认 debug 证书，那张证书不能作为长期发行身份。所以这次拆成两步——**v0.4.0 保持旧证书**（能覆盖 v0.3.0，负责把数据导出来），**v0.5.0 换正式证书**（负责从今往后的所有版本，可以一直覆盖升级）。
 >
@@ -18,9 +28,31 @@
 
 ## 0. 安装与运行
 
+### 0.1 两份 v0.5.0 APK：用途不同，哈希不同
+
+| | **① 正式发行（默认下载入口）** | **② 本地构建归档（仅留档，不对外分发）** |
+|---|---|---|
+| 位置 | [GitHub Release v0.5.0](https://github.com/DrFUT/MindCouncil-Releases/releases/tag/v0.5.0) → [APK 直链](https://github.com/DrFUT/MindCouncil-Releases/releases/download/v0.5.0/MindCouncil-v0.5.0.apk) | 项目根目录 `MindCouncil-v0.5.0.apk` |
+| 用途 | **给用户的安装包**；GitHub Actions 正式发布时构建、校验并上传 | 本机历史构建产物，保留用于取证与回退，**不覆盖、不删除、不移动** |
+| 文件大小 | **55,414,984 字节** | **55,415,116 字节** |
+| SHA-256 | `a787287ef6b0a72e4a9e7a97bf3f8222fb2fa851a32195be24c964d3a8165767` | `b6ff8edd7ee4fda0baace8f1b0f8b18cebe1443828b1af2d53c8cbd3167abdec` |
+| 包名 / 版本 | `com.mindcouncil.mind_council` / `0.5.0` / `versionCode 6` | 同左 |
+| 签名证书 | `fa12d315…521f`（正式证书） | **同一张**正式证书 `fa12d315…521f` |
+
+两份包**载荷逐字节相同，但文件 SHA-256 不同**：Android / Flutter 构建在 APK 签名块层面不可复现，差异全部落在 8,184 字节的签名块内（取证见 `docs/migration/evidence/v0.5.0-release-20261111/RELEASE_VERIFICATION.md`）。**校验公开发行包一律用 `a787287e…5767`，校验本地归档一律用 `b6ff8edd…abdec`，绝不可互换。**
+
+### 0.2 ⚠️ 升级前必读（签名迁移，风险未消除）
+
+- **v0.5.0 是首个采用独立正式 Android Release 签名证书的版本**（RSA 3072 / SHA256withRSA，`CN=Mind Council Release`）。
+- **v0.4.0 及之前的旧 Debug 签名版本不能直接覆盖安装**：同包名 + 签名不同 + versionCode 升级 ⇒ Android 报 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`。这是系统级保护，没有绕过办法。
+- 升级顺序不可颠倒：**① 在旧版导出 `.mcbak` 加密备份 → ② 卸载旧版 → ③ 安装 v0.5.0 → ④ 导入备份**。备份不含 API Key，导入后需重填。
+- **真机上的卸载、安装、导入、冷启动和异常回滚尚未完成验收**（本机无 Android 设备 / 模拟器）。代码层 65 项备份迁移自动化测试通过，不等于真机通过；这项在 §16.5 记为 ⬜ 未执行，**不是 PASS**。用户已知悉并接受该风险后授权发布。
+- 完整手册见 `docs/migration/MIGRATION_GUIDE.md`，验收状态见 `docs/migration/evidence/v0.5.0-migration-20261110/MIGRATION_ACCEPTANCE_REPORT.md`。
+
+### 0.3 版本与环境信息
+
 | 项目 | 内容 |
 |---|---|
-| **v0.5.0 安装包（当前）** | `MindCouncil-v0.5.0.apk`（项目根目录，55,415,116 字节，**正式证书签名**） |
 | **v0.4.0 迁移中转包** | `MindCouncil-Android-Prototype-v0.4.0.apk`（55,415,116 字节，**仍是旧 debug 证书**，用于覆盖 v0.3.0 导出备份） |
 | v0.3.0 安装包 | `MindCouncil-Android-Prototype-v0.3.0.apk`（**保留未改动**，SHA-256 `0cb00107…8a47e5`） |
 | v0.2.1 安装包 | `MindCouncil-Android-Prototype-v0.2.1.apk`（**保留未改动**，SHA-256 `c7f126ce…98618bc7`） |
@@ -31,10 +63,11 @@
 | 应用名 | 主脑议会 |
 | 最低系统 | Android 7.0+（`minSdk 24`；`targetSdk / compileSdk 36`） |
 | 支持 ABI | `arm64-v8a` / `armeabi-v7a` / `x86_64` |
-| APK 签名（v0.5.0） | v2 签名有效；`CN=Mind Council Release` / RSA 3072 / SHA-256 `fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f` |
-| SHA-256（v0.5.0） | `b6ff8edd7ee4fda0baace8f1b0f8b18cebe1443828b1af2d53c8cbd3167abdec` |
+| APK 签名（v0.5.0，两份包同一张证书） | v2 签名有效；`CN=Mind Council Release` / RSA 3072 / SHA-256 `fa12d315895604ee9593a0d4d90ce159112f82b8b2511911a2a5682aca1c521f` |
+| SHA-256（**正式发行包**） | `a787287ef6b0a72e4a9e7a97bf3f8222fb2fa851a32195be24c964d3a8165767` |
+| SHA-256（**本地构建归档**） | `b6ff8edd7ee4fda0baace8f1b0f8b18cebe1443828b1af2d53c8cbd3167abdec` |
 | SHA-256（v0.4.0） | `14850f89461814059ab32193f5a8bd0a835f615653c5f33c9483b7d181d36a57` |
-| 安装（v0.5.0） | **必须先卸载旧版**：`adb uninstall com.mindcouncil.mind_council` 再 `adb install MindCouncil-v0.5.0.apk`。卸载前先导出加密备份 |
+| 安装（v0.5.0） | 从 §0.1 的**公开 Release** 下载。**必须先卸载旧版**（`adb uninstall com.mindcouncil.mind_council`），卸载前先导出 `.mcbak`，装完再导入。完整四步见 §0.2 |
 | 权限 | `INTERNET` + `REQUEST_INSTALL_PACKAGES`（应用内更新必需）+ AndroidX 自动生成的 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`；备份走系统文件选择器（SAF），**不需要**存储权限 |
 
 
@@ -104,7 +137,7 @@ mind_council/
 ├── MindCouncil-Android-Prototype-v0.2.1.apk   # v0.2.1 交付包（保留）
 ├── MindCouncil-Android-Prototype-v0.3.0.apk   # v0.3.0 交付包（保留）
 ├── MindCouncil-Android-Prototype-v0.4.0.apk   # v0.4.0 迁移中转包（旧 debug 签名）
-├── MindCouncil-v0.5.0.apk             # v0.5.0 当前交付包（正式签名）
+├── MindCouncil-v0.5.0.apk             # v0.5.0【本地构建归档】，非公开 Release 文件；正式发行见 §0.1
 └── README.md
 ```
 
@@ -392,7 +425,9 @@ v0.2.1 补充：表决卡里的「赞成 / 反对」是议员观点，不是你�
 
 ---
 
-## 13. 版本与交付物
+## 13. 版本与交付物（v0.2.1 历史记录）
+
+> 本节是 **v0.2.1 当时的交付记录**，保留原貌以便追溯。**当前版本 v0.5.0 的正式发行入口、两份 APK 的区分与哈希见 §0.1**，不要拿本节的数字去核对现在的安装包。
 
 `0.2.1+3` — 第三版：v0.2.0 的真实 AI 议事 + 表决可读性优化。
 
@@ -486,6 +521,8 @@ v0.2.1 补充：表决卡里的「赞成 / 反对」是议员观点，不是你�
 | `DrFUT/MindCouncil-Releases` | 公开 | `release-notes.md`、`update-manifest*.json`、`SHA256SUMS.txt`、`MindCouncil-vX.Y.Z.apk` | App 匿名只读 |
 
 源码仓库**没有**也**不会被**设为 Public。发行仓库的 Tag 打在发行仓库自己的提交上，GitHub 自动生成的源码归档只包含那几个元数据文件，不会泄露私有源码。
+
+**v0.5.0 正式发行入口（2026-11-11 发布）**：[Release v0.5.0](https://github.com/DrFUT/MindCouncil-Releases/releases/tag/v0.5.0) ｜ [APK 直链](https://github.com/DrFUT/MindCouncil-Releases/releases/download/v0.5.0/MindCouncil-v0.5.0.apk) ｜ [发行仓库](https://github.com/DrFUT/MindCouncil-Releases)。文件信息、哈希与验收记录见 §0.1 和 `docs/migration/evidence/v0.5.0-release-20261111/`。
 
 ### 15.2 更新器实现清单
 
@@ -619,16 +656,17 @@ Android 只允许**签名相同**的 APK 覆盖升级，这是系统级保护。
 | 备份往返 | ✅ 全字段深度比对一致，含换行 / 引号 / emoji / 旧版无 `votes` 的记录 |
 | 伪造与篡改 | ✅ 13 种篡改（改密文、改标签、改盐、改参数、改条数、改版本、截断、空文件……）全部拒绝 |
 | 导入回滚 | ✅ 写盘失败 / 回读不一致都会回滚；回滚本身失败时给出中文提示而非底层异常 |
-| 合成数据迁移演练 | ✅ v0.5.0 新装 → 播种 → 导入 → 二次冷启动，数据未被重新播种冲掉 |
+| 合成数据迁移演练（**仅逻辑层 / 自动化测试**） | ✅ 模拟卸载 → 新装播种 → 导入 → 二次冷启动，数据未被重新播种冲掉。跑在 mock 存储 + 低迭代 KDF 上，**不是真机验证** |
 | v0.4.0 APK | ✅ 55,415,116 B，`0.4.0` / `versionCode 5`，v2 有效，证书 `78428665…f51948` |
-| v0.5.0 APK | ✅ 55,415,116 B，`0.5.0` / `versionCode 6`，v2 有效，证书 `fa12d315…521f` |
+| v0.5.0 **本地构建归档** APK | ✅ 55,415,116 B，`0.5.0` / `versionCode 6`，v2 有效，证书 `fa12d315…521f`，SHA-256 `b6ff8edd…abdec` |
 | 旧包未动 | ✅ v0.1.0 / v0.2.0 / v0.2.1 / v0.3.0 四个 APK 哈希与之前一致 |
-| GitHub Secrets 实际写入 | ⬜ **未执行** — 需要有仓库写权限的账号，见 `docs/migration/CI_SECRETS.md` |
-| `release.yml` dry-run | ⬜ **未执行** — 依赖上一条 |
-| 真机迁移演练 | ⬜ **未执行** — 本机无 Android 设备 / 模拟器 |
+| GitHub Secrets 实际写入 | ✅ 5 个 Secret + `EXPECTED_CERT_SHA256` 已配置，见 `docs/migration/CI_SECRETS.md` |
+| `release.yml` dry-run | ✅ run `42802593107` 全部 PASS（keystore 还原、正式签名、215 项测试、清单自洽） |
+| v0.5.0 **正式公开发布** | ✅ run `42961251759`，2026-11-11T04:53:50Z；发行 APK 55,414,984 B / SHA-256 `a787287e…5767`；12 项验收 PASS。见 `docs/migration/evidence/v0.5.0-release-20261111/` |
+| **真机迁移演练**（卸载 / 安装 / 导入 / 冷启动 / 异常回滚） | ⬜ **未执行** — 本机无 Android 设备 / 模拟器。**不是 PASS**；用户已知悉并接受该风险后授权发布 |
 
 ### 16.6 留给你的三件事
 
 1. **口令**：`keystore-password.txt` 与 `key.properties` 里的口令存进密码管理器，然后删掉这两个明文文件。
 2. **异地备份**：keystore 已经有两份（同盘 + 异盘），再往 U 盘或网盘放一份。**丢了 keystore 就永远无法再发能覆盖升级的新版本**，只能让所有用户卸载重装。
-3. **CI Secrets**：`docs/migration/CI_SECRETS.md` 第 2 节有命令，跑完先走一次 dry-run，确认 runner 上还原出的指纹是 `fa12d315…521f` 而不是 `78428665…` 或 `afff71eb…`。
+3. **真机迁移验收（唯一未完成项）**：CI Secrets、dry-run、v0.5.0 正式公开发布都已完成；**仍未执行**的是真机上的卸载 → 安装 → 导入 → 冷启动 → 异常回滚。设备就绪后按 `docs/migration/MIGRATION_GUIDE.md` 走一遍，当前状态见 `docs/migration/evidence/v0.5.0-migration-20261110/MIGRATION_ACCEPTANCE_REPORT.md`。
