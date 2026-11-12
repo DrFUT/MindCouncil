@@ -35,8 +35,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # 不用 android-actions/setup-android：它内部执行 `sdkmanager tools`，
+      # 而新版 cmdline-tools 已移除该包，会直接以 exit code 1 失败。
+      # ubuntu-latest 自带 Android SDK，这里只做可见性检查，缺平台时由 Gradle 自动补。
+      - name: Inspect preinstalled Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "--- platforms ---"; ls "$ANDROID_HOME/platforms" 2>/dev/null || true
+          echo "--- build-tools ---"; ls "$ANDROID_HOME/build-tools" 2>/dev/null || true
+          echo "--- java ---"; java -version 2>&1 | head -1
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
