@@ -1,7 +1,7 @@
 name: mind_council
 description: "主脑议会 Mind Council — 个人 AI 决策辅助系统（模拟议事 + OpenAI-compatible 真实 AI 议事）"
 publish_to: 'none'
-version: 0.5.1+7
+version: 0.5.2+8
 
 environment:
   sdk: '>=3.4.0 <4.0.0'

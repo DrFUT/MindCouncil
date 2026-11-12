@@ -66,6 +66,9 @@ class Speech {
     this.isChair = false,
     this.artId = 'core',
     this.round = 0,
+    this.targetMemberId,
+    this.sourceSpeechId,
+    this.interaction,
   });
 
   final String id;
@@ -85,6 +88,13 @@ class Speech {
   /// 辩论轮次（1 = 独立分析，2 = 交叉质疑，3 = 回应 / 补充研究）。
   final int round;
 
+  /// 圆桌议事的可选结构化互动关系（v0.5.1 之后的新记录才有）。
+  /// `targetName` 仅供阅读展示；真正的判定依据是这个议员 ID / 发言 ID。
+  /// 旧记录没有这些字段，读取时为 null，绝不根据正文里的名字反推关系。
+  final String? targetMemberId;
+  final String? sourceSpeechId;
+  final String? interaction;
+
   Map<String, dynamic> toJson() => <String, dynamic>{
     'id': id,
     'speakerId': speakerId,
@@ -100,6 +110,9 @@ class Speech {
     'isChair': isChair,
     'artId': artId,
     'round': round,
+    'targetMemberId': targetMemberId,
+    'sourceSpeechId': sourceSpeechId,
+    'interaction': interaction,
   };
 
   factory Speech.fromJson(Map<String, dynamic> json) => Speech(
@@ -117,5 +130,8 @@ class Speech {
     isChair: json['isChair'] as bool? ?? false,
     artId: json['artId'] as String? ?? 'core',
     round: json['round'] as int? ?? 0,
+    targetMemberId: json['targetMemberId'] as String?,
+    sourceSpeechId: json['sourceSpeechId'] as String?,
+    interaction: json['interaction'] as String?,
   );
 }

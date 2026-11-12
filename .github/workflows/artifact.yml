@@ -1,0 +1,82 @@
+name: Roundtable Debug APK (artifact only)
+
+# 职责边界（请勿扩展）：
+# 1. 只构建 Debug APK 并作为 Actions Artifact 提供下载，供仓库所有者装到测试机。
+# 2. 不创建 Tag、不创建 Release、不推送发行仓库、不使用任何正式签名密钥。
+# 3. 不读取 Secrets（本文件全程不引用 secrets.*），不会触发 release.yml。
+# 4. 仅支持手动触发，避免任何 push 意外启动构建。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: roundtable-artifact-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    name: build debug apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+
+      - name: Resolve dependencies
+        run: flutter pub get
+
+      # 版本闸门：分支内容被误改时立即失败，避免产出一个版本号错误的包。
+      - name: Verify version is 0.5.2+8
+        run: |
+          grep -q '^version: 0.5.2+8$' pubspec.yaml
+          echo "pubspec.yaml version = 0.5.2+8 (ok)"
+
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+      - name: Rename to release-facing file name
+        run: cp build/app/outputs/flutter-apk/app-debug.apk MindCouncil-0.5.2-Roundtable.apk
+
+      - name: Record size, checksum and package metadata
+        run: |
+          {
+            echo "file=MindCouncil-0.5.2-Roundtable.apk"
+            echo "bytes=$(stat -c %s MindCouncil-0.5.2-Roundtable.apk)"
+            sha256sum MindCouncil-0.5.2-Roundtable.apk
+            echo "--- aapt badging (first line) ---"
+            AAPT_DIR="$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)"
+            "$AAPT_DIR/aapt" dump badging MindCouncil-0.5.2-Roundtable.apk | head -1
+            echo "--- signer ---"
+            AAPT_DIR="$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)"
+            "$AAPT_DIR/apksigner" verify --print-certs MindCouncil-0.5.2-Roundtable.apk | grep -E 'certificate DN|SHA-256 digest' | head -2
+          } | tee artifact-info.txt
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MindCouncil-0.5.2-Roundtable-debug
+          path: |
+            MindCouncil-0.5.2-Roundtable.apk
+            artifact-info.txt
+          retention-days: 90
+          if-no-files-found: error

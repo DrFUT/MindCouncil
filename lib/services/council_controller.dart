@@ -76,6 +76,13 @@ class CouncilController extends ChangeNotifier {
   DeliberationPlan? _lastPlan;
   bool _busy = false;
 
+  /// 圆桌议事：只读事件出口。会议逻辑与落盘仍完全由本 Controller 负责，
+  /// 视图只订阅事件做呈现，绝不反向驱动真实模型调用。
+  final List<void Function(DeliberationEvent)> _runEventListeners =
+      <void Function(DeliberationEvent)>[];
+  bool _runPaused = false;
+  bool _extraResearchRequested = false;
+
   late AppState state;
   bool _ready = false;
   bool get ready => _ready;
@@ -150,6 +157,86 @@ class CouncilController extends ChangeNotifier {
   Future<void> waitForRun() async {
     final completer = _runCompleter;
     if (completer != null) await completer.future;
+  }
+
+  /// ── 圆桌议事：事件订阅与流程控制 ──────────────────────────
+  /// 订阅是只读的：监听器不能修改会议内容，也不能制造假的模型事件。
+  void addRunEventListener(void Function(DeliberationEvent) listener) {
+    if (!_runEventListeners.contains(listener)) _runEventListeners.add(listener);
+  }
+
+  void removeRunEventListener(void Function(DeliberationEvent) listener) {
+    _runEventListeners.remove(listener);
+  }
+
+  void _emitRunEvent(DeliberationEvent event) {
+    for (final listener in List<void Function(DeliberationEvent)>.of(
+      _runEventListeners,
+    )) {
+      listener(event);
+    }
+  }
+
+  bool get isRunPaused => _runPaused;
+
+  /// 真正暂停会议流程：暂停事件流订阅后，async* 执行器会停在下一次 yield，
+  /// 不再发起后续模型调用，也不会有新发言落盘。已经在进行中的那一次
+  /// 网络请求仍会自然结束，但它的事件要等恢复后才会被处理。
+  Future<void> pauseRun() async {
+    if (_runSub == null || _runPaused) return;
+    _runSub!.pause();
+    _runPaused = true;
+    notifyListeners();
+  }
+
+  Future<void> resumeRun() async {
+    if (_runSub == null || !_runPaused) return;
+    _runPaused = false;
+    _runSub!.resume();
+    notifyListeners();
+  }
+
+  /// 追加一轮真实模型研究。由用户在圆桌里主动触发，执行器会在汇总前
+  /// 插入一次真实的 provider.chat 调用；绝不伪造研究结果。
+  Future<void> requestExtraResearch(String sessionId) async {
+    if (_runningSessionId != sessionId || _runSub == null) return;
+    if (_extraResearchRequested) return;
+    _extraResearchRequested = true;
+    notifyListeners();
+  }
+
+  /// 用户主动介入：既落盘为一条会议发言，也作为会议事件广播给圆桌视图。
+  /// 与既有 `addUserSpeech` 并存，不改变旧页面行为。
+  Future<void> recordIntervention(String sessionId, String content) async {
+    final session = sessionById(sessionId);
+    if (session == null || content.trim().isEmpty) return;
+    if (session.status == SessionStatus.judged) return;
+    final speech = Speech(
+      id: newId('sp'),
+      speakerId: 'user',
+      speakerName: '你（主动介入）',
+      speakerRole: session.mode.userRole,
+      phase: SpeechPhase.user,
+      stance: SpeechStance.neutral,
+      content: content.trim(),
+      index: session.speeches.length,
+      at: DateTime.now(),
+      isUser: true,
+      artId: 'expert',
+      round: session.rounds,
+      interaction: 'user_intervention',
+    );
+    session.speeches.add(speech);
+    await _commit();
+    _emitRunEvent(
+      DeliberationEvent(
+        kind: DeliberationEventKind.userIntervention,
+        sessionId: sessionId,
+        stage: _lastEvent?.stage ?? session.runStatus,
+        speech: speech,
+        message: content.trim(),
+      ),
+    );
   }
 
   Future<void> init() async {
@@ -599,6 +686,8 @@ class CouncilController extends ChangeNotifier {
     _runCompleter = Completer<void>();
     _lastEvent = null;
     _pendingWrites.clear();
+    _runPaused = false;
+    _extraResearchRequested = false;
     final stream = runner.run(
       sessionId: sessionId,
       question: question,
@@ -609,6 +698,7 @@ class CouncilController extends ChangeNotifier {
       autoMatch: autoMatch,
       manualIds: manualIds,
       complexityOverride: complexityOverride,
+      extraResearchGate: () => _extraResearchRequested,
     );
     _runSub = stream.listen(
       _handleRunEvent,
@@ -630,6 +720,8 @@ class CouncilController extends ChangeNotifier {
       _busy = false;
       _runningSessionId = null;
       _runSub = null;
+      _runPaused = false;
+      _extraResearchRequested = false;
       if (!(_runCompleter?.isCompleted ?? true)) {
         _runCompleter!.complete();
       }
@@ -702,9 +794,12 @@ class CouncilController extends ChangeNotifier {
         _restoreMembersIdle();
         break;
       case DeliberationEventKind.stage:
+      case DeliberationEventKind.userIntervention:
         break;
     }
     _pendingWrites.add(_commit());
+    // 圆桌视图只在这里拿到事件：落盘与会议状态更新已经完成，视图不会反写。
+    _emitRunEvent(event);
   }
 
   void _markAgenda(CouncilSession session, SpeechPhase phase) {
@@ -775,7 +870,7 @@ class CouncilController extends ChangeNotifier {
     );
   }
 
-  Future<void> cancelRun() async {
+  Future<void> cancelRun({String? note}) async {
     final id = _runningSessionId;
     await _runSub?.cancel();
     _runSub = null;
@@ -783,12 +878,14 @@ class CouncilController extends ChangeNotifier {
       final session = sessionById(id);
       if (session != null && session.status != SessionStatus.judged) {
         session.runStatus = SessionRunStatus.cancelled;
-        session.failureNote = '你取消了本次议事；已产生的发言仍保留。';
+        session.failureNote = note ?? '你取消了本次议事；已产生的发言仍保留。';
       }
     }
     _restoreMembersIdle();
     _busy = false;
     _runningSessionId = null;
+    _runPaused = false;
+    _extraResearchRequested = false;
     try {
       await Future.wait(List<Future<void>>.from(_pendingWrites));
     } finally {

@@ -41,6 +41,11 @@ class _CouncilPageState extends State<CouncilPage> {
         title: const Text('议会'),
         actions: <Widget>[
           IconButton(
+            tooltip: '进入圆桌议会',
+            icon: const Icon(Icons.groups_2_outlined),
+            onPressed: () => _openRoundtable(context, council),
+          ),
+          IconButton(
             tooltip: '模型配置',
             icon: const Icon(Icons.tune_outlined),
             onPressed: () => openAiConfig(context),
@@ -136,6 +141,20 @@ class _CouncilPageState extends State<CouncilPage> {
       ),
     );
   }
+}
+
+/// 圆桌入口：优先打开正在进行的会议，否则打开最近一场。
+/// 只是换一种方式看同一份 `CouncilSession`，不新建会议、不复制数据。
+void _openRoundtable(BuildContext context, CouncilController council) {
+  final id = council.runningSessionId ??
+      (council.state.sessions.isEmpty ? null : council.state.sessions.first.id);
+  if (id == null) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('还没有会议，先发起一个新议题')),
+    );
+    return;
+  }
+  openRoundtable(context, id);
 }
 
 class _Segment extends StatelessWidget {
@@ -413,6 +432,15 @@ class _LiveStatusBlock extends StatelessWidget {
                 child: InfoBanner(
                   running!.failureNote!,
                   color: AppColors.coral,
+                ),
+              ),
+            if (running != null)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () => openRoundtable(context, running.id),
+                  icon: const Icon(Icons.groups_2_outlined, size: 16),
+                  label: const Text('进入圆桌议会'),
                 ),
               ),
             if (running != null && council.isBusy)

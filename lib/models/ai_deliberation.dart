@@ -11,6 +11,8 @@ enum SessionRunStatus {
   independent,
   crossExam,
   followUp,
+  /// 圆桌议事：用户主动追加的一轮真实模型研究（不会伪造结果）。
+  research,
   summarizing,
   completed,
   failed,
@@ -24,6 +26,7 @@ extension SessionRunStatusX on SessionRunStatus {
     SessionRunStatus.independent => '议员独立分析',
     SessionRunStatus.crossExam => '交叉质疑',
     SessionRunStatus.followUp => '回应与补充研究',
+    SessionRunStatus.research => '追加研究轮',
     SessionRunStatus.summarizing => '议长汇总',
     SessionRunStatus.completed => '议事完成 · 待你裁定',
     SessionRunStatus.failed => '议事未完成',
@@ -35,6 +38,7 @@ extension SessionRunStatusX on SessionRunStatus {
     SessionRunStatus.independent ||
     SessionRunStatus.crossExam ||
     SessionRunStatus.followUp ||
+    SessionRunStatus.research ||
     SessionRunStatus.summarizing => true,
     _ => false,
   };
@@ -287,6 +291,8 @@ enum DeliberationEventKind {
   speech,
   vote,
   chairReport,
+  /// 圆桌议事：用户主动介入形成的会议事件（同时落盘为一条 Speech）。
+  userIntervention,
   finished,
   failed,
 }
@@ -304,6 +310,9 @@ class DeliberationEvent {
     this.meta,
     this.plan,
     this.vote,
+    this.targetMemberId,
+    this.targetSpeechId,
+    this.interaction,
   });
 
   final DeliberationEventKind kind;
@@ -319,6 +328,13 @@ class DeliberationEvent {
 
   /// v0.2.1：一位议员的结构化表决（与对应发言同时落盘）。
   final VoteRecord? vote;
+
+  /// 圆桌议事：结构化互动关系。全部由执行器从真实 `Speech` 对象 / 模型输出
+  /// 中生成，**不是**从正文里出现另一个议员名字推断出来的。
+  /// 旧记录缺这些字段时一律为 null，UI 与解析器按「独立陈述」处理。
+  final String? targetMemberId;
+  final String? targetSpeechId;
+  final String? interaction;
 }
 
 List<String> _strings(Object? value) => value is List

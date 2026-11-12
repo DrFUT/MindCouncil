@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:mind_council/app/council_scope.dart';
 import 'package:mind_council/core/constants.dart';
+import 'package:mind_council/features/roundtable/roundtable_page.dart';
 import 'package:mind_council/models/ai_deliberation.dart';
 import 'package:mind_council/models/council_member.dart';
 import 'package:mind_council/models/council_session.dart';
@@ -99,6 +100,23 @@ class _SessionDetailPageState extends State<SessionDetailPage> {
       appBar: AppBar(
         title: const Text('会议详情'),
         actions: <Widget>[
+          IconButton(
+            tooltip: '在圆桌议会中查看这场会议',
+            icon: const Icon(Icons.groups_2_outlined),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => RoundtablePage(
+                  sessionId: widget.sessionId,
+                  openDetail: (BuildContext c, String id) =>
+                      Navigator.of(c).push<void>(
+                    MaterialPageRoute<void>(
+                      builder: (_) => SessionDetailPage(sessionId: id),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
           Center(
             child: Padding(
               padding: const EdgeInsets.only(right: 16),

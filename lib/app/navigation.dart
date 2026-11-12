@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:mind_council/features/council/session_detail_page.dart';
 import 'package:mind_council/features/create_issue/create_issue_page.dart';
+import 'package:mind_council/features/roundtable/roundtable_page.dart';
 import 'package:mind_council/features/settings/about_page.dart';
 import 'package:mind_council/features/settings/ai_config_page.dart';
 import 'package:mind_council/features/settings/update_page.dart';
@@ -16,6 +17,17 @@ Future<void> openSession(BuildContext context, String sessionId) async {
     ),
   );
 }
+
+/// 2.5D 圆桌议会：同一场会议、同一份持久化记录的另一种呈现方式。
+Future<void> openRoundtable(BuildContext context, String sessionId) =>
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => RoundtablePage(
+          sessionId: sessionId,
+          openDetail: openSession,
+        ),
+      ),
+    );
 
 Future<void> openProposal(BuildContext context, String proposalId) async {
   await Navigator.of(context).push<void>(

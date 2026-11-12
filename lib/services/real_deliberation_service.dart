@@ -12,6 +12,7 @@ import 'package:mind_council/services/chair_report_parser.dart';
 import 'package:mind_council/services/openai_model_provider.dart';
 import 'package:mind_council/services/persona_prompts.dart';
 import 'package:mind_council/services/real_council_orchestrator.dart';
+import 'package:mind_council/services/roundtable_interaction.dart';
 import 'package:mind_council/services/vote_record_parser.dart';
 
 /// 真实 AI 议事执行器。
@@ -45,6 +46,9 @@ class RealDeliberationService {
     required List<String> manualIds,
     SessionComplexity? complexityOverride,
     DateTime? startedAt,
+    /// 圆桌议事：用户在会议进行中要求追加一轮真实研究时置为 true。
+    /// 只有真正再调用一次模型才会产生该轮发言，绝不伪造内容。
+    bool Function()? extraResearchGate,
   }) async* {
     final plan = orchestrator.plan(
       question: question,
@@ -72,6 +76,11 @@ class RealDeliberationService {
     ];
     final speechLog = <Speech>[];
     final votes = <VoteRecord>[];
+    // 圆桌议事：记录真实的质询关系（ID 级），供「被质疑者优先回应」与
+    // 结构化互动解析使用；不使用正文里的姓名匹配。
+    final questionedIds = <String>[];
+    final questionerByTarget = <String, String>{};
+    final questionSpeechByTarget = <String, String>{};
     var index = 0;
 
     DeliberationEvent event({
@@ -84,6 +93,9 @@ class RealDeliberationService {
       String? message,
       DeliberationPlan? planInfo,
       VoteRecord? vote,
+      String? targetMemberId,
+      String? targetSpeechId,
+      String? interaction,
     }) => DeliberationEvent(
       kind: kind,
       sessionId: sessionId,
@@ -96,6 +108,9 @@ class RealDeliberationService {
       meta: meta,
       plan: planInfo,
       vote: vote,
+      targetMemberId: targetMemberId,
+      targetSpeechId: targetSpeechId,
+      interaction: interaction,
     );
 
     Speech makeSpeech({
@@ -110,6 +125,9 @@ class RealDeliberationService {
       String? targetName,
       String? id,
       bool isChair = false,
+      String? targetMemberId,
+      String? sourceSpeechId,
+      String? interaction,
     }) => Speech(
       id: id ?? newId('sp'),
       speakerId: speakerId,
@@ -124,6 +142,9 @@ class RealDeliberationService {
       isChair: isChair,
       artId: artId,
       round: round,
+      targetMemberId: targetMemberId,
+      sourceSpeechId: sourceSpeechId,
+      interaction: interaction,
     );
 
     yield event(
@@ -212,11 +233,21 @@ class RealDeliberationService {
         );
         for (var i = 0; i < participants.length; i++) {
           final member = participants[i];
-          final target = independent.firstWhere(
-            (s) => s.speakerId != member.id,
-            orElse: () => independent.first,
+          // 动态规则：没有可质疑的他人发言时不硬凑一轮；有则优先挑
+          // 与自己立场不同的真实发言，并按轮转分散目标，避免全场同质询一人。
+          if (DeliberationRules.shouldSkipCrossExam(
+            memberId: member.id,
+            independentSpeeches: independent,
+          )) {
+            continue;
+          }
+          final Speech? picked = DeliberationRules.pickTarget(
+            memberId: member.id,
+            independentSpeeches: independent,
+            turnIndex: i,
           );
-          if (target.speakerId == member.id) continue;
+          if (picked == null) continue;
+          final target = picked;
           yield event(
             kind: DeliberationEventKind.memberState,
             stage: SessionRunStatus.crossExam,
@@ -246,8 +277,14 @@ class RealDeliberationService {
             artId: member.artId,
             round: 2,
             targetName: target.speakerName,
+            targetMemberId: target.speakerId,
+            sourceSpeechId: target.id,
+            interaction: 'question',
           );
           speechLog.add(speech);
+          questionedIds.add(target.speakerId);
+          questionerByTarget.putIfAbsent(target.speakerId, () => member.id);
+          questionSpeechByTarget.putIfAbsent(target.speakerId, () => speech.id);
           yield event(
             kind: DeliberationEventKind.speech,
             stage: SessionRunStatus.crossExam,
@@ -257,6 +294,9 @@ class RealDeliberationService {
               reply.text,
             ),
             speech: speech,
+            targetMemberId: target.speakerId,
+            targetSpeechId: target.id,
+            interaction: 'question',
           );
         }
       }
@@ -267,7 +307,18 @@ class RealDeliberationService {
           kind: DeliberationEventKind.stage,
           stage: SessionRunStatus.followUp,
         );
-        final responders = participants.take(3).toList();
+        // 动态规则：被质疑者优先回应。顺序来自上一轮真实质询目标，
+        // 不是从发言正文里找名字，也不是固定取前三位。
+        final orderedIds = DeliberationRules.responseOrder(
+          participantIds: participants.map((CouncilMember m) => m.id).toList(),
+          questionedIds: questionedIds,
+          limit: 3,
+        );
+        final responders = <CouncilMember>[
+          for (final id in orderedIds)
+            for (final m in participants)
+              if (m.id == id) m,
+        ];
         for (final member in responders) {
           yield event(
             kind: DeliberationEventKind.memberState,
@@ -287,15 +338,36 @@ class RealDeliberationService {
           );
           guard.record(reply);
           meta = _bump(meta, guard);
+          // 互动关系来自真实模型输出（本轮立场）与结构化表决（上一轮立场）
+          // 的比较，以及本轮真实质询事件的 ID，不做姓名文本匹配。
+          final questioner = questionerByTarget[member.id];
+          final questionSpeechId = questionSpeechByTarget[member.id];
+          final ownVote = votes
+              .where((VoteRecord v) => v.memberId == member.id)
+              .firstOrNull;
+          final nowStance = PersonaPrompts.detectStance(reply.text);
+          final changed = ownVote?.parsed == true &&
+              ownVote!.vote != null &&
+              nowStance != SpeechStance.neutral &&
+              ownVote.vote!.speechStance != SpeechStance.neutral &&
+              ownVote.vote!.speechStance != nowStance;
+          final relation = changed
+              ? 'revise'
+              : (questionSpeechId != null ? 'quote' : 'response');
           final speech = makeSpeech(
             speakerId: member.id,
             speakerName: member.name,
             speakerRole: member.role,
             phase: SpeechPhase.followUp,
-            stance: SpeechStance.supplement,
+            // 立场来自本轮模型输出的程序化解析，不再固定写「补充」，
+            // 圆桌据此才能真实区分反驳 / 赞同 / 补充 / 修正。
+            stance: PersonaPrompts.detectStance(reply.text),
             content: reply.text,
             artId: member.artId,
             round: 3,
+            targetMemberId: questioner,
+            sourceSpeechId: questionSpeechId,
+            interaction: relation,
           );
           speechLog.add(speech);
           yield event(
@@ -304,6 +376,9 @@ class RealDeliberationService {
             memberId: member.id,
             visualState: MemberVisualState.speaking,
             speech: speech,
+            targetMemberId: questioner,
+            targetSpeechId: questionSpeechId,
+            interaction: relation,
           );
         }
 
@@ -354,6 +429,59 @@ class RealDeliberationService {
             break;
           }
         }
+      }
+
+      // ── 追加研究轮：仅在用户于圆桌里主动要求时进行，且必须真的调模型 ──
+      if (extraResearchGate?.call() ?? false) {
+        yield event(
+          kind: DeliberationEventKind.stage,
+          stage: SessionRunStatus.research,
+          message: '用户要求追加一轮研究',
+        );
+        final researcher = questionedIds.isEmpty
+            ? participants.first
+            : participants
+                .where((CouncilMember m) => m.id == questionedIds.first)
+                .firstOrNull ??
+                participants.first;
+        yield event(
+          kind: DeliberationEventKind.memberState,
+          stage: SessionRunStatus.research,
+          memberId: researcher.id,
+          visualState: MemberVisualState.thinking,
+        );
+        guard.check();
+        final reply = await provider.chat(
+          system: PersonaPrompts.systemFor(researcher),
+          user: PersonaPrompts.researchUser(
+            question: question,
+            member: researcher,
+            visibleSpeeches: speechLog,
+          ),
+          timeout: plan.budget.perCallTimeout,
+        );
+        guard.record(reply);
+        meta = _bump(meta, guard);
+        final speech = makeSpeech(
+          speakerId: researcher.id,
+          speakerName: researcher.name,
+          speakerRole: researcher.role,
+          phase: SpeechPhase.followUp,
+          stance: SpeechStance.supplement,
+          content: reply.text,
+          artId: researcher.artId,
+          round: plan.rounds + 1,
+          interaction: 'research',
+        );
+        speechLog.add(speech);
+        yield event(
+          kind: DeliberationEventKind.speech,
+          stage: SessionRunStatus.research,
+          memberId: researcher.id,
+          visualState: MemberVisualState.speaking,
+          speech: speech,
+          interaction: 'research',
+        );
       }
 
       // ── 议长汇总：严格结构化报告，失败不伪装成功 ────────────────────

@@ -176,6 +176,23 @@ class PersonaPrompts {
     '输出格式与议员一致。',
   ].join('\n');
 
+  /// 圆桌议事：用户主动追加的一轮真实补充研究。
+  /// 只有真的再调用一次模型才会产生这条发言，绝不本地编造研究结论。
+  static String researchUser({
+    required String question,
+    required CouncilMember member,
+    required List<Speech> visibleSpeeches,
+  }) => <String>[
+    '议题：${question.trim()}',
+    '阶段：追加研究轮（用户主动要求）。',
+    '你（${member.name}）被要求再研究一轮，重点复查前几轮里被质疑、证据不足或存在分歧的部分。',
+    '已有议事记录：',
+    _formatSpeeches(visibleSpeeches),
+    '请只补充你专业领域内可以判断的内容；没有依据的判断一律标注「待验证」。',
+    '不得编造外部数据，不得伪造共识；如果仍然无法判断，就明确说缺少什么信息。',
+    '输出格式与系统提示词一致。',
+  ].join('\n');
+
   /// 议长系统提示词：要求严格 JSON，明确禁止伪造共识。
   static String chairSystem(String chairLabel, InteractionMode mode) =>
       <String>[
