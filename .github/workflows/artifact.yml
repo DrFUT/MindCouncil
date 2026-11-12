@@ -7,6 +7,9 @@ name: Roundtable Debug APK (artifact only)
 # 4. 仅支持手动触发，避免任何 push 意外启动构建。
 
 on:
+  # 只对这条隔离构建分支生效：任何其他分支（尤其 main）的推送都不会触发本工作流。
+  push:
+    branches: [build/v0.5.2-roundtable]
   workflow_dispatch:
 
 permissions:
